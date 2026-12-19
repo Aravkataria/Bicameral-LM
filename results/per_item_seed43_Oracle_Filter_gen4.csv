@@ -1,0 +1,504 @@
+id,gold,pred,f1,em,nll
+5725b7f389a1e219009abd5d,a body of treaties and legislation,"The European Union Law is a set of laws and regulations that govern the European Union, a single market and a single currency",0.1739,0.0,6.5451
+5725b7f389a1e219009abd5e,Treaties establishing the European Union,"The main sources of primary law are the Constitution, statutes, and common law.",0.0,0.0,6.0349
+5725b7f389a1e219009abd5f,regulations and directives,"The secondary sources of primary law are the laws passed by the legislative branch of government, which are the primary sources of primary",0.0,0.0,8.1545
+5725b7f389a1e219009abd60,European Parliament and the Council of the European Union,The two bodies that make up the European Union's legislature are the European Parliament and the European Council.,0.4762,0.0,2.5896
+5725c28a271a42140099d14d,a body of treaties and legislation,The European Union (EU) law is a set of laws and regulations that govern the relationship between the European Union (EU,0.1818,0.0,6.5495
+5725c28a271a42140099d14e,direct effect or indirect effect,"European Union law has a significant impact on laws of member states because it affects the way laws are created, implemented, and",0.0,0.0,5.6891
+5725c28a271a42140099d14f,"primary law, secondary law and supplementary law","The three sources of European Union law are the Treaty of Amsterdam, the Treaty of Lisbon, and the European Convention on Human",0.16,0.0,4.4784
+5725c28a271a42140099d150,European Parliament and the Council of the European Union,"The main legislative bodies of the European Union are the European Parliament, the European Council, and the European Council.",0.6667,0.0,2.5901
+57268b43dd62a815002e88f0,"primary law, secondary law and supplementary law","The three main sources of European Union law are the Treaty of Amsterdam, the Treaty of Lisbon, and the European Charter.",0.1667,0.0,4.5716
+57268b43dd62a815002e88f1,the Treaties establishing the European Union,"The main sources of primary law are the Constitution, statutes, and common law.",0.0,0.0,6.3883
+57268b43dd62a815002e88f2,the European Parliament and the Council of the European Union,"The legislature of the European Union comprises of the European Parliament, the European Council, the European Council, the European Commission,",0.5714,0.0,1.8269
+57268b43dd62a815002e88f3,three,The number of sources of European Union law is approximately 100.,0.0,0.0,11.9222
+5725bbec271a42140099d0d1,courts of member states and the Court of Justice of the European Union,The application of European Union law is called European Union law.,0.2857,0.0,3.9806
+5725bbec271a42140099d0d2,courts of member states,The European Union law can enforce when member states provide lesser rights.,0.2667,0.0,7.6861
+5725bbec271a42140099d0d4,The European Court of Justice,The highest court in the European Union is the European Court of Justice (ECJ).,0.5333,0.0,1.6573
+5725bbec271a42140099d0d5,international law,"The supplementary sources of European Union law include the European Union Charter, the European Union's Charter of Fundamental Rights, and the",0.1053,0.0,7.6139
+5725c3a9ec44d21400f3d503,courts of member states and the Court of Justice of the European Union,The two courts apply European Union law.,0.3529,0.0,3.1744
+5725c3a9ec44d21400f3d504,the Treaty on the Functioning of the European Union,"The European Commission takes action against member states under the Treaty of Amsterdam, which is a treaty between the European Union and the",0.3333,0.0,1.7268
+5725c3a9ec44d21400f3d505,The European Court of Justice,The highest court in the European Union is the European Court of Justice.,0.5714,0.0,0.6086
+5725c3a9ec44d21400f3d506,international law,The one supplementary source of European Union law is the European Union's Charter of Fundamental Rights.,0.125,0.0,7.6656
+57268bf9dd62a815002e890a,the courts of member states and the Court of Justice of the European Union,By whom is European Law applied by.,0.1111,0.0,3.2949
+57268bf9dd62a815002e890b,the courts of member states,The European Union can enforce European Union law.,0.0,0.0,5.664
+57268bf9dd62a815002e890c,The European Court of Justice,The highest court in European Union law is the European Court of Justice (ECJ).,0.5,0.0,2.2265
+57268bf9dd62a815002e890d,"case law by the Court of Justice, international law and general principles of European Union law","The European Union (EU) is a federal, unitary, and unitary state with 26 member states.",0.2143,0.0,3.5235
+5725c743ec44d21400f3d549,Treaty on European Union (TEU) and the Treaty on the Functioning of the European Union (TFEU),The two primary constitutional sources of the European Union are the European Convention on Human Rights and the European Constitution.,0.4138,0.0,1.1123
+5725c743ec44d21400f3d54a,The European Commission,The power to initiate legislation within the European Union is the power to initiate legislation.,0.1429,0.0,2.2587
+5725c743ec44d21400f3d54b,citizens,,0.0,0.0,14.2876
+5725c743ec44d21400f3d54c,The European Court of Justice,The court that can interpret European Union law is the European Court of Justice.,0.5,0.0,0.9562
+5725c743ec44d21400f3d54d,"The ""European Council""",The European Central Bank (ECB) appoints commissioners and the board of European Central Bank.,0.1429,0.0,3.271
+5725ca4389a1e219009abeb4,Treaty on European Union (TEU),"The Treaty of Lisbon, 2009",0.2222,0.0,2.729
+5725ca4389a1e219009abeb5,the Faroe Islands,"Yes, there are regions where the Treaty of European Union excludes from jurisdiction. These regions are:",0.0,0.0,5.706
+5725ca4389a1e219009abeb6,"can interpret the Treaties, but it cannot rule on their validity",The Court of Justice of the European Union has in regards to treaties the power to interpret and apply treaties to the EU's,0.1379,0.0,4.1366
+5725ca4389a1e219009abeb7,"if the Treaty provisions have a direct effect and they are sufficiently clear, precise and unconditional.",Under what instances can individuals rely on primary law in the Court of Justice of European Union?,0.0,0.0,4.6873
+5725ca4389a1e219009abeb8,"as soon as they enter into force, unless stated otherwise","When treaties are made between two or more countries, they are often referred to as treaties.",0.1538,0.0,3.8406
+57268d2ddd62a815002e894e,Treaty on European Union (TEU) and the Treaty on the Functioning of the European Union (TFEU),The core treaties that the primary law of the EU consists of are the Treaty on European Union (TEU) and the,0.4828,0.0,1.1849
+57268d2ddd62a815002e894f,Gibraltar and the Åland islands,"A member state is responsible for external relations when it is a member state of a country's international organization, such as the",0.0,0.0,4.7727
+57268d2ddd62a815002e8950,"Treaties apply as soon as they enter into force, unless stated otherwise",When the stated Treaties apply.,0.375,0.0,2.9189
+57268d2ddd62a815002e8951,The Court of Justice of the European Union can interpret the Treaties,The Treaties are suited to interpret the Treaties because they provide a framework for understanding the nature of the treaty and its,0.2308,0.0,1.3646
+5725cc38ec44d21400f3d5bb,"with common rules for coal and steel, and then atomic energy","The principle treaties that form the European Union began in the late 19th century, when the European Coal and Steel",0.2222,0.0,6.0574
+5725cc38ec44d21400f3d5bc,Treaty of Rome 1957 and the Maastricht Treaty 1992,,0.0,0.0,1.7386
+5725cc38ec44d21400f3d5bd,1985,In what years did Spain and Portugal join the European Union?,0.0,0.0,1.7339
+5725cc38ec44d21400f3d5be,in 1972 (though Norway did not end up joining),The answer is: Norway did not end up joining the European Union.,0.6316,0.0,2.3412
+5725cc38ec44d21400f3d5bf,Greenland,,0.0,0.0,13.4347
+57268e2bf1498d1400e8e3b0,"common rules for coal and steel, and then atomic energy",The need for principal Treaties that ended up forming the EU was caused by the need for a more effective and efficient system,0.1379,0.0,5.9489
+57268e2bf1498d1400e8e3b1,1992,The Maastrich Treaty signed in 1866.,0.0,0.0,1.7724
+57268e2bf1498d1400e8e3b2,1986,The Single European Act was made in 1986.,0.25,0.0,1.2236
+57268e2bf1498d1400e8e3b3,1972,Denmark joined the EU in 2004,0.0,0.0,2.1517
+57268e2bf1498d1400e8e3b4,1985,When Greenland signed a treaty granting them special status.,0.0,0.0,1.8242
+57264865dd62a815002e8062,Following the Nice Treaty,The attempt to reform the law of the EU was in the 1980s.,0.0,0.0,5.0922
+57264865dd62a815002e8063,referendum in France and the referendum in the Netherlands,The two country's referendums curtailed a constitution for Europe is...,0.0,0.0,3.803
+57264865dd62a815002e8064,very similar,The Lisbon Treaty was similar to the constitutional treaty in that both were agreements between the government and the people of a country.,0.1,0.0,8.6291
+57264865dd62a815002e8065,an amending treaty,"The Lisbon Treaty is a treaty signed in Lisbon, Portugal, on September 27, 1975.",0.1429,0.0,5.6299
+57264865dd62a815002e8066,altered the existing treaties,"The Lisbon Treaty is a treaty that was signed in Lisbon, Portugal, in 2011, and it is",0.0,0.0,6.4977
+57268f2bf1498d1400e8e3c4,there was an attempt to reform the constitutional law of the European Union and make it more transparent,The reform was attempted following the Nice Treaty.,0.1905,0.0,3.0457
+57268f2bf1498d1400e8e3c5,this would have also produced a single constitutional document,The additional projected effect of the attempted reform was the increased participation of women in the workforce.,0.0,0.0,7.0748
+57268f2bf1498d1400e8e3c6,the referendum in France and the referendum in the Netherlands,,0.0,0.0,4.0575
+57268f2bf1498d1400e8e3c7,the Lisbon Treaty,The treaty took the place of constitutional treaty.,0.25,0.0,7.6716
+57264a8cdd62a815002e808c,The European Commission,The main executive body of the EU is the European Parliament.,0.2,0.0,1.4701
+57264a8cdd62a815002e808d,the Commission,The sole governing authority capable of initiating legislative proposals is the President of the United States,0.0,0.0,11.2874
+57264a8cdd62a815002e808e,The Commission's President,,0.0,0.0,3.6885
+57264a8cdd62a815002e808f,one Commissioner for each of the 28 member states,The answer is: 28,0.1818,0.0,2.0492
+57264a8cdd62a815002e8090,Federica Mogherini,The current President and the High Representative for Foreign and Security Policy are both from the United States.,0.0,0.0,5.8643
+572691545951b619008f76e1,Article 17(3),,0.0,0.0,2.8335
+572691545951b619008f76e2,The Commission's President,,0.0,0.0,5.1371
+572691545951b619008f76e3,simple majority vote,"Decisions made on behave of the EU are made by the European Commission, the European Parliament, and the Council of the European",0.0,0.0,8.9516
+572691545951b619008f76e4,Ireland,,0.0,0.0,11.543
+572691545951b619008f76e5,Commissioners,The un-elected subordinates of member state governments are the people who are not members of the state government.,0.0,0.0,16.4643
+57264e455951b619008f6f65,the Santer Commission,"The commission that censured the 1999 censured in 1999, and paved the way",0.1667,0.0,9.6632
+57264e455951b619008f6f66,did in fact not break any law,The European Court of Justice ruled the defendant in the case of Commission v. Edith Cresson broke any laws.,0.1739,0.0,5.7802
+57264e455951b619008f6f67,Committee of Independent Experts,,0.0,0.0,6.6653
+57264e455951b619008f6f68,European Council,,0.0,0.0,11.1282
+57264e455951b619008f6f69,do not have voting rights,The President of the Council of the European Central Bank can vote on important matters related to the European Central Bank.,0.0,0.0,5.9639
+5726926a5951b619008f7709,1999,The Santer Commission was censured by Parliament in 1965.,0.0,0.0,2.1829
+5726926a5951b619008f770a,Commission v Edith Cresson,The censuring of the Santer Commission  resulted in the main case.,0.1667,0.0,8.2103
+5726926a5951b619008f770b,a Committee of Independent Experts,,0.0,0.0,7.0735
+5726926a5951b619008f770c,the European Anti-fraud Office,The corruption found by the Committee of Independent Experts resulted to the creation of what office?,0.125,0.0,6.138
+5726926a5951b619008f770d,2012,The European Anti-Fraud Office investigated John Dalli in the late 1990s.,0.0,0.0,1.8558
+5726545f708984140094c2a5,different ministers of the member states,"The legislative body, the Council, are made up of who type of individuals",0.125,0.0,7.4505
+5726545f708984140094c2a6,Donald Tusk,The President of the Council is currently the President of the Council.,0.0,0.0,7.9625
+5726545f708984140094c2a7,inversely,The votes are weighted to ensure that smaller states aren't dominated by larger ones.,0.0,0.0,17.4313
+5726545f708984140094c2a8,352,The total number of votes to be counted during the voting process is 100.,0.0,0.0,3.3986
+5726545f708984140094c2a9,260,The correct answer is: 352,0.0,0.0,3.2633
+57269424dd62a815002e8a1e,the Council,The secondary legislative body is the entity that is responsible for making laws and implementing them.,0.0,0.0,9.0423
+57269424dd62a815002e8a1f,each six months,The European Council meets every two years.,0.0,0.0,7.3552
+57269424dd62a815002e8a20,352,The Council has 50 votes in total.,0.0,0.0,3.6882
+57269424dd62a815002e8a21,at least 55 per cent of the Council members (not votes) representing 65 per cent of the population of the EU,"The majority vote is the vote of the majority of the members of a legislative body, usually in a federal legislature.",0.2424,0.0,3.3617
+572656e4dd62a815002e81fa,a majority,The Parliament must have to block or suggest changes to the Commission's proposals.,0.0,0.0,8.8444
+572656e4dd62a815002e81fb,qualified majority,The Council must pass a vote of approval in order to approve any changes recommended by Parliament.,0.0,0.0,9.6982
+572656e4dd62a815002e81fc,harder,The answer is: The question is: Is it easier or harder to change EU law than stay the same.,0.1176,0.0,11.9859
+572656e4dd62a815002e81fd,TEU articles 4 and 5,"The articles state that unless conferred, powers remain with member states.",0.1333,0.0,4.4081
+572656e4dd62a815002e81fe,Court of Justice,,0.0,0.0,4.6674
+572695285951b619008f774b,TFEU article 294,,0.0,0.0,2.6811
+572695285951b619008f774c,"legislation can be blocked by a majority in Parliament, a minority in the Council, and a majority in the Commission",Block a legislation is a legal restriction that prevents a law from being enacted or implemented.,0.0714,0.0,2.7001
+572695285951b619008f774d,TEU articles 4 and 5,The articles state that powers stay with member states unless they've been conferred.,0.1176,0.0,5.0754
+572695285951b619008f774e,Conciliation Committee,The entity is created if the three different institutions cannot come to a consensus at any stage.,0.0,0.0,8.8716
+572658435951b619008f7025,judicial branch,,0.0,0.0,9.0565
+572658435951b619008f7026,Court of Justice of the European Union (CJEU),The main judicial body of the EU is the European Court of Justice (ECJ).,0.5556,0.0,1.5944
+572658435951b619008f7027,28,"The total number of judges in the EU is approximately 150,000.",0.0,0.0,3.1818
+572658435951b619008f7028,member state courts,Under which courts is most EU law applied?,0.1818,0.0,7.0473
+572658435951b619008f7029,ensure that in the interpretation and application of the Treaties the law is observed,"The CJEU's duty is to ensure that the law is applied fairly and consistently, and that the law is applied in",0.4138,0.0,4.0632
+5726965ef1498d1400e8e484,"by assuming the task of interpreting the treaties, and accelerating economic and political integration",The judicial branch of the EU is an important factor in the development of EU law because it provides a framework for the interpretation,0.0667,0.0,5.1547
+5726965ef1498d1400e8e485,the Court of Justice of the European Union,The European Court of Justice (ECJ) is the main judicial body of the European Union.,0.6667,0.0,2.0875
+5726965ef1498d1400e8e486,Civil Service Tribunal,The entity that deals with EU staff issues is the European Commission.,0.0,0.0,6.7039
+5726965ef1498d1400e8e487,three years,"The term for an elected president of the CJEU is typically 6 years, although the duration can vary depending on the",0.1111,0.0,6.7411
+5726965ef1498d1400e8e488,"to ""ensure that in the interpretation and application of the Treaties the law is observed""","The CJEU's duty is to ensure that the law is applied fairly and consistently, and that the law is applied in",0.4667,0.0,3.8226
+57265e455951b619008f70bb,EU law,,0.0,0.0,4.356
+57265e455951b619008f70bc,"nationalisation law was from 1962, and the treaty was in force from 1958",The reason the Italian Constitutional court gave that resulted in Mr. Costa losing his his claim against ENEL is that the Italian,0.0645,0.0,3.4886
+57265e455951b619008f70bd,1964 and 1968,The Simmenthal SpA case originated in the Simmenthal SpA case.,0.0,0.0,2.2515
+5726975c708984140094cb1f,the European Court of Justice and the highest national courts,,0.0,0.0,4.4402
+5726975c708984140094cb20,1964,Costa v ENEL took place in 1997.,0.0,0.0,1.8136
+5726975c708984140094cb21,the Court of Justice,,0.0,0.0,4.345
+572699db5951b619008f7799,EU law,The agreement among member states is the most common reason for agreeing to national law.,0.1333,0.0,7.6007
+572699db5951b619008f779a,foundational constitutional questions affecting democracy and human rights,The Court of Justice does not have the final say on issues related to member states.,0.0,0.0,5.4453
+572699db5951b619008f779b,1972,The European Communities Act was created in 1973.,0.0,0.0,1.432
+572699db5951b619008f779c,if the EU does not comply with its basic constitutional rights and principles,In what cases can the EU not override German law?,0.1905,0.0,3.9361
+572699db5951b619008f779d,"the ultimate authority of member states, its factual commitment to human rights, and the democratic will of the people.","The EU's legitimacy rests on its ability to promote economic growth, stability, and security, while also protecting human rights and",0.2857,0.0,3.6307
+57269aa65951b619008f77ab,administrative law,The law that makes EU institutions and its member states follow the law is the European Union's (EU) Charter of Fundamental,0.1,0.0,7.2389
+57269aa65951b619008f77ac,1986,During what year were citizens or corporations said to not be able to bring claims against other non state parties?,0.0,0.0,2.3069
+57269aa65951b619008f77ad,All actions,The EU institutions can be subject to judicial review if they are deemed to be in a position to exercise judicial review.,0.0,0.0,5.6941
+57269aa65951b619008f77ae,constitutional law,"The EU's governance structure is a complex and multifaceted system that involves various laws, institutions, and policies.",0.0,0.0,6.2645
+57269bb8708984140094cb95,Van Gend en Loos v Nederlandse Administratie der Belastingen,"In which case was it held that the provisions of the treaties were directly effective if they were clear, unconditional, and don",0.0,0.0,3.6265
+57269bb8708984140094cb96,article 30,,0.0,0.0,4.4674
+57269bb8708984140094cb97,a postal company,The company is Van Gend en Loos.,0.25,0.0,8.7291
+57269bb8708984140094cb98,Treaty provisions,The EU Regulations are essentially the same as in the case mentioned.,0.0,0.0,9.813
+57269cc3dd62a815002e8b12,Directives,The general principle of non-solicitation of lawsuits is that citizens cannot sue other citizens for non-solicitation,0.0,0.0,7.6777
+57269cc3dd62a815002e8b13,4 weeks,The Working Time directive requires workers to have each year.,0.0,0.0,4.7176
+57269cc3dd62a815002e8b14,28 days,The number of paid holiday days does not vary from one member state to another.,0.125,0.0,3.6038
+57269cc3dd62a815002e8b15,early 1990s,The three Advocate Generals argued that Directives should create rights and duties for all citizens.,0.0,0.0,2.6059
+57269e3bf1498d1400e8e516,"the member state cannot enforce conflicting laws, and a citizen may rely on the Directive in such an action",The Directive's deadline for implementation is not met if the deadline is not met.,0.0,0.0,4.8538
+57269e3bf1498d1400e8e517,"a citizen or company can invoke a Directive, not just in a dispute with a public authority, but in a dispute with another citizen or company",The Directive's deadline is not met if the deadline is not met.,0.0645,0.0,3.6767
+57269e3bf1498d1400e8e518,10 years,Ms Kucukdeveci worked for Swedex Gmbh & Co KG before she was dismissed.,0.0,0.0,2.6669
+57269e3bf1498d1400e8e519,British Gas plc,,0.0,0.0,6.0273
+57269e3bf1498d1400e8e51a,women retire at age 60 and men at 65,At what age did British Gas plc force their workers to retire?,0.2857,0.0,3.2409
+57269f3ef1498d1400e8e534,national courts,,0.0,0.0,9.2437
+57269f3ef1498d1400e8e535,incorporations would only be nullified for a fixed list of reasons,The First Company Law Directive article 11 requires that a company must comply with certain rules and regulations when it is a,0.0,0.0,5.8252
+57269f3ef1498d1400e8e536,failed to set up an insurance fund for employees to claim unpaid wages if their employers had gone insolvent,The Italian government failed to do in Francovich v Italy because it failed to take action to address the issue of corruption in,0.1538,0.0,4.6121
+57269f3ef1498d1400e8e537,6 million Lira,Francovich was allowed to claim damages from the Italian goverment in damages.,0.0,0.0,5.3521
+5726a00cf1498d1400e8e550,the European Court of Justice,,0.0,0.0,3.0175
+5726a00cf1498d1400e8e551,"fundamental rights (see human rights), proportionality, legal certainty, equality before the law and subsidiarity","The accepted general principles of European Union law include the principle of non-interference, the principle of non-interference",0.0741,0.0,3.9764
+5726a09f708984140094cc39,since the 1950s,"Proportionality has been recognized as one of the general principles of EU law for over 20 years, with a",0.0,0.0,2.7042
+5726a09f708984140094cc3a,in Article 5,The principle of proportionality recognized in the EC treaty is in the EC treaty.,0.1429,0.0,4.1911
+5726a09f708984140094cc3b,the least onerous,The measure must be adopted when there is a choice between several.,0.0,0.0,7.5377
+5726a14c708984140094cc51,since the 1960s,The concept of legal certainty has been recognized as one of the general principles by the EU law for the first time in,0.0,0.0,2.531
+5726a14c708984140094cc52,international law and public law,The laws mentioned predate EU law are: (A) The European Union (B) The European Charter (C),0.1176,0.0,5.3421
+5726a14c708984140094cc53,a proper legal basis,The adoption of laws which will have legal effect in the EU have.,0.1429,0.0,7.6979
+5726a14c708984140094cc54,the principles of legal certainty and good faith,"The doctrine of legitimate expectations has roots in the Enlightenment era, particularly in the works of John Locke and Immanuel Kant.",0.16,0.0,5.9087
+5726a1e5dd62a815002e8b86,from the constitutional traditions common to the member states,"The European Court of justice is likely to get inspiration from the European Union, which is a federal state in Europe.",0.16,0.0,4.9074
+5726a1e5dd62a815002e8b87,fundamental rights recognised and protected in the constitutions of member states,The European Court of Justice cannot uphold measures that are incompatible with what.,0.0909,0.0,5.1421
+5726a299dd62a815002e8b9e,None,The number of original treaties establishing the EU protecting fundamental rights is 10.,0.0,0.0,5.9017
+5726a299dd62a815002e8b9f,member states,,0.0,0.0,9.3807
+5726a299dd62a815002e8ba0,1950,The European Convention on Human Rights was established in 1950.,0.2,0.0,1.3528
+5726a299dd62a815002e8ba1,European Court of Human Rights.,The European Convention on Human Rights was established at the same time as the European Convention on Human Rights.,0.2857,0.0,3.3712
+5726a299dd62a815002e8ba2,1999,The European Council task an entity with drafting a European Charter of Human Rights is 1948.,0.0,0.0,2.2087
+5726a34bf1498d1400e8e59e,2007,The Lisbon Treaty was established in 1975.,0.0,0.0,1.8419
+5726a34bf1498d1400e8e59f,the Charter of Fundamental Rights of the European Union,The Charter of Fundamental Rights and Freedoms is an important aspect of EU law because it enshrines the rights and freedoms of,0.3846,0.0,1.7605
+5726a34bf1498d1400e8e5a0,European Union law,The Charter and the Convention now co-exist under what?,0.0,0.0,7.9415
+5726a34bf1498d1400e8e5a1,European Court of Justice,The European Union is an entity that enforces the Charter of Fundamental Rights of the European Union.,0.2353,0.0,3.6946
+5726a3c6f1498d1400e8e5ae,1997 Treaty of Amsterdam,The Social Chapter is a chapter of what treaty.,0.3636,0.0,4.4565
+5726a3c6f1498d1400e8e5af,1997,The Treaty of Amsterdam was created in 1648.,0.0,0.0,2.6944
+5726a3c6f1498d1400e8e5b0,1989,The basis for the Social Chapter was developed in the 19th century.,0.0,0.0,2.1948
+5726a3c6f1498d1400e8e5b1,30,The Social Charter declares that the social charter is a comprehensive document that outlines the principles and values that guide the development of society,0.0,0.0,3.7356
+5726a3c6f1498d1400e8e5b2,40,"The Social Charter has become the basis for several pieces of legislation, including the Social Charter Act of 1996",0.0,0.0,4.1299
+5726a46cdd62a815002e8bd0,11 of the then 12 member states,The Social Charter was adopted in 1989.,0.0,0.0,3.1214
+5726a46cdd62a815002e8bd1,The UK,The member state declined to sign the Social Charter.,0.0,0.0,5.1
+5726a46cdd62a815002e8bd2,"the ""Social Chapter""",The Social Charter was the Social Charter set to be included into the Maastricht treaty under.,0.1333,0.0,5.961
+5726a46cdd62a815002e8bd3,1992,The Maastricht treaty signed in 1992 is the year that the treaty was signed.,0.1667,0.0,1.4161
+5726a5525951b619008f78dd,the election of the UK Labour Party to government,"The UK to subscribe to the agreement on Social Policy is due to the UK's economic growth, its social welfare system,",0.16,0.0,4.5033
+5726a5525951b619008f78de,1997,The UK formally subscribes to the Agreement on Social Policy in 1994.,0.0,0.0,1.6071
+5726a5525951b619008f78df,Works Council Directive,The directive was created in 1994,0.25,0.0,11.8495
+5726a5525951b619008f78e0,1996,The Parental Leave directive was created in 1992.,0.0,0.0,2.0093
+5726a5525951b619008f78e1,workforce consultation in businesses,The Works Council Directive required that the government establish a national plan of action for the implementation of the European Union's (EU,0.0,0.0,10.8419
+5726a638dd62a815002e8bf6,"France, Italy, Belgium, the Netherlands, Luxembourg and Germany",The European Coal and Steel Community agreement between the European Coal and Steel Community and the European Coal and Steel Community was signed on,0.0714,0.0,2.6013
+5726a638dd62a815002e8bf7,1951,The ECSC agreement established in 1999 is the year in which the ECSC was established.,0.0,0.0,2.3519
+5726a638dd62a815002e8bf8,cartels,Article 65 of the ECSC ban was a law that prohibited the use of certain chemicals in the manufacture of,0.0,0.0,10.9991
+5726a638dd62a815002e8bf9,article 66,,0.0,0.0,4.6793
+5726a638dd62a815002e8bfa,1957,,0.0,0.0,0.9938
+5726a7ecf1498d1400e8e654,Article 101(1),In which article does the Treaty of Lisbon prohibit anti-competitive agreements?,0.1667,0.0,2.288
+5726a7ecf1498d1400e8e655,the abuse of dominant position,"Article 102 of the Treaty of Lisbon prohibits the use of the word ""state"" in the title of a",0.1111,0.0,6.0525
+5726a7ecf1498d1400e8e656,Articles 106 and 107,,0.0,0.0,2.177
+5726a7ecf1498d1400e8e657,Article 102,,0.0,0.0,2.8511
+5726b58f5951b619008f7b55,2007,The concept of a social market economy introduced into EU law in 2015.,0.0,0.0,1.7205
+5726b58f5951b619008f7b56,1957,"Free movement and trade have been central to European development for over a century, with a significant impact on the continent's economic",0.0,0.0,4.5187
+5726b58f5951b619008f7b57,consumer prices,A. The free movement of goods is meant to reduce what?,0.0,0.0,9.2848
+5726b58f5951b619008f7b58,free trade,The Treaties generally limit the power of the United States to regulate the foreign trade of the United States.,0.125,0.0,8.4164
+5726b58f5951b619008f7b59,the Court of Justice,The entity that has taken the view that the goals of free trade are underpinned by the aims to improve people's well,0.0952,0.0,6.9413
+5726b718dd62a815002e8dbe,"a customs union, and the principle of non-discrimination",The process of free movement of goods is the movement of goods from one place to another.,0.0952,0.0,4.7184
+5726b718dd62a815002e8dbf,parallel importers like Mr Dassonville,The article 34 discriminated against in Procureur du Roi v Dassonville was a landmark case in,0.1053,0.0,6.0023
+5726b718dd62a815002e8dc0,private actors,The article 34 meant states could be responsible for what?,0.0,0.0,12.8667
+5726b718dd62a815002e8dc1,Commission v France,In which case were French vigilantes sabotaging shipments of Spanish Strawberries?,0.0,0.0,9.7147
+5726b718dd62a815002e8dc2,a protest that blocked heavy traffic,The Court of Justice of the European Union came to the conclusion that Austria didn't infringe upon article 34 by failing,0.087,0.0,7.6132
+5726b929f1498d1400e8e8e8,25,The minimum percent of alcohol content a German law requires all spirits and liqueurs to have.,0.0,0.0,3.3182
+5726b929f1498d1400e8e8e9,France,"The country that Rewe-Zentrale AG wished to import from is ______________________
+2. Which country did",0.0,0.0,9.2751
+5726b929f1498d1400e8e8ea,2003,The case Commission v Italy that dealt with cocoa products is the year 1998.,0.0,0.0,1.8806
+5726b929f1498d1400e8e8eb,cocoa butter,All Italian chocolate is made from all Italian chocolate.,0.0,0.0,9.327
+5726b929f1498d1400e8e8ec,motorcycles or mopeds pulling trailers,A,0.0,0.0,7.1431
+5726ba2c708984140094cf59,Keck and Mithouard,,0.0,0.0,8.654
+5726ba2c708984140094cf5a,cut throat competition,The aim of the French competition law was to do what?,0.1667,0.0,8.9025
+5726ba2c708984140094cf5b,Konsumentombudsmannen v De Agostini,The Court of Justice reviewed Swedish bans on advertising to young children under 12 in the context of a ban on advertising,0.0,0.0,7.0359
+5726ba2c708984140094cf5c,the Unfair Commercial Practices Directive,Under which Directive did the EU harmonize restrictions on restrictions on marketing and advertising?,0.1176,0.0,5.4546
+5726baf2dd62a815002e8e74,to enable people to pursue their life goals in any country through free movement,"The Treaties sought to enable the United States to establish diplomatic relations with the United Kingdom, which was a key goal of",0.1875,0.0,4.0972
+5726baf2dd62a815002e8e75,the European Community,The free movement of workers,0.0,0.0,7.5064
+5726baf2dd62a815002e8e76,citizenship,Free movement increasingly based on the idea of a universal commonwealth.,0.0,0.0,18.5614
+5726baf2dd62a815002e8e77,Steymann v Staatssecretaris van Justitie,In which case did a German man claim the right to live in Netherlands where he was a volunteer plumber?,0.0,0.0,7.3137
+5726baf2dd62a815002e8e78,"to stay, so long as there was at least an ""indirect quid pro quo"" for the work he did",The Court of Justice was entitled to Steymann because Steymann was a member of the American Bar Association and was,0.1176,0.0,3.754
+5726bc1add62a815002e8ea6,articles 1 to 7,,0.0,0.0,4.5579
+5726bc1add62a815002e8ea7,Jean-Marc Bosman,,0.0,0.0,6.2064
+5726bc1add62a815002e8ea8,Gaelic,The Court of Justice accepted to be required to teach in a Dublin college in Groner v Minister for Education.,0.0,0.0,12.6195
+5726bc1add62a815002e8ea9,Hendrix v Employee,In which case was a Dutch national not entitled to continue receiving benefits when he moved to Belgium?,0.0,0.0,12.6733
+5726bc1add62a815002e8eaa,between 3 and 14 hours a week,The Dutch woman in question worked in Germany for 12 hours.,0.125,0.0,4.0295
+5726bcde708984140094cfbf,Citizenship of the EU,The Court of Justice has been viewed as a fundamental status of member state nationals by the Court of Justice because it has been,0.0833,0.0,5.5801
+5726bcde708984140094cfc0,the number of social services that people can access wherever they move,The having an EU Citizenship increased because it has increased the number of EU citizens and has increased the number of EU countries.,0.1333,0.0,5.0462
+5726bcde708984140094cfc1,Commission v Austria,The Court stated that Austria was not allowed to hold places in Austrian schools exclusively for Austrian students.,0.1,0.0,8.3117
+5726bcde708984140094cfc2,higher education,The Court required the Court to be more accessible because it was concerned about the impact of technology on the elderly and the need,0.0,0.0,8.9211
+5726c002708984140094d073,the Treaty on the Functioning of the European Union,"The Treaty of Paris, which was signed in 1783, protects the freedom of establishment and the freedom to",0.1905,0.0,2.9307
+5726c002708984140094d074,if they were non-discriminatory,,0.0,0.0,5.1797
+5726c002708984140094d075,Reyners v Belgium,,0.0,0.0,7.0463
+5726c002708984140094d076,article 49,,0.0,0.0,4.6765
+5726c002708984140094d077,Commission v Italy,In which case did the Court of Justice hold that requiring Italian lawyers to comply with maximum tariffs unless there was an agreement with,0.0,0.0,9.41
+5726c19add62a815002e8f8a,2006,In which year did a toxic waste spill from a European ship prompt the Commission to look into legislation against waste?,0.0,0.0,1.8494
+5726c19add62a815002e8f8b,shipping toxic waste,A. The United States,0.0,0.0,9.0146
+5726c19add62a815002e8f8c,October 2007,The Court of Justice ruled that the Commission could only propose that there must be some criminal sanctions.,0.0,0.0,3.0146
+5726c19add62a815002e8f8d,2005,The competence for the Union to create criminal sentences for ecological crimes contested is:,0.0,0.0,1.7149
+5726c3da708984140094d0d9,"to people who give services ""for remuneration""",The freedom to provide services under TFEU article 56 applies to who.,0.3333,0.0,4.3562
+5726c3da708984140094d0da,because Dutch law said only people established in the Netherlands could give legal advice,The Dutch lawyer who moved to Belgium while advising a client in a social society case told him couldn't continue because he wasn,0.1818,0.0,4.3561
+5726c3da708984140094d0db,narcotic drugs,The Court of Justice reason were controlled in all member states in Josemans v Burgemeester van Maastricht,0.0,0.0,8.4097
+5726c3da708984140094d0dc,the treatment,The Dutch health authorities regarded as unnecessary in Geraets-Smits v Stichting Ziekenfonds as,0.0,0.0,10.8749
+5726c5a9f1498d1400e8eac4,the Daily Mail,,0.0,0.0,6.7401
+5726c5a9f1498d1400e8eac5,£1,The amount of capital required to start a company in the UK varies depending on the type of company and the specific circumstances.,0.0,0.0,4.3022
+5726c5a9f1498d1400e8eac6,"200,000 Danish krone","The amount of capital required to start a company varies depending on the type of company and the jurisdiction. However, in general",0.0,0.0,2.0048
+5726c5a9f1498d1400e8eac7,"creditor protection, labour rights to participate in work, or the public interest in collecting taxes",Restrictions on freedom of establishment could justify restrictions on freedom of establishment because it would limit the ability of the government to establish,0.0571,0.0,5.0547
+5726c5a9f1498d1400e8eac8,Überseering BV v Nordic Construction GmbH,The Court of Justice held that a German court couldn't deny a Dutch building company the right to enforce a contract based in,0.0,0.0,5.6841
+5725ce4d38643c19005acd4d,Fresno,The fifth-largest city in California,0.0,0.0,8.8095
+5725ce4d38643c19005acd4e,220 miles (350 km),"Fresno is located in the southern part of California, approximately 120 miles (193 km) southeast",0.2222,0.0,1.9922
+5725ce4d38643c19005acd4f,ash tree,"The name Fresno in Spanish means ""river"" or ""stream""",0.0,0.0,14.3155
+5725ce4d38643c19005acd50,ash leaf,The city of Fresno's city flag is a colorful flag that represents the city's history and culture.,0.0,0.0,16.2804
+5725ce4d38643c19005acd51,(/ˈfrɛznoʊ/ FREZ-noh),"Fresno is pronounced as ""FREH-nuh-nuh"".",0.0,0.0,2.6114
+5725cfd0271a42140099d225,1872,The Central Pacific Railroad established a station for its new line in 1869.,0.0,0.0,2.2803
+5725cfd0271a42140099d226,the convenience of the railroad and worried about flooding,"The reasons why residents moved to the town of Fresno Station were due to the availability of fresh water, the availability of",0.08,0.0,6.0267
+5725cfd0271a42140099d227,1885,In what year did Fresno become an incorporated city?,0.0,0.0,2.2274
+5725cfd0271a42140099d228,47 streetcars,The Fresno Traction Company operated in 1931.,0.0,0.0,3.5225
+5725cfd0271a42140099d229,store,"The growth of Fresno Station was sparked by the growth of the Fresno Station, which was a small, rural station",0.0,0.0,17.713
+5725d183271a42140099d23d,2.7%,,0.0,0.0,2.949
+5725d183271a42140099d23e,Chinatown,The ethnic neighborhood in Fresno had primarily Japanese residents in 1940.,0.0,0.0,3.09
+5725d183271a42140099d23f,Pinedale,"In 1942, what was North Fresno previously called?",0.0,0.0,5.1823
+5725d183271a42140099d240,an interim facility for the relocation of Fresno area Japanese Americans to internment camps,"The Pinedale Assembly Center was a federal building located in Pinedale, Wyoming, United States.",0.0,0.0,4.812
+5725d183271a42140099d241,an assembly center,"The Fresno Fairgrounds was used as a place for the fairgrounds of the Fresno Fairgrounds, a historic fair",0.0,0.0,10.0664
+5725d34aec44d21400f3d639,BankAmericard,Bank of America introduced new product in 1958.,0.0,0.0,5.8548
+5725d34aec44d21400f3d63a,BankAmericard,The name of the first successful credit card is ______________________,0.0,0.0,5.532
+5725d34aec44d21400f3d63b,to revolve a balance,The BankAmericard allowed customers to do to that they couldn't do with previous financial instruments because it allowed them to use,0.087,0.0,8.942
+5725d34aec44d21400f3d63c,1976,In what year did BankAmericard change its name?,0.0,0.0,2.3267
+5725d34aec44d21400f3d63d,Visa Inc.,BankAmericard turned into BankAmericard in 1980.,0.0,0.0,4.7332
+5725d42a89a1e219009abf58,Bill Aken,"The author of ""Walking in Fresno"" is unknown.",0.0,0.0,8.0693
+5725d42a89a1e219009abf59,Bob Gallion,"The recording of ""Walking in Fresno"" was recorded by a person named John Taylor.",0.0,0.0,7.9711
+5725d42a89a1e219009abf5a,Madera,In what town did Bill Aiken grow up.,0.0,0.0,11.7306
+5725d42a89a1e219009abf5b,The Fresno Barn,On what show did Bill Aiken make is television debut.,0.0,0.0,7.4311
+5725d42a89a1e219009abf5c,Lupe Mayorga,The adopted mother of Bill Aiken's was ______________________.,0.0,0.0,5.7942
+5725d662ec44d21400f3d687,three,Fresno has 12 large public parks.,0.0,0.0,15.6002
+5725d662ec44d21400f3d688,Roeding Park,The Fresno Chafffee Zoo,0.0,0.0,8.4775
+5725d662ec44d21400f3d689,Kearney Park,The Kearney Mansion is home to the Kearney Mansion.,0.2222,0.0,4.5536
+5725d662ec44d21400f3d68a,Shinzen Japanese Gardens,The park features is located in North Fresno,0.0,0.0,8.6802
+5725d662ec44d21400f3d68b,Kearney Park,,0.0,0.0,4.2965
+5725d7e438643c19005acdf9,Between the 1880s and World War II,During what period did downtown Fresno thrive?,0.0,0.0,1.4426
+5725d7e438643c19005acdfa,"Fresno County Courthouse (demolished), the Fresno Carnegie Public Library",The two of Fresno's most beautiful architectural buildings that are now demolished are the Fresno House and the Fresno House,0.24,0.0,3.3811
+5725d7e438643c19005acdfb,San Joaquin Light & Power Building,Grand 1401 is currently known as Grand 1401.,0.0,0.0,5.7578
+5725d7e438643c19005acdfc,Hughes Hotel,The hotel burned down,0.4,0.0,10.6943
+5725daa8ec44d21400f3d6b3,1964,In what year did Fresno get its first pedestrian mall?,0.0,0.0,2.1239
+5725daa8ec44d21400f3d6b4,Fulton Mall,The pedestrian mall renamed was the pedestrian mall.,0.25,0.0,4.0661
+5725daa8ec44d21400f3d6b5,Pierre-Auguste Renoir,,0.0,0.0,2.5691
+5725daa8ec44d21400f3d6b6,near their current locations,"The art pieces will be located in a museum, a private collection, or a public museum.",0.0,0.0,8.1213
+5725daa8ec44d21400f3d6b7,wide sidewalks,The pedestrian friendly environment after restoration will enrich the pedestrian friendly environment by providing a more enjoyable and safe experience for pedestrians.,0.0,0.0,11.8576
+5725db98ec44d21400f3d6c5,Fresno's far southeast side,"Sunnyside is located in Fresno, California.",0.0,0.0,5.8351
+5725db98ec44d21400f3d6c6,Kings Canyon Avenue and Clovis Avenue,The two major thoroughfares of Sunnyside are Sunnyside and Sunnyside.,0.1333,0.0,5.127
+5725db98ec44d21400f3d6c7,1950s through the 1970s,The most of Sunnside developed is 1990.,0.0,0.0,1.9789
+5725db98ec44d21400f3d6c8,Sunnyside,The home of the Sunnyside Country Club,0.3333,0.0,1.4483
+5725db98ec44d21400f3d6c9,William P. Bell,,0.0,0.0,6.4154
+5725dd7d89a1e219009abfea,Tower Theatre,The Tower District is centered around The Tower District.,0.2222,0.0,11.9135
+5725dd7d89a1e219009abfeb,1939,The Tower Theatre was built in 1850.,0.0,0.0,2.1651
+5725dd7d89a1e219009abfec,water tower,From what landmark within Fresno does the Tower Theatre get its name.,0.1538,0.0,11.0935
+5725dd7d89a1e219009abfed,Fresno Normal School,The original name of California State University at Fresno is Fresno State University.,0.1333,0.0,4.8602
+5725dd7d89a1e219009abfee,one-half mile,Fresno City College is located in Fresno City College District.,0.0,0.0,7.6937
+5725e1c4271a42140099d2d7,late 1970s,During what period did the Tower Theatre re-open?,0.0,0.0,2.5111
+5725e1c4271a42140099d2d8,"second and third run movies, along with classic films",The Tower Theatre showed a total of 12 movies.,0.125,0.0,6.0638
+5725e1c4271a42140099d2d9,1978,In what year did Roger Rocka's Dinner Theater & Good Company Players open.,0.0,0.0,2.0482
+5725e1c4271a42140099d2da,Fresno,Audra McDonald is from the United States.,0.0,0.0,8.3464
+5725e1c4271a42140099d2db,Evita and The Wiz,,0.0,0.0,5.4635
+5725e45689a1e219009ac048,live theater,The neighborhoods feature a mix of traditional and contemporary theater styles.,0.1818,0.0,8.7257
+5725e45689a1e219009ac049,all within a few hundred feet of each other,Some of the neighborhood's features are:,0.1538,0.0,3.3864
+5725e45689a1e219009ac04a,Tower District,"The area with the highest concentration of restaurants is the **Southwest**, as it has become an attractive area for restaurants due",0.0,0.0,11.0403
+5725e45689a1e219009ac04b,Tower District,The center for the LGBT community,0.0,0.0,10.9198
+5725e45689a1e219009ac04c,Tower District,,0.0,0.0,10.5575
+5725e748ec44d21400f3d733,early twentieth century homes,"Fresno is known for its beautiful homes, particularly in the surrounding area.",0.1333,0.0,7.6552
+5725e748ec44d21400f3d734,Storybook houses,"Fresno architects design houses by using a combination of materials, styles, and features.",0.1429,0.0,8.8328
+5725e748ec44d21400f3d735,contrasts,"The residential architecture of the Tower District is similar to other parts of Fresno, but it has some differences. The Tower",0.0,0.0,15.9427
+5725e748ec44d21400f3d736,in recent decades,The homes in Fresno have been restored to their original condition in the 1980s.,0.1333,0.0,6.4885
+5725ec8289a1e219009ac0ae,Huntington Boulevard,,0.0,0.0,6.226
+5725ec8289a1e219009ac0af,William Stranahan,"The Alta Vista Tract is a tract of land located in the San Bernardino Mountains of California, USA.",0.0,0.0,6.9645
+5725ec8289a1e219009ac0b0,1914,In what year did developers Billings & Meyering acquire the Alta Vista Tract?,0.0,0.0,2.6169
+5725ec8289a1e219009ac0b1,267,The Alta Vista Tract had five years after Billings & Meyering acquired it.,0.0,0.0,4.6549
+5725ec8289a1e219009ac0b2,Fresno Traction Company,,0.0,0.0,6.1422
+5725edfe38643c19005ace9f,"""Southwest Fresno""",The west side of Fresno is another name for the west side of Fresno.,0.1429,0.0,3.7877
+5725edfe38643c19005acea0,southwest,The west side of Fresno neighborhood lies to the 99 freeway,0.0,0.0,16.2178
+5725edfe38643c19005acea1,African-American,The west side of Fresno is the center of which ethnic community,0.0,0.0,5.554
+5725edfe38643c19005acea2,Hmong or Laotian,The two principal Asian-American groups living in the west side neighborhood of Fresno are the Chinese and the Korean.,0.0,0.0,4.7219
+5725edfe38643c19005acea3,"""West Side""",,0.0,0.0,4.2537
+5725f00938643c19005aced7,M. Theo Kearney,Kearney Boulevard is named after Kearney Boulevard.,0.2,0.0,4.1696
+5725f00938643c19005aced8,tall palm trees,Kearney Boulevard is lined with trees.,0.2222,0.0,8.7411
+5725f00938643c19005aced9,Fresno Street and Thorne Ave,Between which two streets along Kearney Boulevard were wealthy African-Americans at one time residing,0.0,0.0,6.2587
+5725f00938643c19005aceda,Brookhaven,The name given to a section of Kearney Boulevard in efforts to change the areas image.,0.0,0.0,8.8544
+5725f00938643c19005acedb,The isolated subdivision,Brookhaven is still known for its high levels of crime.,0.0,0.0,8.5908
+5725f190ec44d21400f3d76f,between the 1960s and 1990s,The public housing developments in the neighborhood were built in the 1950s.,0.0,0.0,1.1058
+5725f190ec44d21400f3d770,Fresno and B streets,The shopping center located,0.0,0.0,8.1209
+5725f190ec44d21400f3d771,Cargill Meat Solutions and Foster Farms,The two processing facilities in the neighborhood are the local grocery store and the local diner.,0.1111,0.0,5.4743
+5725f190ec44d21400f3d772,the West Side,The airport is located in the United States.,0.0,0.0,7.579
+5725f190ec44d21400f3d773,very little,"The neighborhood has a high retail activity, with a total retail activity of 100,000 customers.",0.0,0.0,9.2818
+5725f2c838643c19005aceed,Ralph Woodward,,0.0,0.0,4.1444
+5725f2c838643c19005aceee,300 acres,The answer is: 10000,0.0,0.0,2.1255
+5725f2c838643c19005aceef,"2,500",The amphitheatre at Woodward park has 10 seats.,0.0,0.0,2.5747
+5725f2c838643c19005acef0,22 miles,"The Lewis S. Eaton trail cover will cover approximately 1,000 miles.",0.1667,0.0,2.773
+5725f2c838643c19005acef1,April through October,Woodward Park is open in the month of February.,0.0,0.0,5.6441
+5725f46289a1e219009ac0fa,1946,The Sierra Sky Park Airport was formed in 1965.,0.0,0.0,1.8703
+5725f46289a1e219009ac0fb,William Smilie,,0.0,0.0,8.6458
+5725f46289a1e219009ac0fc,Sierra Sky Park,The first aviation community built is the name of the first aviation community built.,0.0,0.0,12.4148
+5725f46289a1e219009ac0fd,automobiles,The transportation law allows personal aircraft to share the roadways with what?,0.0,0.0,12.9527
+5725f46289a1e219009ac0fe,there are now numerous such communities across the United States,"Yes, there are several aviation communities such as Sierra Sky Park in the United States.",0.5217,0.0,3.9308
+5725f5b1271a42140099d371,hot and dry,"The summers in Fresno are generally mild and pleasant, with a moderate amount of sunshine and a growing season.",0.1053,0.0,6.9148
+5725f5b1271a42140099d372,July,The warmest month in Fresno is January.,0.0,0.0,8.0686
+5725f5b1271a42140099d373,around 11.5 inches,Fresno gets about 10 inches of rain per year.,0.1667,0.0,3.3503
+5725f5b1271a42140099d374,northwest,"The wind in Fresno originates from the northwest, due to the prevailing westerlies.",0.1818,0.0,17.7186
+5725f5b1271a42140099d375,"December, January and February",In which months does Fresno experience increased wind coming from the southeastern direction?,0.0,0.0,3.6358
+5725f6e138643c19005acf19,115 °F,The hottest temperature record for Fresno is 122°F (49°C) in 19,0.0,0.0,2.876
+5725f6e138643c19005acf1a,"January 6, 1913",On what date was the record low temperature in Fresno?,0.0,0.0,2.0968
+5725f6e138643c19005acf1b,1885,The most rainfall in Fresno occurred in 1950.,0.0,0.0,2.2371
+5725f6e138643c19005acf1c,2.2 inches,The most snow Fresno has ever had is:,0.0,0.0,4.5893
+5725f6e138643c19005acf1d,3.55 inches,The most rainfall recorded in a 24 hour period in Fresno is 100.,0.0,0.0,3.2845
+5725f7cd38643c19005acf23,"494,665","Fresno's population in 2010 was 1,040.",0.0,0.0,3.1567
+5725f7cd38643c19005acf24,49.6%,The percentage of whit people in Fresno in 2010 is:,0.0,0.0,2.2666
+5725f7cd38643c19005acf25,"8,525",The answer is: 2010,0.0,0.0,3.363
+5725f7cd38643c19005acf26,30.0%,The percentage of Non-Hispanic Whites in 2010 is 44.4%.,0.0,0.0,2.0135
+5725f7cd38643c19005acf27,"4,404.5 people",The answer is: 2010,0.0,0.0,3.8761
+5725f8f5ec44d21400f3d7b1,"68,511",The answer is: 2,0.0,0.0,3.4775
+5725f8f5ec44d21400f3d7b2,19.3%,The percentage of a female householder with no husband present is 50%.,0.0,0.0,2.6988
+5725f8f5ec44d21400f3d7b3,"1,388","There were approximately 1,000 same-sex married couples or partnerships in the United States in 20",0.0,0.0,2.83
+5725f8f5ec44d21400f3d7b4,3.62,The average family size was 2.5.,0.0,0.0,2.803
+5725f8f5ec44d21400f3d7b5,3.07,The average household size was 2.5 people.,0.0,0.0,2.9093
+5725fabc89a1e219009ac128,"427,652",The Census Bureau provides the answer to this question by analyzing the data from the 2000 census.,0.0,0.0,3.4187
+5725fabc89a1e219009ac129,"149,025",The answer is: 2000,0.0,0.0,2.7203
+5725fabc89a1e219009ac12a,8.4%,The percentage of Black or African-Americans living in the city is 30%.,0.0,0.0,2.8603
+5725fabc89a1e219009ac12b,a third,The Asian population was Hmong.,0.0,0.0,11.7202
+5725fabc89a1e219009ac12c,"4,097.9 people per square mile","The population density in 2000 was approximately 1,000 people per square kilometer.",0.375,0.0,2.244
+5725fb8138643c19005acf3f,To avoid interference with existing VHF television stations,Fresno only has UHF television stations because UHF television stations are used to transmit high-definition video and audio signals,0.2222,0.0,3.748
+5725fb8138643c19005acf40,KMJ-TV,"The very first television station to broadcast in Fresno was the Fresno Television Station, which was established in 19",0.0,0.0,7.1256
+5725fb8138643c19005acf41,"June 1, 1953","The KMJ-TV first broadcast was on November 1, 1995.",0.1818,0.0,2.1857
+5725fb8138643c19005acf42,NBC affiliate KSEE,"KMJ is now referred to as ""KMJ"" because it was once a popular online community for people who shared",0.0,0.0,8.4647
+5725fb8138643c19005acf43,KGPE,The CBS affiliate in Fresno is ABC Corporation.,0.0,0.0,7.7546
+5725fcbe271a42140099d3ad,State Route 99,The route connects Fresno with the California Central Valley.,0.2,0.0,3.2334
+5725fcbe271a42140099d3ae,the Sierra Freeway,State Route 168 is another name for State Route 168.,0.0,0.0,9.3259
+5725fcbe271a42140099d3af,State Route 41,The Yosemite Freeway is another name for the Yosemite Freeway.,0.0,0.0,5.4035
+5725fcbe271a42140099d3b0,west,The answer is: A,0.0,0.0,14.2362
+5725fe63ec44d21400f3d7dd,Fresno,The largest city not connected to an interstate highway,0.0,0.0,8.9028
+5725fe63ec44d21400f3d7de,1950s,In what year was the Interstate Highway System created?,0.0,0.0,2.4239
+5725fe63ec44d21400f3d7df,99,The State Route has been in discussion to upgrade to interstate standards.,0.0,0.0,4.8621
+5725fe63ec44d21400f3d7e0,rapidly raising population and traffic in cities along SR 99,The desire to have SR 99 improved to be of interstate standards is a significant factor contributing to the desire to have,0.1379,0.0,5.6251
+5725ff8238643c19005acf49,Amtrak San Joaquins,,0.0,0.0,5.3706
+5725ff8238643c19005acf4a,Downtown Fresno,"The Santa Fe Railroad Depot is located in Santa Fe, New Mexico.",0.0,0.0,4.7564
+5725ff8238643c19005acf4b,Burlington Northern Santa Fe Railway and Union Pacific Railroad,The two railroads have railyards in the city of Fresno.,0.0,0.0,2.9939
+5725ff8238643c19005acf4c,San Joaquin Valley Railroad,,0.0,0.0,4.6027
+5725ff8238643c19005acf4d,Fresno,The city is planned to be a part of the California High Speed Rail.,0.0,0.0,8.3886
+57105da9a58dae1900cd699e,the southern and central parts of France,France's Huguenot population largely centered in France.,0.1538,0.0,3.2222
+57105da9a58dae1900cd699f,about one-eighth the number,The proportion of Huguenots to Catholics at their peak is:,0.0,0.0,6.1441
+57105da9a58dae1900cd69a0,from 1562 to 1598,The Wars of Religion were fought between 1300 and 1389.,0.0,0.0,1.4163
+57105da9a58dae1900cd69a1,the Edict of Nantes,"The Wars of Religion were a series of conflicts between Catholics and Protestants in Europe, which lasted from 1562",0.1,0.0,3.2119
+57105da9a58dae1900cd69a2,"granted the Huguenots substantial religious, political and military autonomy",The agreement did not do anything.,0.0,0.0,5.8661
+57106185b654c5140001f8db,derision,The term Huguenot was originally meant to confer.,0.0,0.0,10.2643
+57106185b654c5140001f8dc,Besançon Hugues,The term may be related to what politician from Switzerland.,0.0,0.0,6.8218
+57106185b654c5140001f8dd,Geneva,The center of the Calvinist movement in Switzerland was Zurich.,0.0,0.0,12.1763
+57106185b654c5140001f8de,Amboise plot,The plot to usurp power from the French House of Guise,0.1818,0.0,8.3608
+57106185b654c5140001f8df,1560,The attempt took place in 1990.,0.0,0.0,2.6954
+57106644b654c5140001f8e5,availability of the Bible in vernacular languages,"The spread of Protestantism in France was a complex and multifaceted process that involved a combination of religious, political, and cultural factors",0.16,0.0,4.8393
+57106644b654c5140001f8e6,Around 1294,The first French language bible appeared in the 12th century.,0.0,0.0,2.9214
+57106644b654c5140001f8e7,Guyard de Moulin,The translation of the scriptures is:,0.0,0.0,9.6458
+57106644b654c5140001f8e8,1487,"An illustrated, paraphrased version of this appeared when.",0.0,0.0,3.3333
+57106644b654c5140001f8e9,Paris,The United States,0.0,0.0,7.3415
+57106d2fb654c5140001f8ef,villes de sûreté,The towns granted to the Huguenots in 1598 collectively called The Huguenots in 15,0.0,0.0,6.1508
+57106d2fb654c5140001f8f0,Montpellier,The most important of these cities or towns was the city of Athens.,0.0,0.0,3.443
+57106d2fb654c5140001f8f1,1622,France laid siege to Montpellier in 1793,0.0,0.0,2.5644
+57106d2fb654c5140001f8f2,Edict of Alès,The Proclamation officially ended limited Huguenot autonomy.,0.0,0.0,5.6807
+57106d2fb654c5140001f8f3,1629,"The proclamation was issued on March 1, 1863.",0.0,0.0,2.6742
+571077ecb654c5140001f909,at the Cape of Good Hope,The first Huguenot colonists settled in the 16th century in what region of France?,0.1176,0.0,3.6051
+571077ecb654c5140001f90a,Cape Town,The modern city is located on the original Huguenot colony.,0.0,0.0,8.0184
+571077ecb654c5140001f90b,Maria de la Queillerie,The first Huguenot to arrive at the Cape of Good Hope was Jacques Cartier.,0.0,0.0,8.3013
+571077ecb654c5140001f90c,Dutch East India Company,The trading company helped settle Huguenots near the Cape.,0.1818,0.0,4.0948
+571077ecb654c5140001f90d,1700,The number of new Huguenot colonists declined after what year?,0.0,0.0,1.7405
+57107932a58dae1900cd69ca,1624,The Huguenots colonized in North America in the 17th century.,0.0,0.0,2.436
+57107932a58dae1900cd69cb,Jessé de Forest,,0.0,0.0,8.8761
+57107932a58dae1900cd69cc,L'Église française à la Nouvelle-Amsterdam,The name of the first Huguenot church in the New World is...,0.0,0.0,2.5236
+57107932a58dae1900cd69cd,L'Eglise du Saint-Esprit,By what name is that first Huguenot church known today.,0.0,0.0,2.7173
+57107932a58dae1900cd69ce,Brooklyn,The Huguenots were the first Europeans to live in what modern New York borough?,0.0,0.0,11.4489
+57107a3ea58dae1900cd69de,"Charleston, South Carolina","The Huguenots settled near the city of New Orleans, Louisiana.",0.0,0.0,3.2022
+57107a3ea58dae1900cd69df,the Charleston Orange district,The Huguenot nobility settled in South Carolina in the 17th century.,0.0,0.0,8.415
+57107a3ea58dae1900cd69e0,1697,The Huguenots secured the right to own land in the Baronies by 1685.,0.0,0.0,2.0863
+57107a3ea58dae1900cd69e1,the British Landgrave Edmund Bellinger,From whom did the Huguenots in South Carolina purchase land from?,0.0,0.0,6.5103
+57107a3ea58dae1900cd69e2,Pons,,0.0,0.0,8.4893
+57107c24a58dae1900cd69e8,William III of Orange,Louis XIV's main rival is...,0.0,0.0,3.8565
+57107c24a58dae1900cd69e9,King of England,William would eventually gain what throne.,0.0,0.0,4.2369
+57107c24a58dae1900cd69ea,League of Augsburg,The coalition rose up to oppose Louis XIV's France because Louis XIV was a monarch who ruled France from 164,0.0,0.0,2.9401
+57107c24a58dae1900cd69eb,Dutch Republic,With what European country did the Huguenots feel kinship for emigration to?,0.0,0.0,10.5762
+57107c24a58dae1900cd69ec,1672,France and the Dutch fought in the 17th century.,0.0,0.0,2.6208
+57107d73b654c5140001f91d,Edict of Fontainebleau,The proclamation abolished protestantism in France.,0.0,0.0,2.3312
+57107d73b654c5140001f91e,1685,"The edict of Tolerance was declared on March 15, 1555.",0.0,0.0,2.0436
+57107d73b654c5140001f91f,Louis XIV,The Declaration of the Rights of Man and of the Citizen,0.0,0.0,5.3123
+57107d73b654c5140001f920,"500,000",The Huguenots fled France by the 1700s.,0.0,0.0,2.1237
+57107e6ca58dae1900cd69f2,Catholic Church in France,The Huguenots were a group of French Protestants who opposed the Catholic Church.,0.2857,0.0,6.7911
+57107e6ca58dae1900cd69f3,St. Bartholomew's Day massacre,"The worst example of Huguenot persecution is the execution of the Huguenot leader, Huguenot de Montmore",0.0,0.0,2.3033
+57107e6ca58dae1900cd69f4,"5,000 to 30,000",The Huguenots were killed during the purge of 1685.,0.0,0.0,1.6169
+57107e6ca58dae1900cd69f5,their own militia,"The Huguenots defended themselves by forming alliances with other Protestant groups, such as the Huguenots of France and the",0.0,0.0,12.3102
+57107e6ca58dae1900cd69f6,some of the Huguenots were nobles trying to establish separate centers of power in southern France,A non-religious reason for the massacre was that the massacre was a result of a lack of trust in the government and,0.1935,0.0,5.1428
+57108073b654c5140001f925,Huguenot rebellions,The civil wars caused by the Huguenots were a series of conflicts between the Huguenots and the French monarchy.,0.0,0.0,5.1826
+57108073b654c5140001f926,southwestern France,The uprisings took place in the late 19th century in the United States.,0.0,0.0,11.625
+57108073b654c5140001f927,between 1621 and 1629,The rebellions took place in the late 18th century.,0.0,0.0,1.8723
+57108073b654c5140001f928,Henry IV,The welfare of the group is King and former Huguenot looked out for the welfare of the group.,0.0,0.0,5.0331
+57108073b654c5140001f929,Louis XIII,The successor to Henry resumed persecution of the Huguenots.,0.0,0.0,7.5748
+57108198b654c5140001f937,one million,The number of protestants in France today is 1.,0.0,0.0,9.5607
+57108198b654c5140001f938,2%,The percentage of France's population that is protestant today is 30%.,0.0,0.0,3.4662
+57108198b654c5140001f939,Alsace,The northern province in France has a large protestant population.,0.0,0.0,3.3079
+57108198b654c5140001f93a,Cévennes,The southern region where protestants are concentrated is:,0.0,0.0,6.8486
+57108198b654c5140001f93b,Australia,The country currently has a group who call themselves Huguenots.,0.0,0.0,7.9487
+57108c95b654c5140001f979,New Rochelle,The city north of New York was settled by Huguenots.,0.1818,0.0,4.3559
+57108c95b654c5140001f97a,New Paltz,The town in upstate New York was settled by Huguenots.,0.1818,0.0,4.33
+57108c95b654c5140001f97b,"""Huguenot Street Historic District"" in New Paltz",The Huguenot area is designated as a historical landmark because it is a significant historical landmark that has played a crucial role,0.08,0.0,4.2215
+57108c95b654c5140001f97c,the oldest street in the United States of America,The location within this district is located within the city of [City Name].,0.1111,0.0,4.0072
+57108c95b654c5140001f97d,Staten Island,In what borough is there a neighborhood called Huguenot?,0.0,0.0,6.5533
+57108d69b654c5140001f983,the Dutch Republic,The country initially received the largest number of Huguenot refugees is:,0.0,0.0,8.4989
+57108d69b654c5140001f984,"an estimated total of 75,000 to 100,000 people",The number of refugees emigrated to the Dutch Republic is 10.,0.25,0.0,1.8652
+57108d69b654c5140001f985,ca. 2 million,The population of the Dutch Republic before this emigration was approximately 1 million.,0.1429,0.0,4.9123
+57108d69b654c5140001f986,Amsterdam and the area of West Frisia,The two areas in the Republic were the first to grant rights to the Huguenots.,0.0,0.0,5.8769
+57108d69b654c5140001f987,the revocation of the Edict of Nantes,The emigration of Huguenot refugees.,0.2222,0.0,2.5301
+57108ee6a58dae1900cd6a1a,Tours,"The Gate of King Hugo is located in the city of Paris, France.",0.0,0.0,16.3108
+57108ee6a58dae1900cd6a1b,Huguon,By what other name was the Gate known?,0.0,0.0,12.7533
+57108ee6a58dae1900cd6a1c,the ghost of le roi Huguet,The gate is allegedly haunted by the ghost of a former employee.,0.2857,0.0,5.8779
+57108ee6a58dae1900cd6a1d,prétendus réformés,"By what name were the ""supposedly reformed"" known.",0.0,0.0,5.7689
+57108ee6a58dae1900cd6a1e,night,The reformed supposedly gathered to engage in Huguenot rituals was during the late 17th century.,0.0,0.0,16.1996
+571090abb654c5140001f995,Canterbury,The Huguenots and Walloons settled in England in the 17th century.,0.0,0.0,13.1825
+571090abb654c5140001f996,The Weavers,The site of a weaving school in Canterbury is the site of a weaving school.,0.0,0.0,6.8701
+571090abb654c5140001f997,economic separation,The social construct of Huguenot refugees in Canterbury practice refers to the social construct of the French-speaking Protestants who fled,0.0,0.0,12.9455
+571090abb654c5140001f998,"Kent, particularly Sandwich, Faversham and Maidstone",The English towns were sites of Huguenot settlement because they were located in the southern part of the English-speaking world,0.0,0.0,4.1536
+571090abb654c5140001f999,a restaurant,The Weaving House currently is located on the site of The Weaving House.,0.0,0.0,11.694
+57109180a58dae1900cd6a40,"Dublin, Cork, Youghal and Waterford",The Irish cities had Huguenot mayors in the 1600s and 1700s,0.1429,0.0,2.5757
+57109180a58dae1900cd6a41,Cork City,The French Church Street is in what Irish town?,0.0,0.0,6.39
+57109180a58dae1900cd6a42,Dublin,"D'Olier Street is a street in the city of D'Olier, Italy.",0.0,0.0,8.6926
+57109180a58dae1900cd6a43,a High Sheriff and one of the founders of the Bank of Ireland,D'Olier Street is named after whom,0.0,0.0,4.1207
+57109180a58dae1900cd6a44,1696,The French church in Portarlington was built in the 17th century.,0.0,0.0,2.6301
+57109275b654c5140001f99f,brain drain,The common term for the loss of key members of French society to Huguenot emigration is the loss of key members of,0.0,0.0,12.2983
+57109275b654c5140001f9a0,New France,France's primary colony in the New World,0.25,0.0,4.3965
+57109275b654c5140001f9a1,non-Catholics,"The persons who were not allowed to settle in New France were:
+(A) French settlers
+(B) French",0.0,0.0,6.5274
+57109275b654c5140001f9a2,Seven Years' War,The French and Indian War was the New World aspect of what European conflict?,0.1333,0.0,4.123
+57109275b654c5140001f9a3,1759-60,The British defeated the British in the American Revolutionary War in 1775.,0.0,0.0,2.7853
+571093aba58dae1900cd6a5c,Henry of Navarre,Henry IV was known as before taking the throne because he was a young man who was not yet old enough to take the,0.0833,0.0,3.2918
+571093aba58dae1900cd6a5d,1598,When Henry issued the Edict of Nantes,0.0,0.0,1.2533
+571093aba58dae1900cd6a5e,granted the Protestants equality with Catholics,"The Edict of Nantes, issued in 1598, was a major event in the history of Hug",0.0,0.0,7.3646
+571093aba58dae1900cd6a5f,the founding of new Protestant churches,The edict protected Catholics by encouraging what?,0.0,0.0,5.4739
+571093aba58dae1900cd6a60,Protestantism,Henry renounced upon ascending the throne because he was dissatisfied with the monarchy and wanted to establish a more democratic and secular,0.0,0.0,9.7892
+571094b7a58dae1900cd6a66,education of children as Catholics,The requirement of Huguenot children after the Edict was revoked was that they had to be able to read and,0.1739,0.0,8.0434
+571094b7a58dae1900cd6a67,prohibited emigration,The revocation restricted Huguenot travel because it limited the ability of Huguenots to travel to France and restricted their,0.0,0.0,13.5331
+571094b7a58dae1900cd6a68,Four thousand,The number of Huguenots emigrated to North America as colonists is 10.,0.0,0.0,8.0724
+571094b7a58dae1900cd6a69,"""new converts""",The Huguenots who stayed in France eventually known as The French Revolutionaries,0.0,0.0,7.2441
+571094b7a58dae1900cd6a6a,"Holland, Prussia, and South Africa","The Huguenot refugees settled in various parts of Europe, including North America, where they were attracted by the promise of",0.0,0.0,3.8623
+571095a8a58dae1900cd6a76,Switzerland and the Netherlands,The first two destinations of Huguenot emigres were the Netherlands and France.,0.3077,0.0,4.2965
+571095a8a58dae1900cd6a77,1555,The French colony in modern day Brazil was founded in 1807.,0.0,0.0,1.9239
+571095a8a58dae1900cd6a78,France Antarctique,The Brazilian French colony was a colony that was established in 1807.,0.0,0.0,6.9022
+571095a8a58dae1900cd6a79,1560,In what year was Fort Coligny destroyed,0.0,0.0,2.7911
+571095a8a58dae1900cd6a7a,the Guanabara Confession of Faith,By what document did the Huguenots confess their faith to the Portuguese in Brazil.,0.125,0.0,4.959
+5710968aa58dae1900cd6a86,Afrikaans,The answer is: English,0.0,0.0,2.9346
+5710968aa58dae1900cd6a87,wine industry,The South African industry descended from Huguenot settlers,0.2222,0.0,9.3319
+5710968aa58dae1900cd6a88,Western Cape province,"The former Huguenot farms in South Africa are located in the provinces of South Africa, Namibia, and Botswana.",0.0,0.0,4.9652
+5710968aa58dae1900cd6a89,surnames,The characteristic identifies the French ancestry of some South Africans.,0.0,0.0,14.8898
+571097baa58dae1900cd6a98,Paul Revere,The Revolutionary War midnight rider was a Huguenot descendant.,0.0,0.0,6.8459
+571097baa58dae1900cd6a99,Henry Laurens,The signer of the Articles of Confederation was descended from Huguenots.,0.0,0.0,3.3933
+571097baa58dae1900cd6a9a,"Charleston, South Carolina",The last Huguenot congregation in the US is the Huguenot congregation in New York City,0.0,0.0,4.1306
+571097baa58dae1900cd6a9b,Manakin Episcopal Church,The church in Virginia is maintained by Huguenots as a historic shrine.,0.1538,0.0,7.5507
+571097baa58dae1900cd6a9c,Texas,In what state is the largest Huguenot Society located.,0.0,0.0,12.0663
+571098f8a58dae1900cd6ab2,lace,The industry centered in Bedfordshire was the textile industry.,0.0,0.0,19.196
+571098f8a58dae1900cd6ab3,'Bucks Point',The style of lace is erroneously believed by some to have Huguenot influence.,0.0,0.0,7.9467
+571098f8a58dae1900cd6ab4,twenty-five widows who settled in Dover,Huguenot lacemakers in the 19th century refer to lacemakers who specialized in creating lace for the French,0.1905,0.0,6.3307
+571098f8a58dae1900cd6ab5,first half of the eighteenth century,Mechlin lace developed in the late 19th century.,0.1667,0.0,5.2588
+571099b2b654c5140001f9b3,Dorotheenstadt and Friedrichstadt,"The two Huguenot neighborhoods created in Berlin were the ""Huguenot neighborhood"" and the ""Huguen",0.1429,0.0,4.777
+571099b2b654c5140001f9b4,one-fifth,The portion of Berlin's population spoken French by 1700,0.0,0.0,6.668
+571099b2b654c5140001f9b5,in protest against the occupation of Prussia by Napoleon,Berlin Huguenots switched to German from French in their services because of the following reasons:,0.1818,0.0,5.1967
+571099b2b654c5140001f9b6,1806-07,The occupation took place in the 19th century.,0.0,0.0,2.9138
+571099b2b654c5140001f9b7,"Fredericia (Denmark), Berlin, Stockholm, Hamburg, Frankfurt, Helsinki, and Emden",The other Northern European cities had Huguenot congregations.,0.0,0.0,3.8387
+5710e8c8a58dae1900cd6b26,Prussia,The Calvinist ruler in the central European country was The Netherlands,0.0,0.0,10.6158
+5710e8c8a58dae1900cd6b27,Cévennes,"After Huguenots fled France, their last remaining bastion was where.",0.0,0.0,4.1858
+5710e8c8a58dae1900cd6b28,Camisards,The 18th century Huguenot group called themselves.,0.0,0.0,6.6836
+5710e8c8a58dae1900cd6b29,the Catholic Church in the region,The Camisards rose up against the British to fight for independence.,0.0,0.0,5.5978
+5710e8c8a58dae1900cd6b2a,1702 and 1709,The French troops put down the Camisard uprisings between 1793 and 1794.,0.1538,0.0,2.0088
+5710e9f8a58dae1900cd6b30,Jacksonville,The 16th century Huguenot settlement near what modern day Florida city,0.0,0.0,6.0659
+5710e9f8a58dae1900cd6b31,Jean Ribault,,0.0,0.0,6.2921
+5710e9f8a58dae1900cd6b32,Fort Caroline,The name of the Florida Huguenot colony is the Florida Huguenot colony,0.0,0.0,7.6018
+5710e9f8a58dae1900cd6b33,Spanish,The army attacked and destroyed this colony.,0.0,0.0,12.4469
+5710e9f8a58dae1900cd6b34,1565,The colony was destroyed in 1607.,0.0,0.0,2.3392
+5710eb6fb654c5140001fa17,Charlesfort,The first Huguenot outpost in South Carolina,0.0,0.0,8.5731

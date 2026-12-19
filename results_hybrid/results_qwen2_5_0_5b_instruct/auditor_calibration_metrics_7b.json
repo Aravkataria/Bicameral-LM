@@ -1,0 +1,15 @@
+{
+  "model_id": "Qwen/Qwen2.5-0.5B-Instruct",
+  "split_layer_idx": 12,
+  "val_samples": 160,
+  "val_accuracy_pct": 83.12,
+  "val_auroc": 0.8662,
+  "val_auroc_95ci": [
+    0.7986,
+    0.9209
+  ],
+  "length_only_auroc_raw": 0.1264,
+  "length_only_auroc_inverted_brevity": 0.8736,
+  "brier_score": 0.1204,
+  "checkpoint_sha256": "85df845ba898887c77d16f4d5fe9e8352a2412fc18244e578a8e12bba7245e6d"
+}

@@ -1,0 +1,138 @@
+[
+  {
+    "tau": 0.1,
+    "admission_rate_pct": 63.75,
+    "precision": 0.7843,
+    "recall": 1.0,
+    "f1": 0.8791,
+    "accuracy": 0.8625
+  },
+  {
+    "tau": 0.15,
+    "admission_rate_pct": 63.75,
+    "precision": 0.7843,
+    "recall": 1.0,
+    "f1": 0.8791,
+    "accuracy": 0.8625
+  },
+  {
+    "tau": 0.2,
+    "admission_rate_pct": 63.75,
+    "precision": 0.7843,
+    "recall": 1.0,
+    "f1": 0.8791,
+    "accuracy": 0.8625
+  },
+  {
+    "tau": 0.25,
+    "admission_rate_pct": 63.75,
+    "precision": 0.7843,
+    "recall": 1.0,
+    "f1": 0.8791,
+    "accuracy": 0.8625
+  },
+  {
+    "tau": 0.3,
+    "admission_rate_pct": 63.12,
+    "precision": 0.7921,
+    "recall": 1.0,
+    "f1": 0.884,
+    "accuracy": 0.8688
+  },
+  {
+    "tau": 0.35,
+    "admission_rate_pct": 63.12,
+    "precision": 0.7921,
+    "recall": 1.0,
+    "f1": 0.884,
+    "accuracy": 0.8688
+  },
+  {
+    "tau": 0.4,
+    "admission_rate_pct": 63.12,
+    "precision": 0.7921,
+    "recall": 1.0,
+    "f1": 0.884,
+    "accuracy": 0.8688
+  },
+  {
+    "tau": 0.45,
+    "admission_rate_pct": 63.12,
+    "precision": 0.7921,
+    "recall": 1.0,
+    "f1": 0.884,
+    "accuracy": 0.8688
+  },
+  {
+    "tau": 0.5,
+    "admission_rate_pct": 63.12,
+    "precision": 0.7921,
+    "recall": 1.0,
+    "f1": 0.884,
+    "accuracy": 0.8688
+  },
+  {
+    "tau": 0.55,
+    "admission_rate_pct": 63.12,
+    "precision": 0.7921,
+    "recall": 1.0,
+    "f1": 0.884,
+    "accuracy": 0.8688
+  },
+  {
+    "tau": 0.6,
+    "admission_rate_pct": 63.12,
+    "precision": 0.7921,
+    "recall": 1.0,
+    "f1": 0.884,
+    "accuracy": 0.8688
+  },
+  {
+    "tau": 0.65,
+    "admission_rate_pct": 63.12,
+    "precision": 0.7921,
+    "recall": 1.0,
+    "f1": 0.884,
+    "accuracy": 0.8688
+  },
+  {
+    "tau": 0.7,
+    "admission_rate_pct": 62.5,
+    "precision": 0.8,
+    "recall": 1.0,
+    "f1": 0.8889,
+    "accuracy": 0.875
+  },
+  {
+    "tau": 0.75,
+    "admission_rate_pct": 62.5,
+    "precision": 0.8,
+    "recall": 1.0,
+    "f1": 0.8889,
+    "accuracy": 0.875
+  },
+  {
+    "tau": 0.8,
+    "admission_rate_pct": 60.0,
+    "precision": 0.8021,
+    "recall": 0.9625,
+    "f1": 0.875,
+    "accuracy": 0.8625
+  },
+  {
+    "tau": 0.85,
+    "admission_rate_pct": 59.38,
+    "precision": 0.8,
+    "recall": 0.95,
+    "f1": 0.8686,
+    "accuracy": 0.8562
+  },
+  {
+    "tau": 0.9,
+    "admission_rate_pct": 54.37,
+    "precision": 0.8046,
+    "recall": 0.875,
+    "f1": 0.8383,
+    "accuracy": 0.8313
+  }
+]

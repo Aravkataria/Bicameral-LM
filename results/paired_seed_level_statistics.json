@@ -1,0 +1,408 @@
+{
+  "n_seeds": 5,
+  "seeds": [
+    41,
+    42,
+    43,
+    44,
+    45
+  ],
+  "comparisons_vs_baseline": {
+    "Random_Drop": {
+      "vault_perplexity": {
+        "mean_arm": 167.02800000000002,
+        "std_arm": 34.834733672011915,
+        "mean_baseline": 153.424,
+        "std_baseline": 37.5831927861378,
+        "mean_diff": 13.604,
+        "std_diff": 67.9041,
+        "ci_95": [
+          -70.7101,
+          97.9181
+        ],
+        "cohen_d": 0.2,
+        "t_statistic": 0.448,
+        "p_value_t": 0.6774,
+        "p_value_wilcoxon": 1.0
+      },
+      "vault_f1": {
+        "mean_arm": 0.07514000000000001,
+        "std_arm": 0.012486512723735157,
+        "mean_baseline": 0.07292000000000001,
+        "std_baseline": 0.004073327877792309,
+        "mean_diff": 0.0022,
+        "std_diff": 0.0121,
+        "ci_95": [
+          -0.0129,
+          0.0173
+        ],
+        "cohen_d": 0.183,
+        "t_statistic": 0.409,
+        "p_value_t": 0.7037,
+        "p_value_wilcoxon": 0.625
+      },
+      "vault_em": {
+        "mean_arm": 0.005200000000000001,
+        "std_arm": 0.004816637831516918,
+        "mean_baseline": 0.0008,
+        "std_baseline": 0.0017888543819998318,
+        "mean_diff": 0.0044,
+        "std_diff": 0.0057,
+        "ci_95": [
+          -0.0027,
+          0.0115
+        ],
+        "cohen_d": 0.768,
+        "t_statistic": 1.718,
+        "p_value_t": 0.1609,
+        "p_value_wilcoxon": 0.25
+      },
+      "distinct_1": {
+        "mean_arm": 0.28748,
+        "std_arm": 0.012916539784323043,
+        "mean_baseline": 0.28542,
+        "std_baseline": 0.022498711074192667,
+        "mean_diff": 0.0021,
+        "std_diff": 0.0299,
+        "ci_95": [
+          -0.035,
+          0.0391
+        ],
+        "cohen_d": 0.069,
+        "t_statistic": 0.154,
+        "p_value_t": 0.8849,
+        "p_value_wilcoxon": 1.0
+      }
+    },
+    "Length_Control": {
+      "vault_perplexity": {
+        "mean_arm": 1898.922,
+        "std_arm": 1644.4219960125808,
+        "mean_baseline": 153.424,
+        "std_baseline": 37.5831927861378,
+        "mean_diff": 1745.498,
+        "std_diff": 1667.9325,
+        "ci_95": [
+          -325.5137,
+          3816.5097
+        ],
+        "cohen_d": 1.047,
+        "t_statistic": 2.34,
+        "p_value_t": 0.0794,
+        "p_value_wilcoxon": 0.0625
+      },
+      "vault_f1": {
+        "mean_arm": 0.040639999999999996,
+        "std_arm": 0.031353516549184716,
+        "mean_baseline": 0.07292000000000001,
+        "std_baseline": 0.004073327877792309,
+        "mean_diff": -0.0323,
+        "std_diff": 0.0341,
+        "ci_95": [
+          -0.0746,
+          0.01
+        ],
+        "cohen_d": -0.948,
+        "t_statistic": -2.119,
+        "p_value_t": 0.1014,
+        "p_value_wilcoxon": 0.125
+      },
+      "vault_em": {
+        "mean_arm": 0.013600000000000001,
+        "std_arm": 0.009633275663033836,
+        "mean_baseline": 0.0008,
+        "std_baseline": 0.0017888543819998318,
+        "mean_diff": 0.0128,
+        "std_diff": 0.0104,
+        "ci_95": [
+          -0.0001,
+          0.0257
+        ],
+        "cohen_d": 1.236,
+        "t_statistic": 2.764,
+        "p_value_t": 0.0506,
+        "p_value_wilcoxon": 0.125
+      },
+      "distinct_1": {
+        "mean_arm": 0.40348000000000006,
+        "std_arm": 0.24214172915877183,
+        "mean_baseline": 0.28542,
+        "std_baseline": 0.022498711074192667,
+        "mean_diff": 0.1181,
+        "std_diff": 0.2442,
+        "ci_95": [
+          -0.1851,
+          0.4213
+        ],
+        "cohen_d": 0.483,
+        "t_statistic": 1.081,
+        "p_value_t": 0.3405,
+        "p_value_wilcoxon": 0.4375
+      }
+    },
+    "Best_of_K_Likelihood": {
+      "vault_perplexity": {
+        "mean_arm": 183.38000000000002,
+        "std_arm": 35.09272004276671,
+        "mean_baseline": 153.424,
+        "std_baseline": 37.5831927861378,
+        "mean_diff": 29.956,
+        "std_diff": 62.7126,
+        "ci_95": [
+          -47.912,
+          107.824
+        ],
+        "cohen_d": 0.478,
+        "t_statistic": 1.068,
+        "p_value_t": 0.3456,
+        "p_value_wilcoxon": 0.4375
+      },
+      "vault_f1": {
+        "mean_arm": 0.07292,
+        "std_arm": 0.0021672563300172867,
+        "mean_baseline": 0.07292000000000001,
+        "std_baseline": 0.004073327877792309,
+        "mean_diff": -0.0,
+        "std_diff": 0.0033,
+        "ci_95": [
+          -0.0041,
+          0.0041
+        ],
+        "cohen_d": -0.0,
+        "t_statistic": -0.0,
+        "p_value_t": 1.0,
+        "p_value_wilcoxon": 1.0
+      },
+      "vault_em": {
+        "mean_arm": 0.0004,
+        "std_arm": 0.0008944271909999159,
+        "mean_baseline": 0.0008,
+        "std_baseline": 0.0017888543819998318,
+        "mean_diff": -0.0004,
+        "std_diff": 0.0009,
+        "ci_95": [
+          -0.0015,
+          0.0007
+        ],
+        "cohen_d": -0.447,
+        "t_statistic": -1.0,
+        "p_value_t": 0.3739,
+        "p_value_wilcoxon": 1.0
+      },
+      "distinct_1": {
+        "mean_arm": 0.28768,
+        "std_arm": 0.009356388192032229,
+        "mean_baseline": 0.28542,
+        "std_baseline": 0.022498711074192667,
+        "mean_diff": 0.0023,
+        "std_diff": 0.0182,
+        "ci_95": [
+          -0.0203,
+          0.0249
+        ],
+        "cohen_d": 0.124,
+        "t_statistic": 0.278,
+        "p_value_t": 0.7951,
+        "p_value_wilcoxon": 1.0
+      }
+    },
+    "True_Bicameral_LM": {
+      "vault_perplexity": {
+        "mean_arm": 1044.846,
+        "std_arm": 641.7124958499717,
+        "mean_baseline": 153.424,
+        "std_baseline": 37.5831927861378,
+        "mean_diff": 891.422,
+        "std_diff": 629.7744,
+        "ci_95": [
+          109.4539,
+          1673.3901
+        ],
+        "cohen_d": 1.415,
+        "t_statistic": 3.165,
+        "p_value_t": 0.034,
+        "p_value_wilcoxon": 0.0625
+      },
+      "vault_f1": {
+        "mean_arm": 0.0002,
+        "std_arm": 0.00044721359549995795,
+        "mean_baseline": 0.07292000000000001,
+        "std_baseline": 0.004073327877792309,
+        "mean_diff": -0.0727,
+        "std_diff": 0.0038,
+        "ci_95": [
+          -0.0774,
+          -0.068
+        ],
+        "cohen_d": -19.195,
+        "t_statistic": -42.922,
+        "p_value_t": 0.0,
+        "p_value_wilcoxon": 0.0625
+      },
+      "vault_em": {
+        "mean_arm": 0.0,
+        "std_arm": 0.0,
+        "mean_baseline": 0.0008,
+        "std_baseline": 0.0017888543819998318,
+        "mean_diff": -0.0008,
+        "std_diff": 0.0018,
+        "ci_95": [
+          -0.003,
+          0.0014
+        ],
+        "cohen_d": -0.447,
+        "t_statistic": -1.0,
+        "p_value_t": 0.3739,
+        "p_value_wilcoxon": 1.0
+      },
+      "distinct_1": {
+        "mean_arm": 0.21080000000000002,
+        "std_arm": 0.4417225656449985,
+        "mean_baseline": 0.28542,
+        "std_baseline": 0.022498711074192667,
+        "mean_diff": -0.0746,
+        "std_diff": 0.4586,
+        "ci_95": [
+          -0.644,
+          0.4948
+        ],
+        "cohen_d": -0.163,
+        "t_statistic": -0.364,
+        "p_value_t": 0.7344,
+        "p_value_wilcoxon": 0.625
+      }
+    },
+    "Oracle_Filter": {
+      "vault_perplexity": {
+        "mean_arm": 141.83200000000002,
+        "std_arm": 31.030806789382716,
+        "mean_baseline": 153.424,
+        "std_baseline": 37.5831927861378,
+        "mean_diff": -11.592,
+        "std_diff": 53.8488,
+        "ci_95": [
+          -78.4541,
+          55.2701
+        ],
+        "cohen_d": -0.215,
+        "t_statistic": -0.481,
+        "p_value_t": 0.6554,
+        "p_value_wilcoxon": 0.625
+      },
+      "vault_f1": {
+        "mean_arm": 0.0766,
+        "std_arm": 0.0017248188310660332,
+        "mean_baseline": 0.07292000000000001,
+        "std_baseline": 0.004073327877792309,
+        "mean_diff": 0.0037,
+        "std_diff": 0.0048,
+        "ci_95": [
+          -0.0023,
+          0.0096
+        ],
+        "cohen_d": 0.766,
+        "t_statistic": 1.712,
+        "p_value_t": 0.1621,
+        "p_value_wilcoxon": 0.3125
+      },
+      "vault_em": {
+        "mean_arm": 0.0004,
+        "std_arm": 0.0008944271909999159,
+        "mean_baseline": 0.0008,
+        "std_baseline": 0.0017888543819998318,
+        "mean_diff": -0.0004,
+        "std_diff": 0.0022,
+        "ci_95": [
+          -0.0031,
+          0.0023
+        ],
+        "cohen_d": -0.183,
+        "t_statistic": -0.408,
+        "p_value_t": 0.704,
+        "p_value_wilcoxon": 1.0
+      },
+      "distinct_1": {
+        "mean_arm": 0.29059999999999997,
+        "std_arm": 0.014753813066458463,
+        "mean_baseline": 0.28542,
+        "std_baseline": 0.022498711074192667,
+        "mean_diff": 0.0052,
+        "std_diff": 0.0309,
+        "ci_95": [
+          -0.0332,
+          0.0435
+        ],
+        "cohen_d": 0.168,
+        "t_statistic": 0.375,
+        "p_value_t": 0.7268,
+        "p_value_wilcoxon": 0.8125
+      }
+    },
+    "Gold_Mix": {
+      "vault_perplexity": {
+        "mean_arm": 58.879999999999995,
+        "std_arm": 13.193348703039726,
+        "mean_baseline": 153.424,
+        "std_baseline": 37.5831927861378,
+        "mean_diff": -94.544,
+        "std_diff": 48.4604,
+        "ci_95": [
+          -154.7156,
+          -34.3724
+        ],
+        "cohen_d": -1.951,
+        "t_statistic": -4.362,
+        "p_value_t": 0.012,
+        "p_value_wilcoxon": 0.0625
+      },
+      "vault_f1": {
+        "mean_arm": 0.0865,
+        "std_arm": 0.009958413528268442,
+        "mean_baseline": 0.07292000000000001,
+        "std_baseline": 0.004073327877792309,
+        "mean_diff": 0.0136,
+        "std_diff": 0.0108,
+        "ci_95": [
+          0.0002,
+          0.027
+        ],
+        "cohen_d": 1.256,
+        "t_statistic": 2.808,
+        "p_value_t": 0.0484,
+        "p_value_wilcoxon": 0.125
+      },
+      "vault_em": {
+        "mean_arm": 0.0164,
+        "std_arm": 0.00817312669668102,
+        "mean_baseline": 0.0008,
+        "std_baseline": 0.0017888543819998318,
+        "mean_diff": 0.0156,
+        "std_diff": 0.0082,
+        "ci_95": [
+          0.0055,
+          0.0257
+        ],
+        "cohen_d": 1.909,
+        "t_statistic": 4.268,
+        "p_value_t": 0.013,
+        "p_value_wilcoxon": 0.0625
+      },
+      "distinct_1": {
+        "mean_arm": 0.36178,
+        "std_arm": 0.02238966279335174,
+        "mean_baseline": 0.28542,
+        "std_baseline": 0.022498711074192667,
+        "mean_diff": 0.0764,
+        "std_diff": 0.0215,
+        "ci_95": [
+          0.0496,
+          0.1031
+        ],
+        "cohen_d": 3.548,
+        "t_statistic": 7.934,
+        "p_value_t": 0.0014,
+        "p_value_wilcoxon": 0.0625
+      }
+    }
+  }
+}

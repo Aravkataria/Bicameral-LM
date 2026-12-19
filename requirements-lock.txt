@@ -1,0 +1,16 @@
+# Bicameral-LM Exact Lockfile
+# Reference development environment: Windows 11, CUDA 12.8, Python 3.14
+# For standard cross-platform installation across Linux, macOS, and Windows:
+# Run: pip install -r requirements.txt
+torch==2.11.0+cu128
+transformers==5.19.0
+datasets==5.1.0
+accelerate==1.15.0
+peft==0.21.3
+numpy==2.4.6
+scipy==1.18.0
+matplotlib==3.11.0
+pandas==3.0.3
+tqdm==4.68.2
+seaborn==0.13.2
+pytest==9.0.3

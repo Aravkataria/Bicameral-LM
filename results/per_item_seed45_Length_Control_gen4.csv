@@ -1,0 +1,501 @@
+id,gold,pred,f1,em,nll
+5725b7f389a1e219009abd5d,a body of treaties and legislation,A. The European Union,0.0,0.0,7.6812
+5725b7f389a1e219009abd5e,Treaties establishing the European Union,A. The Constitution,0.0,0.0,7.804
+5725b7f389a1e219009abd5f,regulations and directives,A. Government documents,0.0,0.0,11.564
+5725b7f389a1e219009abd60,European Parliament and the Council of the European Union,A) The European Parliament,0.4444,0.0,4.3648
+5725c28a271a42140099d14d,a body of treaties and legislation,A. The European Union,0.0,0.0,7.7732
+5725c28a271a42140099d14e,direct effect or indirect effect,A. Imposition,0.0,0.0,7.0271
+5725c28a271a42140099d14f,"primary law, secondary law and supplementary law",A. The European Court of Justice,0.0,0.0,5.8932
+5725c28a271a42140099d150,European Parliament and the Council of the European Union,A. The European Parliament,0.4444,0.0,4.0858
+57268b43dd62a815002e88f0,"primary law, secondary law and supplementary law",A. The European Court of Justice,0.0,0.0,6.0371
+57268b43dd62a815002e88f1,the Treaties establishing the European Union,A. The Constitution,0.0,0.0,8.5646
+57268b43dd62a815002e88f2,the European Parliament and the Council of the European Union,A. The European Parliament,0.4444,0.0,3.6228
+57268b43dd62a815002e88f3,three,A) 1,0.0,0.0,14.6838
+5725bbec271a42140099d0d1,courts of member states and the Court of Justice of the European Union,A. The United States,0.1538,0.0,5.517
+5725bbec271a42140099d0d2,courts of member states,A. The European Court of Justice,0.25,0.0,12.4042
+5725bbec271a42140099d0d4,The European Court of Justice,A. The European Court of Justice,1.0,1.0,3.0865
+5725bbec271a42140099d0d5,international law,A. The European Court of Justice,0.0,0.0,14.1678
+5725c3a9ec44d21400f3d503,courts of member states and the Court of Justice of the European Union,A) California and New York,0.1333,0.0,4.7777
+5725c3a9ec44d21400f3d504,the Treaty on the Functioning of the European Union,A. The Treaty on the Functioning of the European Union,1.0,1.0,2.6976
+5725c3a9ec44d21400f3d505,The European Court of Justice,A,0.0,0.0,2.7723
+5725c3a9ec44d21400f3d506,international law,A. The European Court of Justice,0.0,0.0,14.1173
+57268bf9dd62a815002e890a,the courts of member states and the Court of Justice of the European Union,A. The European Union,0.3077,0.0,5.6662
+57268bf9dd62a815002e890b,the courts of member states,A. The European Commission,0.0,0.0,13.2555
+57268bf9dd62a815002e890c,The European Court of Justice,A. The European Court of Justice,1.0,1.0,2.9992
+57268bf9dd62a815002e890d,"case law by the Court of Justice, international law and general principles of European Union law",A. The European Court of Justice,0.4211,0.0,3.9551
+5725c743ec44d21400f3d549,Treaty on European Union (TEU) and the Treaty on the Functioning of the European Union (TFEU),A. The European Union,0.2667,0.0,2.0134
+5725c743ec44d21400f3d54a,The European Commission,A. The European Commission,1.0,1.0,5.2411
+5725c743ec44d21400f3d54b,citizens,A. The European Council,0.0,0.0,23.6127
+5725c743ec44d21400f3d54c,The European Court of Justice,A. The European Court of Justice,1.0,1.0,3.2952
+5725c743ec44d21400f3d54d,"The ""European Council""",A. European Central Bank,0.4,0.0,5.1154
+5725ca4389a1e219009abeb4,Treaty on European Union (TEU),A. The Treaty on the Functioning of the European Union,0.7273,0.0,4.0863
+5725ca4389a1e219009abeb5,the Faroe Islands,A) None,0.0,0.0,7.501
+5725ca4389a1e219009abeb6,"can interpret the Treaties, but it cannot rule on their validity",A) The power to declare a treaty invalid,0.0,0.0,4.2493
+5725ca4389a1e219009abeb7,"if the Treaty provisions have a direct effect and they are sufficiently clear, precise and unconditional.",A. The Constitution,0.0,0.0,5.1255
+5725ca4389a1e219009abeb8,"as soon as they enter into force, unless stated otherwise",A. The United States,0.0,0.0,4.7531
+57268d2ddd62a815002e894e,Treaty on European Union (TEU) and the Treaty on the Functioning of the European Union (TFEU),A. The Treaty on the Functioning of the European Union,0.6316,0.0,2.0177
+57268d2ddd62a815002e894f,Gibraltar and the Åland islands,A,0.0,0.0,7.7082
+57268d2ddd62a815002e8950,"Treaties apply as soon as they enter into force, unless stated otherwise",A,0.0,0.0,3.9169
+57268d2ddd62a815002e8951,The Court of Justice of the European Union can interpret the Treaties,A. The United States,0.0,0.0,3.5349
+5725cc38ec44d21400f3d5bb,"with common rules for coal and steel, and then atomic energy",A. The Treaty of Westphalia,0.0,0.0,6.2783
+5725cc38ec44d21400f3d5bc,Treaty of Rome 1957 and the Maastricht Treaty 1992,A) Treaty of Amsterdam,0.3636,0.0,2.2575
+5725cc38ec44d21400f3d5bd,1985,A. 2000,0.0,0.0,3.4258
+5725cc38ec44d21400f3d5be,in 1972 (though Norway did not end up joining),A) 1973,0.0,0.0,3.7635
+5725cc38ec44d21400f3d5bf,Greenland,A. United States,0.0,0.0,18.8161
+57268e2bf1498d1400e8e3b0,"common rules for coal and steel, and then atomic energy",A. The Treaty of Amsterdam,0.0,0.0,6.8998
+57268e2bf1498d1400e8e3b1,1992,A. 1917,0.0,0.0,3.6581
+57268e2bf1498d1400e8e3b2,1986,A. 1975,0.0,0.0,2.5173
+57268e2bf1498d1400e8e3b3,1972,A. 2015,0.0,0.0,4.9604
+57268e2bf1498d1400e8e3b4,1985,A. 2000,0.0,0.0,3.5411
+57264865dd62a815002e8062,Following the Nice Treaty,A,0.0,0.0,7.3496
+57264865dd62a815002e8063,referendum in France and the referendum in the Netherlands,A. United Kingdom,0.0,0.0,6.2298
+57264865dd62a815002e8064,very similar,A) None,0.0,0.0,13.9647
+57264865dd62a815002e8065,an amending treaty,A. Treaty,0.6667,0.0,6.5304
+57264865dd62a815002e8066,altered the existing treaties,A. None,0.0,0.0,7.812
+57268f2bf1498d1400e8e3c4,there was an attempt to reform the constitutional law of the European Union and make it more transparent,A. The Treaty of Vienna,0.1111,0.0,3.8158
+57268f2bf1498d1400e8e3c5,this would have also produced a single constitutional document,A. The attempted reform of the system,0.0,0.0,9.7813
+57268f2bf1498d1400e8e3c6,the referendum in France and the referendum in the Netherlands,A. The British government,0.0,0.0,6.3517
+57268f2bf1498d1400e8e3c7,the Lisbon Treaty,A. The Treaty of Paris,0.4,0.0,10.9713
+57264a8cdd62a815002e808c,The European Commission,A. The European Parliament,0.5,0.0,3.7535
+57264a8cdd62a815002e808d,the Commission,A. The President,0.0,0.0,20.2692
+57264a8cdd62a815002e808e,The Commission's President,A. The European Commission,0.0,0.0,7.3054
+57264a8cdd62a815002e808f,one Commissioner for each of the 28 member states,,0.0,0.0,2.739
+57264a8cdd62a815002e8090,Federica Mogherini,A. President of the United States,0.0,0.0,7.9467
+572691545951b619008f76e1,Article 17(3),A,0.0,0.0,3.9819
+572691545951b619008f76e2,The Commission's President,A. The European Commission,0.0,0.0,7.0825
+572691545951b619008f76e3,simple majority vote,A. None of the above,0.0,0.0,11.1299
+572691545951b619008f76e4,Ireland,A. Argentina,0.0,0.0,21.9535
+572691545951b619008f76e5,Commissioners,A. The President,0.0,0.0,23.2212
+57264e455951b619008f6f65,the Santer Commission,A. The Commission on the Use of Federal Funds,0.25,0.0,10.9028
+57264e455951b619008f6f66,did in fact not break any law,A,0.0,0.0,7.4029
+57264e455951b619008f6f67,Committee of Independent Experts,A. A.,0.0,0.0,8.4545
+57264e455951b619008f6f68,European Council,A. The European Commission,0.5,0.0,11.6004
+57264e455951b619008f6f69,do not have voting rights,A,0.0,0.0,8.3412
+5726926a5951b619008f7709,1999,A. 1968,0.0,0.0,3.7591
+5726926a5951b619008f770a,Commission v Edith Cresson,A. The establishment of the United States Constitution,0.0,0.0,9.3353
+5726926a5951b619008f770b,a Committee of Independent Experts,A. The British.,0.0,0.0,8.8243
+5726926a5951b619008f770c,the European Anti-fraud Office,A. The Committee of Independent Experts,0.0,0.0,7.6955
+5726926a5951b619008f770d,2012,A,0.0,0.0,3.5074
+5726545f708984140094c2a5,different ministers of the member states,A) Representatives,0.0,0.0,10.9241
+5726545f708984140094c2a6,Donald Tusk,A. The President,0.0,0.0,11.8022
+5726545f708984140094c2a7,inversely,A. The votes are weighted to ensure that smaller states aren't dominated by larger ones,0.0,0.0,21.598
+5726545f708984140094c2a8,352,A,0.0,0.0,6.1239
+5726545f708984140094c2a9,260,A,0.0,0.0,4.4324
+57269424dd62a815002e8a1e,the Council,A,0.0,0.0,15.9901
+57269424dd62a815002e8a1f,each six months,A) Every 6 months,0.3333,0.0,12.2954
+57269424dd62a815002e8a20,352,A) 10,0.0,0.0,5.4075
+57269424dd62a815002e8a21,at least 55 per cent of the Council members (not votes) representing 65 per cent of the population of the EU,A. The majority vote,0.0,0.0,4.3405
+572656e4dd62a815002e81fa,a majority,A. A.,0.0,0.0,12.3687
+572656e4dd62a815002e81fb,qualified majority,A. A.,0.0,0.0,16.8422
+572656e4dd62a815002e81fc,harder,A.,0.0,0.0,19.7125
+572656e4dd62a815002e81fd,TEU articles 4 and 5,A. A.,0.0,0.0,6.4927
+572656e4dd62a815002e81fe,Court of Justice,A. The European Court of Justice,0.8571,0.0,7.9023
+572695285951b619008f774b,TFEU article 294,A,0.0,0.0,4.2973
+572695285951b619008f774c,"legislation can be blocked by a majority in Parliament, a minority in the Council, and a majority in the Commission",A. A.,0.0,0.0,4.0245
+572695285951b619008f774d,TEU articles 4 and 5,A,0.0,0.0,6.9669
+572695285951b619008f774e,Conciliation Committee,A,0.0,0.0,9.9995
+572658435951b619008f7025,judicial branch,A. European Parliament,0.0,0.0,13.0934
+572658435951b619008f7026,Court of Justice of the European Union (CJEU),A. The European Court of Justice,0.7273,0.0,2.9359
+572658435951b619008f7027,28,A) 10,0.0,0.0,4.6708
+572658435951b619008f7028,member state courts,A. National Courts,0.4,0.0,12.7321
+572658435951b619008f7029,ensure that in the interpretation and application of the Treaties the law is observed,A. The duty to protect the rights of individuals and communities,0.2105,0.0,4.6019
+5726965ef1498d1400e8e484,"by assuming the task of interpreting the treaties, and accelerating economic and political integration",A. The judicial branch is an important factor in the development of EU law because it provides a framework for the interpretation and,0.1379,0.0,5.5492
+5726965ef1498d1400e8e485,the Court of Justice of the European Union,A. European Court of Justice,0.8,0.0,4.067
+5726965ef1498d1400e8e486,Civil Service Tribunal,A. The European Commission,0.0,0.0,11.072
+5726965ef1498d1400e8e487,three years,A. 1 year,0.0,0.0,9.6588
+5726965ef1498d1400e8e488,"to ""ensure that in the interpretation and application of the Treaties the law is observed""",A. The duty to protect the rights of individuals and communities,0.3,0.0,4.1231
+57265e455951b619008f70bb,EU law,A. EU law,1.0,1.0,9.0707
+57265e455951b619008f70bc,"nationalisation law was from 1962, and the treaty was in force from 1958","A. The court's decision was based on the principle of ""reasonable doubt""",0.0952,0.0,4.3678
+57265e455951b619008f70bd,1964 and 1968,A. 2000,0.0,0.0,4.0071
+5726975c708984140094cb1f,the European Court of Justice and the highest national courts,A,0.0,0.0,6.9856
+5726975c708984140094cb20,1964,A. 2000,0.0,0.0,3.0735
+5726975c708984140094cb21,the Court of Justice,A. Supreme Court,0.4,0.0,7.7329
+572699db5951b619008f7799,EU law,A. The Constitution,0.0,0.0,16.4121
+572699db5951b619008f779a,foundational constitutional questions affecting democracy and human rights,A. The Constitution,0.0,0.0,6.5462
+572699db5951b619008f779b,1972,A. 1986,0.0,0.0,2.2169
+572699db5951b619008f779c,if the EU does not comply with its basic constitutional rights and principles,A) None,0.0,0.0,4.6325
+572699db5951b619008f779d,"the ultimate authority of member states, its factual commitment to human rights, and the democratic will of the people.",A. The EU's sovereignty,0.0,0.0,4.4372
+57269aa65951b619008f77ab,administrative law,A,0.0,0.0,10.6341
+57269aa65951b619008f77ac,1986,A. 2000,0.0,0.0,3.639
+57269aa65951b619008f77ad,All actions,A. The European Court of Justice,0.0,0.0,15.0697
+57269aa65951b619008f77ae,constitutional law,A. Constitutional Law,1.0,1.0,10.0253
+57269bb8708984140094cb95,Van Gend en Loos v Nederlandse Administratie der Belastingen,A,0.0,0.0,4.1243
+57269bb8708984140094cb96,article 30,A,0.0,0.0,6.736
+57269bb8708984140094cb97,a postal company,A. A Non-Profit,0.0,0.0,12.1392
+57269bb8708984140094cb98,Treaty provisions,A. The EU Regulations,0.0,0.0,18.5882
+57269cc3dd62a815002e8b12,Directives,A. The Constitution,0.0,0.0,11.5907
+57269cc3dd62a815002e8b13,4 weeks,A,0.0,0.0,8.2153
+57269cc3dd62a815002e8b14,28 days,A) 12,0.0,0.0,7.1286
+57269cc3dd62a815002e8b15,early 1990s,A. 2020,0.0,0.0,3.6355
+57269e3bf1498d1400e8e516,"the member state cannot enforce conflicting laws, and a citizen may rely on the Directive in such an action",A. The Directive's deadline for implementation is not met,0.0,0.0,6.1794
+57269e3bf1498d1400e8e517,"a citizen or company can invoke a Directive, not just in a dispute with a public authority, but in a dispute with another citizen or company",A) The Directive is not met,0.16,0.0,4.344
+57269e3bf1498d1400e8e518,10 years,A. 12 years,0.5,0.0,3.3897
+57269e3bf1498d1400e8e519,British Gas plc,A. XYZ Corporation,0.0,0.0,10.1598
+57269e3bf1498d1400e8e51a,women retire at age 60 and men at 65,A. 45,0.0,0.0,4.3209
+57269f3ef1498d1400e8e534,national courts,A,0.0,0.0,15.3631
+57269f3ef1498d1400e8e535,incorporations would only be nullified for a fixed list of reasons,A. A.,0.0,0.0,7.0871
+57269f3ef1498d1400e8e536,failed to set up an insurance fund for employees to claim unpaid wages if their employers had gone insolvent,A) The Italian government failed to take action to prevent the assassination of the Italian Prime Minister.,0.1935,0.0,5.157
+57269f3ef1498d1400e8e537,6 million Lira,A) 1000000000000,0.0,0.0,7.3283
+5726a00cf1498d1400e8e550,the European Court of Justice,A,0.0,0.0,6.2312
+5726a00cf1498d1400e8e551,"fundamental rights (see human rights), proportionality, legal certainty, equality before the law and subsidiarity",A. The principle of non-interference,0.0,0.0,4.5501
+5726a09f708984140094cc39,since the 1950s,A. 20 years,0.0,0.0,3.6075
+5726a09f708984140094cc3a,in Article 5,A,0.0,0.0,6.7892
+5726a09f708984140094cc3b,the least onerous,A,0.0,0.0,12.3381
+5726a14c708984140094cc51,since the 1960s,A. 20 years,0.0,0.0,3.5295
+5726a14c708984140094cc52,international law and public law,A,0.0,0.0,8.4385
+5726a14c708984140094cc53,a proper legal basis,A. The European Union,0.0,0.0,7.4676
+5726a14c708984140094cc54,the principles of legal certainty and good faith,A. The concept of social contract,0.1818,0.0,7.1424
+5726a1e5dd62a815002e8b86,from the constitutional traditions common to the member states,A. The United States,0.2222,0.0,6.0076
+5726a1e5dd62a815002e8b87,fundamental rights recognised and protected in the constitutions of member states,A. The Constitution,0.0,0.0,6.319
+5726a299dd62a815002e8b9e,None,A) 1,0.0,0.0,10.9006
+5726a299dd62a815002e8b9f,member states,A. The United Nations,0.0,0.0,17.4654
+5726a299dd62a815002e8ba0,1950,A. 1948,0.0,0.0,2.2023
+5726a299dd62a815002e8ba1,European Court of Human Rights.,A. The United States,0.0,0.0,5.0584
+5726a299dd62a815002e8ba2,1999,A,0.0,0.0,4.5697
+5726a34bf1498d1400e8e59e,2007,A. 1974,0.0,0.0,2.7657
+5726a34bf1498d1400e8e59f,the Charter of Fundamental Rights of the European Union,A. The European Social Charter,0.4,0.0,3.5768
+5726a34bf1498d1400e8e5a0,European Union law,A. The Treaty of Paris,0.0,0.0,12.8406
+5726a34bf1498d1400e8e5a1,European Court of Justice,A. The European Commission,0.3333,0.0,6.293
+5726a3c6f1498d1400e8e5ae,1997 Treaty of Amsterdam,A. The United States,0.0,0.0,6.8616
+5726a3c6f1498d1400e8e5af,1997,A. 1648,0.0,0.0,3.1794
+5726a3c6f1498d1400e8e5b0,1989,A. 1960,0.0,0.0,3.4671
+5726a3c6f1498d1400e8e5b1,30,A) 10,0.0,0.0,5.5492
+5726a3c6f1498d1400e8e5b2,40,A) 1,0.0,0.0,6.145
+5726a46cdd62a815002e8bd0,11 of the then 12 member states,A,0.0,0.0,4.7325
+5726a46cdd62a815002e8bd1,The UK,A,0.0,0.0,11.2477
+5726a46cdd62a815002e8bd2,"the ""Social Chapter""",A. Treaty,0.0,0.0,8.4819
+5726a46cdd62a815002e8bd3,1992,A. 1920,0.0,0.0,2.1877
+5726a5525951b619008f78dd,the election of the UK Labour Party to government,A. The UK's decision to join the European Union,0.1538,0.0,5.6193
+5726a5525951b619008f78de,1997,A,0.0,0.0,4.2199
+5726a5525951b619008f78df,Works Council Directive,"A. ""The National Security Council""",0.3333,0.0,18.1502
+5726a5525951b619008f78e0,1996,A. 1980,0.0,0.0,3.1556
+5726a5525951b619008f78e1,workforce consultation in businesses,A. A.,0.0,0.0,14.2363
+5726a638dd62a815002e8bf6,"France, Italy, Belgium, the Netherlands, Luxembourg and Germany",A. Poland,0.0,0.0,4.1563
+5726a638dd62a815002e8bf7,1951,A. 1995,0.0,0.0,3.027
+5726a638dd62a815002e8bf8,cartels,A. The United States,0.0,0.0,12.3562
+5726a638dd62a815002e8bf9,article 66,A,0.0,0.0,7.0341
+5726a638dd62a815002e8bfa,1957,A. 1957,1.0,1.0,3.0605
+5726a7ecf1498d1400e8e654,Article 101(1),A. Article 10,0.5,0.0,3.8953
+5726a7ecf1498d1400e8e655,the abuse of dominant position,A. The protection of human rights,0.25,0.0,7.4662
+5726a7ecf1498d1400e8e656,Articles 106 and 107,A,0.0,0.0,3.2157
+5726a7ecf1498d1400e8e657,Article 102,A,0.0,0.0,4.7282
+5726b58f5951b619008f7b55,2007,A. 1995,0.0,0.0,2.5144
+5726b58f5951b619008f7b56,1957,A. 100 years,0.0,0.0,4.0633
+5726b58f5951b619008f7b57,consumer prices,A) Unemployment,0.0,0.0,10.9349
+5726b58f5951b619008f7b58,free trade,A. The United States,0.0,0.0,10.4686
+5726b58f5951b619008f7b59,the Court of Justice,A,0.0,0.0,8.6229
+5726b718dd62a815002e8dbe,"a customs union, and the principle of non-discrimination",A. The government,0.0,0.0,5.4885
+5726b718dd62a815002e8dbf,parallel importers like Mr Dassonville,A,0.0,0.0,8.0481
+5726b718dd62a815002e8dc0,private actors,A) The government,0.0,0.0,18.5253
+5726b718dd62a815002e8dc1,Commission v France,A) A B C D,0.0,0.0,12.4798
+5726b718dd62a815002e8dc2,a protest that blocked heavy traffic,A. The use of a firearm,0.0,0.0,8.4344
+5726b929f1498d1400e8e8e8,25,A,0.0,0.0,5.396
+5726b929f1498d1400e8e8e9,France,A) United States,0.0,0.0,19.2319
+5726b929f1498d1400e8e8ea,2003,A. 1980,0.0,0.0,3.095
+5726b929f1498d1400e8e8eb,cocoa butter,A. Flour,0.0,0.0,15.1627
+5726b929f1498d1400e8e8ec,motorcycles or mopeds pulling trailers,A,0.0,0.0,8.0203
+5726ba2c708984140094cf59,Keck and Mithouard,A) France,0.0,0.0,10.4902
+5726ba2c708984140094cf5a,cut throat competition,A) To protect the rights of the French people B) To promote French culture and language C) To promote French language,0.0,0.0,12.4741
+5726ba2c708984140094cf5b,Konsumentombudsmannen v De Agostini,A,0.0,0.0,8.3222
+5726ba2c708984140094cf5c,the Unfair Commercial Practices Directive,A. Directive 2016/115,0.3333,0.0,7.3179
+5726baf2dd62a815002e8e74,to enable people to pursue their life goals in any country through free movement,A. The United States,0.0,0.0,5.1221
+5726baf2dd62a815002e8e75,the European Community,A,0.0,0.0,11.8728
+5726baf2dd62a815002e8e76,citizenship,A. The United States,0.0,0.0,24.3674
+5726baf2dd62a815002e8e77,Steymann v Staatssecretaris van Justitie,A,0.0,0.0,8.1974
+5726baf2dd62a815002e8e78,"to stay, so long as there was at least an ""indirect quid pro quo"" for the work he did",A. The Court of Justice,0.0,0.0,4.1525
+5726bc1add62a815002e8ea6,articles 1 to 7,A,0.0,0.0,6.2377
+5726bc1add62a815002e8ea7,Jean-Marc Bosman,A) Patrick Boulton,0.0,0.0,7.863
+5726bc1add62a815002e8ea8,Gaelic,A. English,0.0,0.0,20.467
+5726bc1add62a815002e8ea9,Hendrix v Employee,A. A.,0.0,0.0,13.615
+5726bc1add62a815002e8eaa,between 3 and 14 hours a week,A) 12,0.0,0.0,5.2209
+5726bcde708984140094cfbf,Citizenship of the EU,A. The Court of Justice,0.3333,0.0,6.1889
+5726bcde708984140094cfc0,the number of social services that people can access wherever they move,A. The country,0.0,0.0,7.1472
+5726bcde708984140094cfc1,Commission v Austria,A,0.0,0.0,11.2802
+5726bcde708984140094cfc2,higher education,A. A.,0.0,0.0,10.2937
+5726c002708984140094d073,the Treaty on the Functioning of the European Union,A. The Treaty of Paris,0.4444,0.0,4.2928
+5726c002708984140094d074,if they were non-discriminatory,A. None,0.0,0.0,5.7436
+5726c002708984140094d075,Reyners v Belgium,A. A.,0.0,0.0,9.6281
+5726c002708984140094d076,article 49,A,0.0,0.0,6.9175
+5726c002708984140094d077,Commission v Italy,A,0.0,0.0,12.1902
+5726c19add62a815002e8f8a,2006,A. 2019,0.0,0.0,2.6269
+5726c19add62a815002e8f8b,shipping toxic waste,A. The United States,0.0,0.0,11.7951
+5726c19add62a815002e8f8c,October 2007,A,0.0,0.0,4.5124
+5726c19add62a815002e8f8d,2005,A. 1990,0.0,0.0,2.537
+5726c3da708984140094d0d9,"to people who give services ""for remuneration""",A. The government,0.0,0.0,5.4624
+5726c3da708984140094d0da,because Dutch law said only people established in the Netherlands could give legal advice,A) He was afraid of being ostracized,0.0,0.0,5.0663
+5726c3da708984140094d0db,narcotic drugs,A. The Court of Justice,0.0,0.0,11.9521
+5726c3da708984140094d0dc,the treatment,A. A. A. A. A.,0.0,0.0,17.2696
+5726c5a9f1498d1400e8eac4,the Daily Mail,A) The New York Times,0.0,0.0,10.8815
+5726c5a9f1498d1400e8eac5,£1,A,0.0,0.0,8.3831
+5726c5a9f1498d1400e8eac6,"200,000 Danish krone",A. None,0.0,0.0,3.573
+5726c5a9f1498d1400e8eac7,"creditor protection, labour rights to participate in work, or the public interest in collecting taxes",A. The right to a peaceful assembly,0.1111,0.0,6.0501
+5726c5a9f1498d1400e8eac8,Überseering BV v Nordic Construction GmbH,A,0.0,0.0,6.4584
+5725ce4d38643c19005acd4d,Fresno,A. San Francisco,0.0,0.0,8.6335
+5725ce4d38643c19005acd4e,220 miles (350 km),A) 10 miles,0.3333,0.0,2.5158
+5725ce4d38643c19005acd4f,ash tree,A. Fresco,0.0,0.0,13.4312
+5725ce4d38643c19005acd50,ash leaf,A. The city of Fresno,0.0,0.0,18.462
+5725ce4d38643c19005acd51,(/ˈfrɛznoʊ/ FREZ-noh),A. B.,0.0,0.0,3.6015
+5725cfd0271a42140099d225,1872,A. 1850,0.0,0.0,3.4675
+5725cfd0271a42140099d226,the convenience of the railroad and worried about flooding,A) To escape the harsh winters,0.0,0.0,6.9348
+5725cfd0271a42140099d227,1885,A. 1900,0.0,0.0,3.4297
+5725cfd0271a42140099d228,47 streetcars,A) 12,0.0,0.0,7.2369
+5725cfd0271a42140099d229,store,A. The city,0.0,0.0,26.4462
+5725d183271a42140099d23d,2.7%,A) 100,0.0,0.0,4.3564
+5725d183271a42140099d23e,Chinatown,A. Chinatown,1.0,1.0,5.6198
+5725d183271a42140099d23f,Pinedale,A. California,0.0,0.0,8.2697
+5725d183271a42140099d240,an interim facility for the relocation of Fresno area Japanese Americans to internment camps,A. The Pentagon,0.0,0.0,5.8689
+5725d183271a42140099d241,an assembly center,A. A museum,0.0,0.0,11.2644
+5725d34aec44d21400f3d639,BankAmericard,A. The Bank of America Bank of America,0.0,0.0,9.6661
+5725d34aec44d21400f3d63a,BankAmericard,A. Apple,0.0,0.0,7.5235
+5725d34aec44d21400f3d63b,to revolve a balance,A) Buy and sell B) Deposit C) Deposit Deposit Deposit Deposit Deposit Deposit Dep,0.0,0.0,11.0799
+5725d34aec44d21400f3d63c,1976,A. 2000,0.0,0.0,3.1675
+5725d34aec44d21400f3d63d,Visa Inc.,A. The United States,0.0,0.0,7.7801
+5725d42a89a1e219009abf58,Bill Aken,A. J.R.R. Tolkien,0.0,0.0,11.7529
+5725d42a89a1e219009abf59,Bob Gallion,A) The Recording Artist,0.0,0.0,11.6602
+5725d42a89a1e219009abf5a,Madera,A. New York,0.0,0.0,15.9057
+5725d42a89a1e219009abf5b,The Fresno Barn,A. The Saturday Evening Post,0.0,0.0,8.3078
+5725d42a89a1e219009abf5c,Lupe Mayorga,A. A.,0.0,0.0,8.5254
+5725d662ec44d21400f3d687,three,A) 15,0.0,0.0,16.7379
+5725d662ec44d21400f3d688,Roeding Park,A. The Pacific Coast Park,0.4,0.0,14.239
+5725d662ec44d21400f3d689,Kearney Park,A. The Grand Canyon,0.0,0.0,4.2088
+5725d662ec44d21400f3d68a,Shinzen Japanese Gardens,A. The Golden Gate Park,0.0,0.0,11.8832
+5725d662ec44d21400f3d68b,Kearney Park,A. Yosemite National Park,0.4,0.0,5.0475
+5725d7e438643c19005acdf9,Between the 1880s and World War II,A. Early 1900s,0.0,0.0,2.5553
+5725d7e438643c19005acdfa,"Fresno County Courthouse (demolished), the Fresno Carnegie Public Library",A) The Mission San Juan Capistrano,0.0,0.0,4.8532
+5725d7e438643c19005acdfb,San Joaquin Light & Power Building,A. The Grand 1401,0.0,0.0,7.9043
+5725d7e438643c19005acdfc,Hughes Hotel,A. The Grand Hotel,0.5,0.0,16.2478
+5725daa8ec44d21400f3d6b3,1964,A. 1920,0.0,0.0,3.0993
+5725daa8ec44d21400f3d6b4,Fulton Mall,A. The Mall,0.6667,0.0,7.0997
+5725daa8ec44d21400f3d6b5,Pierre-Auguste Renoir,A,0.0,0.0,3.9669
+5725daa8ec44d21400f3d6b6,near their current locations,A,0.0,0.0,11.3513
+5725daa8ec44d21400f3d6b7,wide sidewalks,A. A.,0.0,0.0,15.3773
+5725db98ec44d21400f3d6c5,Fresno's far southeast side,A,0.0,0.0,10.8353
+5725db98ec44d21400f3d6c6,Kings Canyon Avenue and Clovis Avenue,A. West 1234,0.0,0.0,7.1467
+5725db98ec44d21400f3d6c7,1950s through the 1970s,A. 1990,0.0,0.0,2.9754
+5725db98ec44d21400f3d6c8,Sunnyside,A. The United States,0.0,0.0,4.8672
+5725db98ec44d21400f3d6c9,William P. Bell,A. J. C. Smith,0.0,0.0,8.9795
+5725dd7d89a1e219009abfea,Tower Theatre,A) The National Theatre,0.5,0.0,14.9303
+5725dd7d89a1e219009abfeb,1939,A. 1920,0.0,0.0,3.2391
+5725dd7d89a1e219009abfec,water tower,A. The California State Capitol,0.0,0.0,12.4506
+5725dd7d89a1e219009abfed,Fresno Normal School,A. Stanford,0.0,0.0,8.8554
+5725dd7d89a1e219009abfee,one-half mile,A) 10 miles,0.0,0.0,12.054
+5725e1c4271a42140099d2d7,late 1970s,A. 1980,0.0,0.0,3.7568
+5725e1c4271a42140099d2d8,"second and third run movies, along with classic films",A) Documentaries,0.0,0.0,8.159
+5725e1c4271a42140099d2d9,1978,A. 1970,0.0,0.0,2.883
+5725e1c4271a42140099d2da,Fresno,A. California,0.0,0.0,8.0497
+5725e1c4271a42140099d2db,Evita and The Wiz,A) Actress,0.0,0.0,7.0426
+5725e45689a1e219009ac048,live theater,A. Contemporary,0.0,0.0,15.1241
+5725e45689a1e219009ac049,all within a few hundred feet of each other,A) None,0.0,0.0,4.3809
+5725e45689a1e219009ac04a,Tower District,A. Food Service,0.0,0.0,13.6681
+5725e45689a1e219009ac04b,Tower District,A,0.0,0.0,12.6277
+5725e45689a1e219009ac04c,Tower District,A,0.0,0.0,15.0867
+5725e748ec44d21400f3d733,early twentieth century homes,A. Single-Family B. Apartment C. Apartment with a basement D. Apartment with a basement,0.0,0.0,12.5335
+5725e748ec44d21400f3d734,Storybook houses,A) Single-family homes,0.0,0.0,12.8318
+5725e748ec44d21400f3d735,contrasts,A. A.,0.0,0.0,24.8874
+5725e748ec44d21400f3d736,in recent decades,A. 2020,0.0,0.0,8.8841
+5725ec8289a1e219009ac0ae,Huntington Boulevard,A. 123 Main Street,0.0,0.0,9.9461
+5725ec8289a1e219009ac0af,William Stranahan,A. The Spanish,0.0,0.0,8.5696
+5725ec8289a1e219009ac0b0,1914,A. 1990,0.0,0.0,4.2527
+5725ec8289a1e219009ac0b1,267,A,0.0,0.0,6.5339
+5725ec8289a1e219009ac0b2,Fresno Traction Company,A,0.0,0.0,6.1841
+5725edfe38643c19005ace9f,"""Southwest Fresno""",A,0.0,0.0,4.8723
+5725edfe38643c19005acea0,southwest,A,0.0,0.0,22.7957
+5725edfe38643c19005acea1,African-American,A. Mexican,0.0,0.0,7.6824
+5725edfe38643c19005acea2,Hmong or Laotian,A) Asian Americans,0.0,0.0,6.4108
+5725edfe38643c19005acea3,"""West Side""",A,0.0,0.0,6.3935
+5725f00938643c19005aced7,M. Theo Kearney,A. The author,0.0,0.0,5.1618
+5725f00938643c19005aced8,tall palm trees,A) Oak B) Maple C) Pine D) Maple,0.0,0.0,11.9497
+5725f00938643c19005aced9,Fresno Street and Thorne Ave,A) 1 and 2,0.25,0.0,7.1462
+5725f00938643c19005aceda,Brookhaven,"A. The ""Boulevard of Shadows""",0.0,0.0,13.5044
+5725f00938643c19005acedb,The isolated subdivision,A. Physics,0.0,0.0,10.6627
+5725f190ec44d21400f3d76f,between the 1960s and 1990s,A. 1960,0.0,0.0,1.8787
+5725f190ec44d21400f3d770,Fresno and B streets,A,0.0,0.0,9.0055
+5725f190ec44d21400f3d771,Cargill Meat Solutions and Foster Farms,A) A and B,0.25,0.0,6.3175
+5725f190ec44d21400f3d772,the West Side,A. New York,0.0,0.0,13.022
+5725f190ec44d21400f3d773,very little,A) 10000,0.0,0.0,17.6192
+5725f2c838643c19005aceed,Ralph Woodward,A. Theodore Roosevelt,0.0,0.0,9.1256
+5725f2c838643c19005aceee,300 acres,A,0.0,0.0,5.2556
+5725f2c838643c19005aceef,"2,500",A) 10,0.0,0.0,3.8694
+5725f2c838643c19005acef0,22 miles,A,0.0,0.0,6.6517
+5725f2c838643c19005acef1,April through October,A. January,0.0,0.0,11.0135
+5725f46289a1e219009ac0fa,1946,A. 1970,0.0,0.0,3.3416
+5725f46289a1e219009ac0fb,William Smilie,A. Charles Lindbergh,0.0,0.0,10.9073
+5725f46289a1e219009ac0fc,Sierra Sky Park,A. United States,0.0,0.0,15.5135
+5725f46289a1e219009ac0fd,automobiles,A) Private aircraft,0.0,0.0,23.6432
+5725f46289a1e219009ac0fe,there are now numerous such communities across the United States,A) None,0.0,0.0,4.6278
+5725f5b1271a42140099d371,hot and dry,A. Warm and sunny,0.3333,0.0,7.5794
+5725f5b1271a42140099d372,July,A. January,0.0,0.0,20.3937
+5725f5b1271a42140099d373,around 11.5 inches,A) 100%,0.0,0.0,5.0646
+5725f5b1271a42140099d374,northwest,A,0.0,0.0,26.514
+5725f5b1271a42140099d375,"December, January and February",A,0.0,0.0,6.2717
+5725f6e138643c19005acf19,115 °F,A. 120°F,0.0,0.0,3.7964
+5725f6e138643c19005acf1a,"January 6, 1913",A,0.0,0.0,3.4865
+5725f6e138643c19005acf1b,1885,A. 1950,0.0,0.0,3.6456
+5725f6e138643c19005acf1c,2.2 inches,A. A.,0.0,0.0,7.661
+5725f6e138643c19005acf1d,3.55 inches,A,0.0,0.0,6.1017
+5725f7cd38643c19005acf23,"494,665",A. 10,0.0,0.0,4.7575
+5725f7cd38643c19005acf24,49.6%,A,0.0,0.0,3.9537
+5725f7cd38643c19005acf25,"8,525",A. 1,0.0,0.0,4.9116
+5725f7cd38643c19005acf26,30.0%,A,0.0,0.0,3.4304
+5725f7cd38643c19005acf27,"4,404.5 people",A) 10,0.0,0.0,6.1327
+5725f8f5ec44d21400f3d7b1,"68,511",A) 12,0.0,0.0,5.3407
+5725f8f5ec44d21400f3d7b2,19.3%,A,0.0,0.0,3.57
+5725f8f5ec44d21400f3d7b3,"1,388",A. 1,0.0,0.0,3.1465
+5725f8f5ec44d21400f3d7b4,3.62,A. 2.,0.0,0.0,3.9692
+5725f8f5ec44d21400f3d7b5,3.07,A,0.0,0.0,4.0043
+5725fabc89a1e219009ac128,"427,652",A) 10,0.0,0.0,4.7832
+5725fabc89a1e219009ac129,"149,025",A,0.0,0.0,4.4753
+5725fabc89a1e219009ac12a,8.4%,A,0.0,0.0,4.6076
+5725fabc89a1e219009ac12b,a third,A. 1,0.0,0.0,14.6144
+5725fabc89a1e219009ac12c,"4,097.9 people per square mile",A. 1000,0.0,0.0,3.3052
+5725fb8138643c19005acf3f,To avoid interference with existing VHF television stations,A) The answer is: A,0.0,0.0,3.3651
+5725fb8138643c19005acf40,KMJ-TV,A. The Fresno Public Library,0.0,0.0,9.3316
+5725fb8138643c19005acf41,"June 1, 1953",A. 1990,0.0,0.0,3.6532
+5725fb8138643c19005acf42,NBC affiliate KSEE,A. A. A. A.,0.0,0.0,9.6677
+5725fb8138643c19005acf43,KGPE,A,0.0,0.0,8.6075
+5725fcbe271a42140099d3ad,State Route 99,A. San Francisco,0.0,0.0,5.9736
+5725fcbe271a42140099d3ae,the Sierra Freeway,A. 168,0.0,0.0,11.2598
+5725fcbe271a42140099d3af,State Route 41,A,0.0,0.0,8.0922
+5725fcbe271a42140099d3b0,west,A,0.0,0.0,23.7101
+5725fe63ec44d21400f3d7dd,Fresno,A,0.0,0.0,8.5134
+5725fe63ec44d21400f3d7de,1950s,A. 1956,0.0,0.0,3.9268
+5725fe63ec44d21400f3d7df,99,A,0.0,0.0,8.2583
+5725fe63ec44d21400f3d7e0,rapidly raising population and traffic in cities along SR 99,A) The desire to have SR 99 improved to be of interstate standards,0.1905,0.0,6.2578
+5725ff8238643c19005acf49,Amtrak San Joaquins,A,0.0,0.0,7.0611
+5725ff8238643c19005acf4a,Downtown Fresno,A. Santa Fe,0.0,0.0,5.9343
+5725ff8238643c19005acf4b,Burlington Northern Santa Fe Railway and Union Pacific Railroad,A) California Central Railroad,0.1667,0.0,4.4808
+5725ff8238643c19005acf4c,San Joaquin Valley Railroad,A) The Pacific Railway,0.0,0.0,6.5694
+5725ff8238643c19005acf4d,Fresno,A,0.0,0.0,8.7928
+57105da9a58dae1900cd699e,the southern and central parts of France,A. Paris,0.0,0.0,5.5873
+57105da9a58dae1900cd699f,about one-eighth the number,A. 100%,0.0,0.0,8.2201
+57105da9a58dae1900cd69a0,from 1562 to 1598,A. 16th century,0.0,0.0,2.045
+57105da9a58dae1900cd69a1,the Edict of Nantes,A. The Treaty of Westphalia,0.3333,0.0,5.0554
+57105da9a58dae1900cd69a2,"granted the Huguenots substantial religious, political and military autonomy",A) Strengthened the relationship between the two countries,0.0,0.0,6.9548
+57106185b654c5140001f8db,derision,A. A.,0.0,0.0,13.0038
+57106185b654c5140001f8dc,Besançon Hugues,A,0.0,0.0,7.7017
+57106185b654c5140001f8dd,Geneva,A. Bern,0.0,0.0,25.6519
+57106185b654c5140001f8de,Amboise plot,A. The French House of Guise,0.0,0.0,13.6906
+57106185b654c5140001f8df,1560,A. 2019,0.0,0.0,5.3273
+57106644b654c5140001f8e5,availability of the Bible in vernacular languages,A. The French Revolution,0.0,0.0,7.1408
+57106644b654c5140001f8e6,Around 1294,A. 16th century,0.0,0.0,4.8883
+57106644b654c5140001f8e7,Guyard de Moulin,A. The Buddha,0.0,0.0,12.1698
+57106644b654c5140001f8e8,1487,A,0.0,0.0,5.9725
+57106644b654c5140001f8e9,Paris,A. Paris,1.0,1.0,18.0452
+57106d2fb654c5140001f8ef,villes de sûreté,A. The Netherlands,0.0,0.0,7.7868
+57106d2fb654c5140001f8f0,Montpellier,A. The City of Babylon,0.0,0.0,5.638
+57106d2fb654c5140001f8f1,1622,A. 1914,0.0,0.0,4.6554
+57106d2fb654c5140001f8f2,Edict of Alès,A. The Declaration of Independence,0.3333,0.0,7.6395
+57106d2fb654c5140001f8f3,1629,A. 1965,0.0,0.0,4.4761
+571077ecb654c5140001f909,at the Cape of Good Hope,A. France,0.0,0.0,5.2568
+571077ecb654c5140001f90a,Cape Town,A. New York,0.0,0.0,14.437
+571077ecb654c5140001f90b,Maria de la Queillerie,A. Francis I,0.0,0.0,10.7618
+571077ecb654c5140001f90c,Dutch East India Company,A. The British,0.0,0.0,7.2722
+571077ecb654c5140001f90d,1700,A. 1776,0.0,0.0,2.9839
+57107932a58dae1900cd69ca,1624,A. 17th century,0.0,0.0,3.9327
+57107932a58dae1900cd69cb,Jessé de Forest,A. The French,0.0,0.0,12.0249
+57107932a58dae1900cd69cc,L'Église française à la Nouvelle-Amsterdam,A. St. Francis de Sales,0.0,0.0,3.6144
+57107932a58dae1900cd69cd,L'Eglise du Saint-Esprit,A. The French Revolution,0.0,0.0,2.8575
+57107932a58dae1900cd69ce,Brooklyn,A) The East Village,0.0,0.0,17.0214
+57107a3ea58dae1900cd69de,"Charleston, South Carolina",A. New Orleans,0.0,0.0,7.4263
+57107a3ea58dae1900cd69df,the Charleston Orange district,A. Charleston,0.5,0.0,13.2762
+57107a3ea58dae1900cd69e0,1697,A. 1685,0.0,0.0,3.9082
+57107a3ea58dae1900cd69e1,the British Landgrave Edmund Bellinger,A. The British,0.4,0.0,9.3845
+57107a3ea58dae1900cd69e2,Pons,A. Quebec,0.0,0.0,14.7839
+57107c24a58dae1900cd69e8,William III of Orange,A. King Louis XV,0.0,0.0,7.531
+57107c24a58dae1900cd69e9,King of England,A) King,0.5,0.0,8.662
+57107c24a58dae1900cd69ea,League of Augsburg,A. The French National Assembly,0.0,0.0,6.6667
+57107c24a58dae1900cd69eb,Dutch Republic,A. France,0.0,0.0,15.4876
+57107c24a58dae1900cd69ec,1672,A. 1668,0.0,0.0,3.5105
+57107d73b654c5140001f91d,Edict of Fontainebleau,A. The Declaration of the Rights of Man and of the Citizen,0.1818,0.0,3.6105
+57107d73b654c5140001f91e,1685,A. 1960,0.0,0.0,3.7607
+57107d73b654c5140001f91f,Louis XIV,A. The Declaration of the Rights of Man and of the Citizen,0.0,0.0,10.387
+57107d73b654c5140001f920,"500,000",A) 1,0.0,0.0,4.4057
+57107e6ca58dae1900cd69f2,Catholic Church in France,A) Protestant,0.0,0.0,11.0208
+57107e6ca58dae1900cd69f3,St. Bartholomew's Day massacre,A. The French Revolution,0.0,0.0,3.1561
+57107e6ca58dae1900cd69f4,"5,000 to 30,000",A) 10,0.0,0.0,2.9566
+57107e6ca58dae1900cd69f5,their own militia,A. The French Revolution,0.0,0.0,13.0372
+57107e6ca58dae1900cd69f6,some of the Huguenots were nobles trying to establish separate centers of power in southern France,A. The government's failure to provide adequate security.,0.0952,0.0,5.6167
+57108073b654c5140001f925,Huguenot rebellions,A. The French Revolution,0.0,0.0,8.9077
+57108073b654c5140001f926,southwestern France,A. The United States,0.0,0.0,14.4931
+57108073b654c5140001f927,between 1621 and 1629,A. 2000,0.0,0.0,2.8944
+57108073b654c5140001f928,Henry IV,A) The French Revolution,0.0,0.0,9.3668
+57108073b654c5140001f929,Louis XIII,A. Francis II,0.0,0.0,12.1221
+57108198b654c5140001f937,one million,A) 100,0.0,0.0,14.9662
+57108198b654c5140001f938,2%,A. 20%,0.0,0.0,6.5838
+57108198b654c5140001f939,Alsace,A. Quebec,0.0,0.0,5.9106
+57108198b654c5140001f93a,Cévennes,A. Alabama,0.0,0.0,7.0929
+57108198b654c5140001f93b,Australia,A. France,0.0,0.0,19.4754
+57108c95b654c5140001f979,New Rochelle,A. Philadelphia,0.0,0.0,7.3006
+57108c95b654c5140001f97a,New Paltz,A. Albany,0.0,0.0,6.8823
+57108c95b654c5140001f97b,"""Huguenot Street Historic District"" in New Paltz",A. Quebec,0.0,0.0,5.1731
+57108c95b654c5140001f97c,the oldest street in the United States of America,A. The city center,0.0,0.0,5.4776
+57108c95b654c5140001f97d,Staten Island,A. New York,0.0,0.0,8.3468
+57108d69b654c5140001f983,the Dutch Republic,A. Canada,0.0,0.0,15.7732
+57108d69b654c5140001f984,"an estimated total of 75,000 to 100,000 people",A) 10,0.0,0.0,2.5844
+57108d69b654c5140001f985,ca. 2 million,A. 17th century,0.0,0.0,5.299
+57108d69b654c5140001f986,Amsterdam and the area of West Frisia,A. The North and South,0.2222,0.0,7.148
+57108d69b654c5140001f987,the revocation of the Edict of Nantes,A. The Declaration of Independence,0.25,0.0,3.5202
+57108ee6a58dae1900cd6a1a,Tours,A. The Grand Canyon,0.0,0.0,27.5012
+57108ee6a58dae1900cd6a1b,Huguon,A. The Great Wall,0.0,0.0,14.8797
+57108ee6a58dae1900cd6a1c,the ghost of le roi Huguet,A) The Architect,0.0,0.0,9.1615
+57108ee6a58dae1900cd6a1d,prétendus réformés,"A. The ""supposedly reformed""",0.0,0.0,7.305
+57108ee6a58dae1900cd6a1e,night,A. 7:00 AM,0.0,0.0,30.0771
+571090abb654c5140001f995,Canterbury,A. France,0.0,0.0,22.3676
+571090abb654c5140001f996,The Weavers,A. The site of a weaving school,0.0,0.0,7.8631
+571090abb654c5140001f997,economic separation,A. The French Revolution,0.0,0.0,17.7945
+571090abb654c5140001f998,"Kent, particularly Sandwich, Faversham and Maidstone",A. New Orleans,0.0,0.0,5.3743
+571090abb654c5140001f999,a restaurant,A. The River,0.0,0.0,11.9812
+57109180a58dae1900cd6a40,"Dublin, Cork, Youghal and Waterford",A. Dublin,0.3333,0.0,4.5569
+57109180a58dae1900cd6a41,Cork City,A. Dublin,0.0,0.0,15.3052
+57109180a58dae1900cd6a42,Dublin,A. The city,0.0,0.0,23.1176
+57109180a58dae1900cd6a43,a High Sheriff and one of the founders of the Bank of Ireland,A. Theodore Roosevelt,0.0,0.0,4.9365
+57109180a58dae1900cd6a44,1696,A. 17th century,0.0,0.0,4.3086
+57109275b654c5140001f99f,brain drain,A. The loss of key members of French society,0.0,0.0,16.8897
+57109275b654c5140001f9a0,New France,A. New France,1.0,1.0,7.6774
+57109275b654c5140001f9a1,non-Catholics,A) The French and Indian War,0.0,0.0,9.3201
+57109275b654c5140001f9a2,Seven Years' War,A. The American Revolution,0.0,0.0,8.1718
+57109275b654c5140001f9a3,1759-60,A. 1754,0.0,0.0,4.7193
+571093aba58dae1900cd6a5c,Henry of Navarre,A. King Richard,0.0,0.0,6.5118
+571093aba58dae1900cd6a5d,1598,A. 1685,0.0,0.0,3.5692
+571093aba58dae1900cd6a5e,granted the Protestants equality with Catholics,A) Strengthened the relationship between the Catholic Church and the nobility.,0.0,0.0,8.488
+571093aba58dae1900cd6a5f,the founding of new Protestant churches,A) The practice of praying for the dead,0.2,0.0,9.105
+571093aba58dae1900cd6a60,Protestantism,A. Christianity,0.0,0.0,26.7567
+571094b7a58dae1900cd6a66,education of children as Catholics,A. A) A Frenchman,0.0,0.0,9.7461
+571094b7a58dae1900cd6a67,prohibited emigration,A) The British government,0.0,0.0,21.7725
+571094b7a58dae1900cd6a68,Four thousand,A. 1,0.0,0.0,17.4714
+571094b7a58dae1900cd6a69,"""new converts""",A) The French Revolution,0.0,0.0,9.1766
+571094b7a58dae1900cd6a6a,"Holland, Prussia, and South Africa",A. Ireland,0.0,0.0,6.7032
+571095a8a58dae1900cd6a76,Switzerland and the Netherlands,A) France,0.0,0.0,8.6463
+571095a8a58dae1900cd6a77,1555,A. 1750,0.0,0.0,3.4914
+571095a8a58dae1900cd6a78,France Antarctique,A. Rio de Janeiro,0.0,0.0,11.1008
+571095a8a58dae1900cd6a79,1560,A. 1815,0.0,0.0,4.2085
+571095a8a58dae1900cd6a7a,the Guanabara Confession of Faith,A. The Bible,0.0,0.0,6.7103
+5710968aa58dae1900cd6a86,Afrikaans,A. English,0.0,0.0,6.906
+5710968aa58dae1900cd6a87,wine industry,A. The South African industry,0.4,0.0,15.2178
+5710968aa58dae1900cd6a88,Western Cape province,A. Cape Town,0.4,0.0,10.5281
+5710968aa58dae1900cd6a89,surnames,A) African American,0.0,0.0,25.7182
+571097baa58dae1900cd6a98,Paul Revere,A. Francis Joseph Baudin,0.0,0.0,12.0066
+571097baa58dae1900cd6a99,Henry Laurens,A. George Washington,0.0,0.0,6.5736
+571097baa58dae1900cd6a9a,"Charleston, South Carolina",A. New York,0.0,0.0,6.5849
+571097baa58dae1900cd6a9b,Manakin Episcopal Church,A. The First Presbyterian Church,0.3333,0.0,10.5374
+571097baa58dae1900cd6a9c,Texas,A. New York,0.0,0.0,19.314
+571098f8a58dae1900cd6ab2,lace,A. Agriculture,0.0,0.0,28.7096
+571098f8a58dae1900cd6ab3,'Bucks Point',A. French,0.0,0.0,9.8168
+571098f8a58dae1900cd6ab4,twenty-five widows who settled in Dover,A. The French Revolution,0.0,0.0,9.0629
+571098f8a58dae1900cd6ab5,first half of the eighteenth century,A. 1960,0.0,0.0,7.849
+571099b2b654c5140001f9b3,Dorotheenstadt and Friedrichstadt,A) The Old District and the New District,0.25,0.0,6.4058
+571099b2b654c5140001f9b4,one-fifth,A. 10,0.0,0.0,13.0412
+571099b2b654c5140001f9b5,in protest against the occupation of Prussia by Napoleon,A) The French,0.0,0.0,8.2838
+571099b2b654c5140001f9b6,1806-07,A. 1960,0.0,0.0,5.0831
+571099b2b654c5140001f9b7,"Fredericia (Denmark), Berlin, Stockholm, Hamburg, Frankfurt, Helsinki, and Emden",A. Paris,0.0,0.0,5.0501
+5710e8c8a58dae1900cd6b26,Prussia,A. France,0.0,0.0,21.6965
+5710e8c8a58dae1900cd6b27,Cévennes,A. The French Revolution,0.0,0.0,5.9789
+5710e8c8a58dae1900cd6b28,Camisards,A. The French Revolution,0.0,0.0,8.1432
+5710e8c8a58dae1900cd6b29,the Catholic Church in the region,A. The British,0.0,0.0,9.0082
+5710e8c8a58dae1900cd6b2a,1702 and 1709,A. 1940,0.0,0.0,3.4139
+5710e9f8a58dae1900cd6b30,Jacksonville,A) St. Augustine,0.0,0.0,10.1885
+5710e9f8a58dae1900cd6b31,Jean Ribault,A. Christopher Columbus,0.0,0.0,9.6856
+5710e9f8a58dae1900cd6b32,Fort Caroline,A. The French Revolution,0.0,0.0,11.8258
+5710e9f8a58dae1900cd6b33,Spanish,A. British,0.0,0.0,17.8066
+5710e9f8a58dae1900cd6b34,1565,A. 1775,0.0,0.0,4.5908
+5710eb6fb654c5140001fa17,Charlesfort,A. The British East India Company,0.0,0.0,10.6236

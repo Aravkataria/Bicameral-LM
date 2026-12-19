@@ -1,0 +1,22 @@
+{
+  "val_samples": 160,
+  "val_accuracy_pct": 86.88,
+  "tau_050_accuracy_pct": 86.88,
+  "tau_055_precision": 0.7921,
+  "tau_055_recall": 1.0,
+  "tau_055_f1": 0.884,
+  "tau_055_accuracy_pct": 86.88,
+  "tau_055_admission_rate_pct": 63.12,
+  "val_auroc": 0.8456,
+  "val_auroc_95ci": [
+    0.7723,
+    0.9141
+  ],
+  "raw_length_auroc": 0.1425,
+  "length_only_auroc": 0.8575,
+  "neural_vs_length_delta": -0.0119,
+  "brier_score": 0.119,
+  "ece": 0.0956,
+  "checkpoint_sha256": "f8e6c8487a1d6f57120bdb363eb0f9f7acfaa94635ade98c2481d3ac5eb71c48",
+  "model_id": "HuggingFaceTB/SmolLM-135M-Instruct"
+}

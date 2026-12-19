@@ -1,0 +1,86 @@
+{
+  "Baseline_Unconstrained": {
+    "total_drafts_attempted": 782,
+    "total_drafts_admitted": 625,
+    "overall_pass_rate_pct": 79.92,
+    "mean_draft_words": 13.39,
+    "estimated_inference_tokens": 13613,
+    "proxy_formula": "total_drafts_attempted * mean_admitted_words * 1.3",
+    "jsonl_logged_drafts": 782,
+    "jsonl_logged_words": 8369,
+    "jsonl_estimated_tokens": 10880,
+    "compute_multiplier_vs_baseline": 1.0
+  },
+  "Random_Drop": {
+    "total_drafts_attempted": 3811,
+    "total_drafts_admitted": 625,
+    "overall_pass_rate_pct": 16.4,
+    "mean_draft_words": 13.16,
+    "estimated_inference_tokens": 65222,
+    "proxy_formula": "total_drafts_attempted * mean_admitted_words * 1.3",
+    "jsonl_logged_drafts": 3811,
+    "jsonl_logged_words": 40880,
+    "jsonl_estimated_tokens": 53144,
+    "compute_multiplier_vs_baseline": 4.79
+  },
+  "Length_Control": {
+    "total_drafts_attempted": 1651,
+    "total_drafts_admitted": 625,
+    "overall_pass_rate_pct": 37.86,
+    "mean_draft_words": 2.52,
+    "estimated_inference_tokens": 5409,
+    "proxy_formula": "total_drafts_attempted * mean_admitted_words * 1.3",
+    "jsonl_logged_drafts": 1651,
+    "jsonl_logged_words": 13803,
+    "jsonl_estimated_tokens": 17944,
+    "compute_multiplier_vs_baseline": 0.4
+  },
+  "Best_of_K_Likelihood": {
+    "total_drafts_attempted": 648,
+    "total_drafts_admitted": 625,
+    "overall_pass_rate_pct": 96.45,
+    "mean_draft_words": 12.8,
+    "estimated_inference_tokens": 10781,
+    "proxy_formula": "total_drafts_attempted * mean_admitted_words * 1.3",
+    "jsonl_logged_drafts": 648,
+    "jsonl_logged_words": 7999,
+    "jsonl_estimated_tokens": 10399,
+    "compute_multiplier_vs_baseline": 0.79
+  },
+  "True_Bicameral_LM": {
+    "total_drafts_attempted": 3390,
+    "total_drafts_admitted": 625,
+    "overall_pass_rate_pct": 18.44,
+    "mean_draft_words": 1.52,
+    "estimated_inference_tokens": 6706,
+    "proxy_formula": "total_drafts_attempted * mean_admitted_words * 1.3",
+    "jsonl_logged_drafts": 3390,
+    "jsonl_logged_words": 24781,
+    "jsonl_estimated_tokens": 32215,
+    "compute_multiplier_vs_baseline": 0.49
+  },
+  "Oracle_Filter": {
+    "total_drafts_attempted": 1553,
+    "total_drafts_admitted": 625,
+    "overall_pass_rate_pct": 40.24,
+    "mean_draft_words": 14.57,
+    "estimated_inference_tokens": 29415,
+    "proxy_formula": "total_drafts_attempted * mean_admitted_words * 1.3",
+    "jsonl_logged_drafts": 1553,
+    "jsonl_logged_words": 19367,
+    "jsonl_estimated_tokens": 25177,
+    "compute_multiplier_vs_baseline": 2.16
+  },
+  "Gold_Mix": {
+    "total_drafts_attempted": 685,
+    "total_drafts_admitted": 625,
+    "overall_pass_rate_pct": 91.24,
+    "mean_draft_words": 6.81,
+    "estimated_inference_tokens": 6065,
+    "proxy_formula": "total_drafts_attempted * mean_admitted_words * 1.3",
+    "jsonl_logged_drafts": 685,
+    "jsonl_logged_words": 4257,
+    "jsonl_estimated_tokens": 5534,
+    "compute_multiplier_vs_baseline": 0.45
+  }
+}

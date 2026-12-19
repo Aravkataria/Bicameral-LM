@@ -1,0 +1,15 @@
+{
+  "seed": 45,
+  "arm": "Best_of_K_Likelihood",
+  "num_generations": 5,
+  "target_buffer_size": 25,
+  "model_id": "HuggingFaceTB/SmolLM-135M-Instruct",
+  "tau": 0.55,
+  "lora_rank": 8,
+  "lora_alpha": 16,
+  "learning_rate": 0.0005,
+  "auditor_checkpoint_sha256": "f8e6c8487a1d6f57120bdb363eb0f9f7acfaa94635ade98c2481d3ac5eb71c48",
+  "vault_dataset_sha256": "93afc4e6dbf7ead258c9f8adf51eb8185a514cd8c2abdc6a54c10e118980c157",
+  "recursive_prompts_sha256": "7bdc6a357813c271c4cbe88158024b8efb56defcb63e1a5352d8ddbf5980eebe",
+  "torch_version": "2.11.0+cu128"
+}

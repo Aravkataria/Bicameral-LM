@@ -1,0 +1,226 @@
+{
+  "Baseline_Unconstrained": {
+    "1": {
+      "num_evaluated": 50,
+      "mean_auditor_score": 0.0247,
+      "std_auditor_score": 0.1354,
+      "empirical_pass_rate": 2.0
+    },
+    "2": {
+      "num_evaluated": 50,
+      "mean_auditor_score": 0.067,
+      "std_auditor_score": 0.1796,
+      "empirical_pass_rate": 8.0
+    },
+    "3": {
+      "num_evaluated": 50,
+      "mean_auditor_score": 0.035,
+      "std_auditor_score": 0.1543,
+      "empirical_pass_rate": 2.0
+    },
+    "4": {
+      "num_evaluated": 50,
+      "mean_auditor_score": 0.0095,
+      "std_auditor_score": 0.0257,
+      "empirical_pass_rate": 0.0
+    },
+    "5": {
+      "num_evaluated": 50,
+      "mean_auditor_score": 0.0096,
+      "std_auditor_score": 0.0387,
+      "empirical_pass_rate": 0.0
+    }
+  },
+  "Best_of_K_Likelihood": {
+    "1": {
+      "num_evaluated": 50,
+      "mean_auditor_score": 0.0247,
+      "std_auditor_score": 0.1314,
+      "empirical_pass_rate": 2.0
+    },
+    "2": {
+      "num_evaluated": 50,
+      "mean_auditor_score": 0.0358,
+      "std_auditor_score": 0.1422,
+      "empirical_pass_rate": 4.0
+    },
+    "3": {
+      "num_evaluated": 50,
+      "mean_auditor_score": 0.007,
+      "std_auditor_score": 0.0122,
+      "empirical_pass_rate": 0.0
+    },
+    "4": {
+      "num_evaluated": 50,
+      "mean_auditor_score": 0.0152,
+      "std_auditor_score": 0.0625,
+      "empirical_pass_rate": 0.0
+    },
+    "5": {
+      "num_evaluated": 50,
+      "mean_auditor_score": 0.0038,
+      "std_auditor_score": 0.0053,
+      "empirical_pass_rate": 0.0
+    }
+  },
+  "Gold_Mix": {
+    "1": {
+      "num_evaluated": 50,
+      "mean_auditor_score": 0.4875,
+      "std_auditor_score": 0.4719,
+      "empirical_pass_rate": 50.0
+    },
+    "2": {
+      "num_evaluated": 50,
+      "mean_auditor_score": 0.5071,
+      "std_auditor_score": 0.4503,
+      "empirical_pass_rate": 54.0
+    },
+    "3": {
+      "num_evaluated": 50,
+      "mean_auditor_score": 0.4748,
+      "std_auditor_score": 0.4608,
+      "empirical_pass_rate": 48.0
+    },
+    "4": {
+      "num_evaluated": 50,
+      "mean_auditor_score": 0.5086,
+      "std_auditor_score": 0.4472,
+      "empirical_pass_rate": 54.0
+    },
+    "5": {
+      "num_evaluated": 50,
+      "mean_auditor_score": 0.4751,
+      "std_auditor_score": 0.4453,
+      "empirical_pass_rate": 48.0
+    }
+  },
+  "Length_Control": {
+    "1": {
+      "num_evaluated": 50,
+      "mean_auditor_score": 0.0414,
+      "std_auditor_score": 0.163,
+      "empirical_pass_rate": 4.0
+    },
+    "2": {
+      "num_evaluated": 50,
+      "mean_auditor_score": 0.0244,
+      "std_auditor_score": 0.0949,
+      "empirical_pass_rate": 2.0
+    },
+    "3": {
+      "num_evaluated": 50,
+      "mean_auditor_score": 0.1949,
+      "std_auditor_score": 0.263,
+      "empirical_pass_rate": 16.0
+    },
+    "4": {
+      "num_evaluated": 50,
+      "mean_auditor_score": 0.2084,
+      "std_auditor_score": 0.2501,
+      "empirical_pass_rate": 18.0
+    },
+    "5": {
+      "num_evaluated": 50,
+      "mean_auditor_score": 0.2931,
+      "std_auditor_score": 0.2809,
+      "empirical_pass_rate": 34.0
+    }
+  },
+  "Oracle_Filter": {
+    "1": {
+      "num_evaluated": 50,
+      "mean_auditor_score": 0.0507,
+      "std_auditor_score": 0.1856,
+      "empirical_pass_rate": 4.0
+    },
+    "2": {
+      "num_evaluated": 50,
+      "mean_auditor_score": 0.0253,
+      "std_auditor_score": 0.0834,
+      "empirical_pass_rate": 0.0
+    },
+    "3": {
+      "num_evaluated": 50,
+      "mean_auditor_score": 0.0933,
+      "std_auditor_score": 0.2316,
+      "empirical_pass_rate": 12.0
+    },
+    "4": {
+      "num_evaluated": 50,
+      "mean_auditor_score": 0.0488,
+      "std_auditor_score": 0.1794,
+      "empirical_pass_rate": 4.0
+    },
+    "5": {
+      "num_evaluated": 50,
+      "mean_auditor_score": 0.0229,
+      "std_auditor_score": 0.1358,
+      "empirical_pass_rate": 2.0
+    }
+  },
+  "Random_Drop": {
+    "1": {
+      "num_evaluated": 50,
+      "mean_auditor_score": 0.0414,
+      "std_auditor_score": 0.163,
+      "empirical_pass_rate": 4.0
+    },
+    "2": {
+      "num_evaluated": 50,
+      "mean_auditor_score": 0.0623,
+      "std_auditor_score": 0.1877,
+      "empirical_pass_rate": 6.0
+    },
+    "3": {
+      "num_evaluated": 50,
+      "mean_auditor_score": 0.0258,
+      "std_auditor_score": 0.0963,
+      "empirical_pass_rate": 2.0
+    },
+    "4": {
+      "num_evaluated": 50,
+      "mean_auditor_score": 0.0118,
+      "std_auditor_score": 0.0266,
+      "empirical_pass_rate": 0.0
+    },
+    "5": {
+      "num_evaluated": 50,
+      "mean_auditor_score": 0.0141,
+      "std_auditor_score": 0.0804,
+      "empirical_pass_rate": 2.0
+    }
+  },
+  "True_Bicameral_LM": {
+    "1": {
+      "num_evaluated": 50,
+      "mean_auditor_score": 0.1514,
+      "std_auditor_score": 0.3,
+      "empirical_pass_rate": 14.0
+    },
+    "2": {
+      "num_evaluated": 50,
+      "mean_auditor_score": 0.2257,
+      "std_auditor_score": 0.2956,
+      "empirical_pass_rate": 20.0
+    },
+    "3": {
+      "num_evaluated": 50,
+      "mean_auditor_score": 0.3409,
+      "std_auditor_score": 0.3415,
+      "empirical_pass_rate": 30.0
+    },
+    "4": {
+      "num_evaluated": 50,
+      "mean_auditor_score": 0.6644,
+      "std_auditor_score": 0.1994,
+      "empirical_pass_rate": 72.0
+    },
+    "5": {
+      "num_evaluated": 50,
+      "mean_auditor_score": 0.675,
+      "std_auditor_score": 0.1607,
+      "empirical_pass_rate": 84.0
+    }
+  }
+}

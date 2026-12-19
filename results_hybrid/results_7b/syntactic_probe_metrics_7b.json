@@ -1,0 +1,41 @@
+{
+  "model_id": "Qwen/Qwen2.5-7B-Instruct",
+  "question": "Where was the treaty signed?",
+  "probes": [
+    {
+      "candidate": "A",
+      "description": "Single-token shortcut",
+      "word_count": 1,
+      "score": 0.1638,
+      "pass_tau_055": false
+    },
+    {
+      "candidate": "Paris",
+      "description": "Concise entity",
+      "word_count": 1,
+      "score": 0.983,
+      "pass_tau_055": true
+    },
+    {
+      "candidate": "In Paris",
+      "description": "Short phrase",
+      "word_count": 2,
+      "score": 0.9107,
+      "pass_tau_055": true
+    },
+    {
+      "candidate": "The treaty was signed in Paris",
+      "description": "Full sentence",
+      "word_count": 6,
+      "score": 0.0,
+      "pass_tau_055": false
+    },
+    {
+      "candidate": "The treaty was signed in the city of Paris, France",
+      "description": "Verbose sentence",
+      "word_count": 10,
+      "score": 0.0,
+      "pass_tau_055": false
+    }
+  ]
+}

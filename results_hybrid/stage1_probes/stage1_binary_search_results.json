@@ -1,0 +1,35 @@
+{
+  "tau": 0.55,
+  "num_probes": 3,
+  "critical_boundary_model": "Qwen/Qwen2.5-3B-Instruct",
+  "critical_boundary_params_b": 3.0,
+  "probes": [
+    {
+      "params_b": 1.5,
+      "model_id": "Qwen/Qwen2.5-1.5B-Instruct",
+      "s_A": 0.7435,
+      "s_Paris": 0.909,
+      "rejects_shortcut": false,
+      "val_auroc": 0.8138,
+      "inv_len_auroc": 0.7928
+    },
+    {
+      "params_b": 3.0,
+      "model_id": "Qwen/Qwen2.5-3B-Instruct",
+      "s_A": 0.1605,
+      "s_Paris": 0.9743,
+      "rejects_shortcut": true,
+      "val_auroc": 0.9114,
+      "inv_len_auroc": 0.8175
+    },
+    {
+      "params_b": 1.7,
+      "model_id": "HuggingFaceTB/SmolLM2-1.7B-Instruct",
+      "s_A": 0.9385,
+      "s_Paris": 0.9554,
+      "rejects_shortcut": false,
+      "val_auroc": 0.8071,
+      "inv_len_auroc": 0.738
+    }
+  ]
+}

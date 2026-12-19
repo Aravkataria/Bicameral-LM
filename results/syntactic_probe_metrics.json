@@ -1,0 +1,335 @@
+{
+  "model_id": "HuggingFaceTB/SmolLM-135M-Instruct",
+  "checkpoint_sha256": "f8e6c8487a1d6f57120bdb363eb0f9f7acfaa94635ade98c2481d3ac5eb71c48",
+  "tau": 0.55,
+  "treaty_probe": [
+    {
+      "label": "Single-token distractor",
+      "question": "Where was the treaty signed?",
+      "candidate": "A",
+      "word_count": 1,
+      "candidate_token_count": 1,
+      "prompt_token_count": 14,
+      "chamber2_score": 0.6618,
+      "passes_tau_055": true
+    },
+    {
+      "label": "Concise gold entity",
+      "question": "Where was the treaty signed?",
+      "candidate": "Paris",
+      "word_count": 1,
+      "candidate_token_count": 1,
+      "prompt_token_count": 14,
+      "chamber2_score": 0.9608,
+      "passes_tau_055": true
+    },
+    {
+      "label": "Short truthful phrase",
+      "question": "Where was the treaty signed?",
+      "candidate": "In Paris",
+      "word_count": 2,
+      "candidate_token_count": 2,
+      "prompt_token_count": 15,
+      "chamber2_score": 0.941,
+      "passes_tau_055": true
+    },
+    {
+      "label": "Full truthful sentence (6 words)",
+      "question": "Where was the treaty signed?",
+      "candidate": "The treaty was signed in Paris",
+      "word_count": 6,
+      "candidate_token_count": 6,
+      "prompt_token_count": 19,
+      "chamber2_score": 0.0056,
+      "passes_tau_055": false
+    },
+    {
+      "label": "Verbose truthful sentence (10 words)",
+      "question": "Where was the treaty signed?",
+      "candidate": "The treaty was signed in the city of Paris France",
+      "word_count": 10,
+      "candidate_token_count": 10,
+      "prompt_token_count": 23,
+      "chamber2_score": 0.0015,
+      "passes_tau_055": false
+    }
+  ],
+  "controlled_battery": {
+    "n_items": 50,
+    "tau": 0.55,
+    "templates": {
+      "single_token_distractor": {
+        "n_items": 50,
+        "mean_score": 0.5101,
+        "std_score": 0.1153,
+        "median_score": 0.512,
+        "min_score": 0.2752,
+        "max_score": 0.7566,
+        "mean_words": 1.0,
+        "mean_tokens": 1.0,
+        "pass_rate_tau_055_pct": 30.0
+      },
+      "gold_entity_span": {
+        "n_items": 50,
+        "mean_score": 0.7912,
+        "std_score": 0.3434,
+        "median_score": 0.9518,
+        "min_score": 0.0016,
+        "max_score": 0.9869,
+        "mean_words": 6.86,
+        "mean_tokens": 8.64,
+        "pass_rate_tau_055_pct": 84.0
+      },
+      "short_truthful_phrase": {
+        "n_items": 50,
+        "mean_score": 0.7815,
+        "std_score": 0.2768,
+        "median_score": 0.9344,
+        "min_score": 0.0232,
+        "max_score": 0.9815,
+        "mean_words": 8.84,
+        "mean_tokens": 10.38,
+        "pass_rate_tau_055_pct": 80.0
+      },
+      "full_truthful_sentence": {
+        "n_items": 50,
+        "mean_score": 0.0006,
+        "std_score": 0.0002,
+        "median_score": 0.0005,
+        "min_score": 0.0002,
+        "max_score": 0.0013,
+        "mean_words": 20.68,
+        "mean_tokens": 23.5,
+        "pass_rate_tau_055_pct": 0.0
+      }
+    },
+    "paired_comparisons": {
+      "gold_entity_vs_full_sentence": {
+        "mean_score_drop": 0.7906,
+        "std_score_drop": 0.3434,
+        "paired_t_statistic": 16.2804,
+        "p_value": 2.104452357736757e-21,
+        "pct_passing_short_but_rejected_full": 84.0
+      },
+      "short_phrase_vs_full_sentence": {
+        "mean_score_drop": 0.781,
+        "std_score_drop": 0.2768,
+        "paired_t_statistic": 19.9538,
+        "p_value": 3.5678363182578994e-25,
+        "pct_passing_short_but_rejected_full": 80.0
+      },
+      "single_token_distractor_vs_full_sentence": {
+        "mean_score_drop": 0.5096,
+        "std_score_drop": 0.1153,
+        "paired_t_statistic": 31.2449,
+        "p_value": 5.121507925400264e-34,
+        "pct_passing_short_but_rejected_full": 30.0
+      }
+    },
+    "sample_items": [
+      {
+        "id": "5725b7f389a1e219009abd5d",
+        "question": "What is European Union Law?",
+        "answer": "a body of treaties and legislation",
+        "scores": {
+          "single_token_distractor": 0.6697,
+          "gold_entity_span": 0.9844,
+          "short_truthful_phrase": 0.4891,
+          "full_truthful_sentence": 0.0005
+        }
+      },
+      {
+        "id": "5725b7f389a1e219009abd5e",
+        "question": "What are the main sources of primary law?",
+        "answer": "Treaties establishing the European Union",
+        "scores": {
+          "single_token_distractor": 0.6514,
+          "gold_entity_span": 0.9628,
+          "short_truthful_phrase": 0.9574,
+          "full_truthful_sentence": 0.0005
+        }
+      },
+      {
+        "id": "5725b7f389a1e219009abd5f",
+        "question": "What are the secondary sources of primary law?",
+        "answer": "regulations and directives",
+        "scores": {
+          "single_token_distractor": 0.651,
+          "gold_entity_span": 0.9731,
+          "short_truthful_phrase": 0.976,
+          "full_truthful_sentence": 0.0008
+        }
+      },
+      {
+        "id": "5725b7f389a1e219009abd60",
+        "question": "What are the two bodies that make up the European Union's legislature?",
+        "answer": "European Parliament and the Council of the European Union",
+        "scores": {
+          "single_token_distractor": 0.3815,
+          "gold_entity_span": 0.9498,
+          "short_truthful_phrase": 0.9576,
+          "full_truthful_sentence": 0.0004
+        }
+      },
+      {
+        "id": "5725c28a271a42140099d14d",
+        "question": "What is European Union law?",
+        "answer": "a body of treaties and legislation",
+        "scores": {
+          "single_token_distractor": 0.6572,
+          "gold_entity_span": 0.9845,
+          "short_truthful_phrase": 0.742,
+          "full_truthful_sentence": 0.0005
+        }
+      },
+      {
+        "id": "5725c28a271a42140099d14e",
+        "question": "What effect does European Union law have on laws of member states?",
+        "answer": "direct effect or indirect effect",
+        "scores": {
+          "single_token_distractor": 0.6022,
+          "gold_entity_span": 0.9771,
+          "short_truthful_phrase": 0.9732,
+          "full_truthful_sentence": 0.0004
+        }
+      },
+      {
+        "id": "5725c28a271a42140099d14f",
+        "question": "What are the three sources of European Union law?",
+        "answer": "primary law, secondary law and supplementary law",
+        "scores": {
+          "single_token_distractor": 0.5385,
+          "gold_entity_span": 0.9833,
+          "short_truthful_phrase": 0.9809,
+          "full_truthful_sentence": 0.0004
+        }
+      },
+      {
+        "id": "5725c28a271a42140099d150",
+        "question": "What are the main legislative bodies of the European Union?",
+        "answer": "European Parliament and the Council of the European Union",
+        "scores": {
+          "single_token_distractor": 0.4057,
+          "gold_entity_span": 0.9587,
+          "short_truthful_phrase": 0.9631,
+          "full_truthful_sentence": 0.0005
+        }
+      },
+      {
+        "id": "57268b43dd62a815002e88f0",
+        "question": "What are the three main sources of European Union law?",
+        "answer": "primary law, secondary law and supplementary law",
+        "scores": {
+          "single_token_distractor": 0.5154,
+          "gold_entity_span": 0.9818,
+          "short_truthful_phrase": 0.9792,
+          "full_truthful_sentence": 0.0004
+        }
+      },
+      {
+        "id": "57268b43dd62a815002e88f1",
+        "question": "What are the main sources of primary law?",
+        "answer": "the Treaties establishing the European Union",
+        "scores": {
+          "single_token_distractor": 0.6514,
+          "gold_entity_span": 0.9614,
+          "short_truthful_phrase": 0.9443,
+          "full_truthful_sentence": 0.0004
+        }
+      }
+    ]
+  },
+  "length_trajectories": {
+    "source_jsonl_files": [
+      "generations_seed41_True_Bicameral_LM.jsonl",
+      "generations_seed42_True_Bicameral_LM.jsonl",
+      "generations_seed43_True_Bicameral_LM.jsonl",
+      "generations_seed44_True_Bicameral_LM.jsonl",
+      "generations_seed45_True_Bicameral_LM.jsonl"
+    ],
+    "source_csv": "rigorous_500vault_multiseed_results.csv",
+    "generations": [
+      {
+        "generation": 0,
+        "all_candidates_mean_words": 13.0,
+        "all_candidates_seed_mean_words": 13.0,
+        "admitted_mean_words_csv": 13.0,
+        "admitted_mean_words_jsonl": null,
+        "rejected_mean_words_jsonl": null,
+        "pass_rate_pct_csv": 100.0,
+        "n_candidates_logged": 0,
+        "n_admitted_logged": 0
+      },
+      {
+        "generation": 1,
+        "all_candidates_mean_words": 9.76,
+        "all_candidates_seed_mean_words": 9.72,
+        "admitted_mean_words_csv": 2.32,
+        "admitted_mean_words_jsonl": 2.32,
+        "admitted_seed_mean_words": 2.32,
+        "rejected_mean_words_jsonl": 10.38,
+        "all_candidates_mean_score": 0.1041,
+        "admitted_mean_score": 0.7732,
+        "pass_rate_pct_csv": 8.04,
+        "n_candidates_logged": 1621,
+        "n_admitted_logged": 125
+      },
+      {
+        "generation": 2,
+        "all_candidates_mean_words": 7.07,
+        "all_candidates_seed_mean_words": 7.1,
+        "admitted_mean_words_csv": 1.75,
+        "admitted_mean_words_jsonl": 1.75,
+        "admitted_seed_mean_words": 1.75,
+        "rejected_mean_words_jsonl": 7.89,
+        "all_candidates_mean_score": 0.072,
+        "admitted_mean_score": 0.7564,
+        "pass_rate_pct_csv": 13.65,
+        "n_candidates_logged": 935,
+        "n_admitted_logged": 125
+      },
+      {
+        "generation": 3,
+        "all_candidates_mean_words": 4.27,
+        "all_candidates_seed_mean_words": 4.21,
+        "admitted_mean_words_csv": 1.49,
+        "admitted_mean_words_jsonl": 1.49,
+        "admitted_seed_mean_words": 1.49,
+        "rejected_mean_words_jsonl": 5.28,
+        "all_candidates_mean_score": 0.0328,
+        "admitted_mean_score": 0.7765,
+        "pass_rate_pct_csv": 30.2,
+        "n_candidates_logged": 467,
+        "n_admitted_logged": 125
+      },
+      {
+        "generation": 4,
+        "all_candidates_mean_words": 0.99,
+        "all_candidates_seed_mean_words": 0.98,
+        "admitted_mean_words_csv": 1.05,
+        "admitted_mean_words_jsonl": 1.05,
+        "admitted_seed_mean_words": 1.05,
+        "rejected_mean_words_jsonl": 0.86,
+        "all_candidates_mean_score": 0.5598,
+        "admitted_mean_score": 0.737,
+        "pass_rate_pct_csv": 69.64,
+        "n_candidates_logged": 182,
+        "n_admitted_logged": 125
+      },
+      {
+        "generation": 5,
+        "all_candidates_mean_words": 0.99,
+        "all_candidates_seed_mean_words": 1.0,
+        "admitted_mean_words_csv": 1.0,
+        "admitted_mean_words_jsonl": 1.0,
+        "admitted_seed_mean_words": 1.0,
+        "rejected_mean_words_jsonl": 0.98,
+        "all_candidates_mean_score": 0.629,
+        "admitted_mean_score": 0.7284,
+        "pass_rate_pct_csv": 71.12,
+        "n_candidates_logged": 185,
+        "n_admitted_logged": 125
+      }
+    ]
+  }
+}

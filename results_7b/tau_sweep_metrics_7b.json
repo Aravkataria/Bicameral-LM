@@ -1,0 +1,121 @@
+[
+  {
+    "tau": 0.1,
+    "admission_rate_pct": 63.75,
+    "precision": 0.7941,
+    "recall": 1.0,
+    "f1": 0.8852
+  },
+  {
+    "tau": 0.15,
+    "admission_rate_pct": 63.12,
+    "precision": 0.802,
+    "recall": 1.0,
+    "f1": 0.8901
+  },
+  {
+    "tau": 0.2,
+    "admission_rate_pct": 63.12,
+    "precision": 0.802,
+    "recall": 1.0,
+    "f1": 0.8901
+  },
+  {
+    "tau": 0.25,
+    "admission_rate_pct": 62.5,
+    "precision": 0.81,
+    "recall": 1.0,
+    "f1": 0.895
+  },
+  {
+    "tau": 0.3,
+    "admission_rate_pct": 60.0,
+    "precision": 0.8021,
+    "recall": 0.9506,
+    "f1": 0.8701
+  },
+  {
+    "tau": 0.35,
+    "admission_rate_pct": 59.38,
+    "precision": 0.8,
+    "recall": 0.9383,
+    "f1": 0.8636
+  },
+  {
+    "tau": 0.4,
+    "admission_rate_pct": 59.38,
+    "precision": 0.8,
+    "recall": 0.9383,
+    "f1": 0.8636
+  },
+  {
+    "tau": 0.45,
+    "admission_rate_pct": 58.75,
+    "precision": 0.7979,
+    "recall": 0.9259,
+    "f1": 0.8571
+  },
+  {
+    "tau": 0.5,
+    "admission_rate_pct": 58.75,
+    "precision": 0.7979,
+    "recall": 0.9259,
+    "f1": 0.8571
+  },
+  {
+    "tau": 0.55,
+    "admission_rate_pct": 58.12,
+    "precision": 0.7957,
+    "recall": 0.9136,
+    "f1": 0.8506
+  },
+  {
+    "tau": 0.6,
+    "admission_rate_pct": 58.12,
+    "precision": 0.7957,
+    "recall": 0.9136,
+    "f1": 0.8506
+  },
+  {
+    "tau": 0.65,
+    "admission_rate_pct": 57.5,
+    "precision": 0.7935,
+    "recall": 0.9012,
+    "f1": 0.8439
+  },
+  {
+    "tau": 0.7,
+    "admission_rate_pct": 57.5,
+    "precision": 0.7935,
+    "recall": 0.9012,
+    "f1": 0.8439
+  },
+  {
+    "tau": 0.75,
+    "admission_rate_pct": 56.88,
+    "precision": 0.7912,
+    "recall": 0.8889,
+    "f1": 0.8372
+  },
+  {
+    "tau": 0.8,
+    "admission_rate_pct": 56.25,
+    "precision": 0.8,
+    "recall": 0.8889,
+    "f1": 0.8421
+  },
+  {
+    "tau": 0.85,
+    "admission_rate_pct": 53.75,
+    "precision": 0.8023,
+    "recall": 0.8519,
+    "f1": 0.8264
+  },
+  {
+    "tau": 0.9,
+    "admission_rate_pct": 46.25,
+    "precision": 0.7973,
+    "recall": 0.7284,
+    "f1": 0.7613
+  }
+]

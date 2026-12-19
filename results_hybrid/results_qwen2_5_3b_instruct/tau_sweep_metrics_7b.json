@@ -1,0 +1,121 @@
+[
+  {
+    "tau": 0.1,
+    "admission_rate_pct": 63.12,
+    "precision": 0.802,
+    "recall": 1.0,
+    "f1": 0.8901
+  },
+  {
+    "tau": 0.15,
+    "admission_rate_pct": 63.12,
+    "precision": 0.802,
+    "recall": 1.0,
+    "f1": 0.8901
+  },
+  {
+    "tau": 0.2,
+    "admission_rate_pct": 63.12,
+    "precision": 0.802,
+    "recall": 1.0,
+    "f1": 0.8901
+  },
+  {
+    "tau": 0.25,
+    "admission_rate_pct": 63.12,
+    "precision": 0.802,
+    "recall": 1.0,
+    "f1": 0.8901
+  },
+  {
+    "tau": 0.3,
+    "admission_rate_pct": 62.5,
+    "precision": 0.81,
+    "recall": 1.0,
+    "f1": 0.895
+  },
+  {
+    "tau": 0.35,
+    "admission_rate_pct": 62.5,
+    "precision": 0.81,
+    "recall": 1.0,
+    "f1": 0.895
+  },
+  {
+    "tau": 0.4,
+    "admission_rate_pct": 62.5,
+    "precision": 0.81,
+    "recall": 1.0,
+    "f1": 0.895
+  },
+  {
+    "tau": 0.45,
+    "admission_rate_pct": 61.88,
+    "precision": 0.8182,
+    "recall": 1.0,
+    "f1": 0.9
+  },
+  {
+    "tau": 0.5,
+    "admission_rate_pct": 61.88,
+    "precision": 0.8182,
+    "recall": 1.0,
+    "f1": 0.9
+  },
+  {
+    "tau": 0.55,
+    "admission_rate_pct": 61.88,
+    "precision": 0.8182,
+    "recall": 1.0,
+    "f1": 0.9
+  },
+  {
+    "tau": 0.6,
+    "admission_rate_pct": 61.88,
+    "precision": 0.8182,
+    "recall": 1.0,
+    "f1": 0.9
+  },
+  {
+    "tau": 0.65,
+    "admission_rate_pct": 61.88,
+    "precision": 0.8182,
+    "recall": 1.0,
+    "f1": 0.9
+  },
+  {
+    "tau": 0.7,
+    "admission_rate_pct": 61.25,
+    "precision": 0.8265,
+    "recall": 1.0,
+    "f1": 0.905
+  },
+  {
+    "tau": 0.75,
+    "admission_rate_pct": 61.25,
+    "precision": 0.8265,
+    "recall": 1.0,
+    "f1": 0.905
+  },
+  {
+    "tau": 0.8,
+    "admission_rate_pct": 60.62,
+    "precision": 0.8247,
+    "recall": 0.9877,
+    "f1": 0.8989
+  },
+  {
+    "tau": 0.85,
+    "admission_rate_pct": 60.62,
+    "precision": 0.8247,
+    "recall": 0.9877,
+    "f1": 0.8989
+  },
+  {
+    "tau": 0.9,
+    "admission_rate_pct": 59.38,
+    "precision": 0.8316,
+    "recall": 0.9753,
+    "f1": 0.8977
+  }
+]

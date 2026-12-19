@@ -1,0 +1,15 @@
+{
+  "model_id": "HuggingFaceTB/SmolLM2-1.7B-Instruct",
+  "split_layer_idx": 12,
+  "val_samples": 160,
+  "val_accuracy_pct": 76.88,
+  "val_auroc": 0.8071,
+  "val_auroc_95ci": [
+    0.7341,
+    0.88
+  ],
+  "length_only_auroc_raw": 0.262,
+  "length_only_auroc_inverted_brevity": 0.738,
+  "brier_score": 0.1926,
+  "checkpoint_sha256": "d8d5f483e9f875f35c59c1df39020ec5307082ae18aa7af42786c6d7e2521954"
+}

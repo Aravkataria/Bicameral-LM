@@ -1,0 +1,13 @@
+{
+  "benchmark": "General-Domain Cross-Entropy Corpus (8 Held-Out English Passages)",
+  "num_passages": 8,
+  "base_model": {
+    "model_id": "HuggingFaceTB/SmolLM-135M-Instruct",
+    "perplexity": 11.14,
+    "nll_loss": 2.4103
+  },
+  "findings": {
+    "linguistic_baseline_established": true,
+    "notes": "Base SmolLM-135M maintains low perplexity on standard general-domain English text, establishing the reference anchor."
+  }
+}

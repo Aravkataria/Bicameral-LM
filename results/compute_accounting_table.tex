@@ -1,0 +1,21 @@
+% Camera-ready Compute & Selection Accounting Table across 5 seeds (210 generations)
+% Est. Inference Tokens uses CSV proxy: total_attempted * mean_admitted_words * 1.3
+\begin{table}[t]
+\centering
+\caption{Selection efficiency and estimated inference compute accounting across 5 independent seeds on the 500-item Vault benchmark. \textit{Est.\ Inference Tokens} follows the CSV proxy $\mathrm{Attempted} \times \overline{L}_{\mathrm{admitted}} \times 1.3$.}
+\label{tab:compute_accounting}
+\small
+\begin{tabular}{lccccc}
+\toprule
+\textbf{Experimental Arm} & \textbf{Attempted} & \textbf{Admitted} & \textbf{Pass Rate} & \textbf{Est. Inference Tokens} & \textbf{Compute} \\
+\midrule
+Baseline Unconstrained & 782 & 625 & 79.9\% & 13,613 & 1.00$\times$ \\
+Random Drop & 3,811 & 625 & 16.4\% & 65,222 & 4.79$\times$ \\
+Length Control & 1,651 & 625 & 37.9\% & 5,409 & 0.40$\times$ \\
+Best of K Likelihood & 648 & 625 & 96.5\% & 10,781 & 0.79$\times$ \\
+True Bicameral LM & 3,390 & 625 & 18.4\% & 6,706 & 0.49$\times$ \\
+Oracle Filter & 1,553 & 625 & 40.2\% & 29,415 & 2.16$\times$ \\
+Gold Mix & 685 & 625 & 91.2\% & 6,065 & 0.45$\times$ \\
+\bottomrule
+\end{tabular}
+\end{table}

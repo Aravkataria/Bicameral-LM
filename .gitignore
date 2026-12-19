@@ -1,0 +1,44 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+build/
+dist/
+*.egg-info/
+
+# Environments
+venv/
+.venv/
+env/
+
+# Model Checkpoints & Weights (exclude large binary weights, keep hashes & docs)
+*.pt
+*.bin
+*.safetensors
+*.onnx
+checkpoints/*.pt
+checkpoints/*.bin
+checkpoints/*.safetensors
+
+# Data buffers (preserve directory, ignore large generated buffers)
+data/synthetic_buffer/
+data/squad_raw.json
+*.parquet
+
+# OS & IDE
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+*.zip
+
+# Confidential future-paper drafts & LaTeX build artifacts
+papers/
+**/squad_raw.json
+paper/*.aux
+paper/*.bbl
+paper/*.blg
+paper/*.log
+paper/*.out
