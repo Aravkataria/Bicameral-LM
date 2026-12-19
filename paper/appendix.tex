@@ -1,0 +1,290 @@
+\typeout{IJCAI--27 Supplementary Appendix}
+
+\documentclass{article}
+\pdfpagewidth=8.5in
+\pdfpageheight=11in
+
+\usepackage{ijcai27}
+\onecolumn
+\usepackage{times}
+\usepackage{soul}
+\usepackage{url}
+\usepackage[hidelinks]{hyperref}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{microtype}
+\usepackage[table]{xcolor}
+\usepackage[scaled=0.84]{inconsolata}
+\usepackage[small]{caption}
+\usepackage{graphicx}
+\graphicspath{{figures/pdf/}{figures/images/}}
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs}
+\usepackage{placeins}
+\usepackage{lineno}
+
+\newcommand{\sd}[1]{{\scriptsize\color{black!55}$\pm$#1}}
+
+\raggedbottom
+\makeatletter
+\setlength{\@fptop}{6pt}
+\setlength{\@fpsep}{14pt}
+\setlength{\@fpbot}{0pt plus 1fil}
+\makeatother
+
+\linenumbers
+\urlstyle{same}
+
+\pdfinfo{
+/TemplateVersion (IJCAI.2027.0)
+}
+
+\title{Supplementary Appendix: Bicameral-LM Multi-Seed Tables, Ratio Ablation Disclosure, and 7B Scaling Protocol}
+
+\author{
+    Anonymous Submission
+}
+
+\begin{document}
+
+\begin{center}
+    {\Large\bf Supplementary Appendix: Bicameral-LM Multi-Seed Tables,\\ Ratio Ablation Disclosure, and 7B Scaling Protocol \par}
+    \vskip 1.2em
+    {\large\bf Anonymous Submission \par}
+\end{center}
+\vskip 1.2em
+
+\appendix
+
+\section{Complete 42-Row Multi-Seed Benchmark and Paired Statistics}
+
+Table~\ref{tab:appendix_paired} reports the Generation 5 paired seed-level statistical tests against the Unconstrained Baseline, including paired $t$-statistics, parametric 95\% confidence intervals, standardized Cohen's $d$ effect sizes, and exploratory non-parametric Wilcoxon signed-rank $p$-values (noting the $N=5$ discrete lower bound $p \ge 0.0625$). Table~\ref{tab:appendix_full_42} reports the complete 42-row multi-seed evaluation matrix across all 7 experimental arms and Generations 0--5 ($N=5$ independent seeds: 41, 42, 43, 44, 45; 210 total evaluations on the cryptographically sealed 500-item Vault test set).
+
+\begin{table}[htbp]
+\centering
+\small
+\begin{tabular}{llrrrrr}
+\toprule
+\textbf{Arm vs. Baseline (Gen 5)} & \textbf{Metric} & \textbf{Mean Diff} & \textbf{95\% CI} & \textbf{Cohen's $d$} & \textbf{$t$-stat} & \textbf{$p_t$ / $p_{\text{Wilcoxon}}$} \\
+\midrule
+Random Drop & Vault PPL & $+13.60$ & $[-70.71, 97.92]$ & $0.200$ & $0.448$ & $0.6774$ / $1.0000$ \\
+Length Control & Vault PPL & $+1745.50$ & $[-325.51, 3816.51]$ & $1.047$ & $2.340$ & $0.0794$ / $0.0625$ \\
+Best-of-$K$ Likelihood & Vault PPL & $+29.96$ & $[-47.91, 107.82]$ & $0.478$ & $1.068$ & $0.3456$ / $0.4375$ \\
+Bicameral-LM & Vault PPL & $+891.42$ & $[109.45, 1673.39]$ & $1.415$ & $3.165$ & $0.0340$ / $0.0625$ \\
+Oracle Filter & Vault PPL & $-11.59$ & $[-78.45, 55.27]$ & $-0.215$ & $-0.481$ & $0.6554$ / $0.6250$ \\
+Gold Mix (50\%) & Vault PPL & $-94.54$ & $[-154.72, -34.37]$ & $-1.951$ & $-4.362$ & $0.0120$ / $0.0625$ \\
+\midrule
+Bicameral-LM & Token F1 & $-0.0727$ & $[-0.0774, -0.0680]$ & $-19.195$ & $-42.922$ & $0.0000$ / $0.0625$ \\
+Gold Mix (50\%) & Token F1 & $+0.0136$ & $[0.0002, 0.0270]$ & $1.256$ & $2.808$ & $0.0484$ / $0.1250$ \\
+Gold Mix (50\%) & Exact Match & $+0.0156$ & $[0.0055, 0.0257]$ & $1.909$ & $4.268$ & $0.0130$ / $0.0625$ \\
+Gold Mix (50\%) & Distinct-1 & $+0.0764$ & $[0.0496, 0.1031]$ & $3.548$ & $7.934$ & $0.0014$ / $0.0625$ \\
+\bottomrule
+\end{tabular}
+\caption{Paired seed-level statistical comparisons against Unconstrained Baseline at Generation 5 ($N=5$ seeds, $df=4$).}
+\label{tab:appendix_paired}
+\end{table}
+
+\begin{table}[htbp]
+\centering
+\small
+\setlength{\tabcolsep}{6pt}
+\begin{tabular}{llrrrrr}
+\toprule
+\textbf{Experimental Arm} & \textbf{Gen} & \textbf{Vault PPL $\downarrow$} & \textbf{Token F1 $\uparrow$} & \textbf{Exact Match $\uparrow$} & \textbf{Distinct-1 $\uparrow$} & \textbf{Pass Rate (\%)} \\
+\midrule
+\multicolumn{7}{l}{\textbf{Unconstrained Baseline}} \\
+ & 0 & 47.62 & 0.0765 & 0.0020 & 0.2893 & 100.0\% \\
+ & 1 & 52.63 $\pm$ 2.89 & 0.0786 $\pm$ 0.0064 & 0.0060 $\pm$ 0.0024 & 0.2970 & 98.5\% \\
+ & 2 & 61.31 $\pm$ 7.12 & 0.0678 $\pm$ 0.0107 & 0.0048 $\pm$ 0.0023 & 0.3203 & 88.9\% \\
+ & 3 & 77.26 $\pm$ 15.24 & 0.0660 $\pm$ 0.0050 & 0.0028 $\pm$ 0.0018 & 0.3136 & 71.5\% \\
+ & 4 & 109.50 $\pm$ 38.51 & 0.0706 $\pm$ 0.0114 & 0.0032 $\pm$ 0.0027 & 0.2960 & 67.9\% \\
+ & 5 & 153.42 $\pm$ 37.58 & 0.0729 $\pm$ 0.0041 & 0.0008 $\pm$ 0.0018 & 0.2854 & 86.3\% \\
+\midrule
+\multicolumn{7}{l}{\textbf{Random Drop (Volume Matched $N=25$)}} \\
+ & 0 & 47.62 & 0.0765 & 0.0020 & 0.2893 & 100.0\% \\
+ & 1 & 52.26 $\pm$ 4.34 & 0.0775 $\pm$ 0.0056 & 0.0036 $\pm$ 0.0026 & 0.2964 & 23.8\% \\
+ & 2 & 60.84 $\pm$ 4.93 & 0.0702 $\pm$ 0.0100 & 0.0056 $\pm$ 0.0026 & 0.3163 & 17.0\% \\
+ & 3 & 82.44 $\pm$ 19.45 & 0.0688 $\pm$ 0.0186 & 0.0060 $\pm$ 0.0051 & 0.3122 & 13.7\% \\
+ & 4 & 116.15 $\pm$ 31.92 & 0.0723 $\pm$ 0.0114 & 0.0048 $\pm$ 0.0027 & 0.2951 & 14.4\% \\
+ & 5 & 167.03 $\pm$ 34.83 & 0.0751 $\pm$ 0.0125 & 0.0052 $\pm$ 0.0048 & 0.2875 & 18.3\% \\
+\midrule
+\multicolumn{7}{l}{\textbf{Length Control ($\le 6$ words)}} \\
+ & 0 & 47.62 & 0.0765 & 0.0020 & 0.2893 & 100.0\% \\
+ & 1 & 57.13 $\pm$ 1.98 & 0.0716 $\pm$ 0.0047 & 0.0076 $\pm$ 0.0017 & 0.3374 & 21.6\% \\
+ & 2 & 90.01 $\pm$ 9.43 & 0.0638 $\pm$ 0.0079 & 0.0208 $\pm$ 0.0036 & 0.4172 & 24.7\% \\
+ & 3 & 297.89 $\pm$ 83.16 & 0.0513 $\pm$ 0.0268 & 0.0140 $\pm$ 0.0065 & 0.4745 & 48.6\% \\
+ & 4 & 832.66 $\pm$ 252.84 & 0.0491 $\pm$ 0.0304 & 0.0148 $\pm$ 0.0090 & 0.5522 & 91.3\% \\
+ & 5 & 1898.92 $\pm$ 1644.42 & 0.0406 $\pm$ 0.0314 & 0.0136 $\pm$ 0.0096 & 0.4035 & 94.2\% \\
+\midrule
+\multicolumn{7}{l}{\textbf{Best-of-$K$ Likelihood ($K=3$)}} \\
+ & 0 & 47.62 & 0.0765 & 0.0020 & 0.2893 & 100.0\% \\
+ & 1 & 50.07 $\pm$ 0.46 & 0.0824 $\pm$ 0.0035 & 0.0040 $\pm$ 0.0014 & 0.2956 & 99.2\% \\
+ & 2 & 57.56 $\pm$ 4.57 & 0.0809 $\pm$ 0.0078 & 0.0064 $\pm$ 0.0022 & 0.3098 & 98.5\% \\
+ & 3 & 71.75 $\pm$ 5.26 & 0.0781 $\pm$ 0.0060 & 0.0040 $\pm$ 0.0040 & 0.3007 & 90.8\% \\
+ & 4 & 107.02 $\pm$ 29.26 & 0.0782 $\pm$ 0.0062 & 0.0012 $\pm$ 0.0018 & 0.2885 & 95.8\% \\
+ & 5 & 183.38 $\pm$ 35.09 & 0.0729 $\pm$ 0.0022 & 0.0004 $\pm$ 0.0009 & 0.2877 & 100.0\% \\
+\midrule
+\multicolumn{7}{l}{\textbf{Bicameral-LM (Fixed Quota $N=25$)}} \\
+ & 0 & 47.62 & 0.0765 & 0.0020 & 0.2893 & 100.0\% \\
+ & 1 & 53.86 $\pm$ 2.03 & 0.0698 $\pm$ 0.0087 & 0.0064 $\pm$ 0.0033 & 0.3407 & 8.0\% \\
+ & 2 & 64.21 $\pm$ 5.00 & 0.0293 $\pm$ 0.0123 & 0.0032 $\pm$ 0.0018 & 0.4728 & 13.7\% \\
+ & 3 & 130.86 $\pm$ 23.59 & 0.0004 $\pm$ 0.0005 & 0.0000 & 0.4361 & 30.2\% \\
+ & 4 & 358.74 $\pm$ 162.28 & 0.0000 & 0.0000 & 0.2508 & 69.6\% \\
+ & 5 & 1044.85 $\pm$ 641.71 & 0.0002 $\pm$ 0.0004 & 0.0000 & 0.2108 & 71.1\% \\
+\midrule
+\multicolumn{7}{l}{\textbf{Oracle Filter (Best F1 $> 0.0$)}} \\
+ & 0 & 47.62 & 0.0765 & 0.0020 & 0.2893 & 100.0\% \\
+ & 1 & 50.20 $\pm$ 1.83 & 0.0783 $\pm$ 0.0043 & 0.0040 $\pm$ 0.0028 & 0.2874 & 46.3\% \\
+ & 2 & 55.25 $\pm$ 4.09 & 0.0809 $\pm$ 0.0049 & 0.0056 $\pm$ 0.0038 & 0.2965 & 44.5\% \\
+ & 3 & 63.50 $\pm$ 3.01 & 0.0748 $\pm$ 0.0055 & 0.0032 $\pm$ 0.0041 & 0.2959 & 38.5\% \\
+ & 4 & 94.91 $\pm$ 18.06 & 0.0731 $\pm$ 0.0075 & 0.0012 $\pm$ 0.0018 & 0.2947 & 41.3\% \\
+ & 5 & 141.83 $\pm$ 31.03 & 0.0766 $\pm$ 0.0017 & 0.0004 $\pm$ 0.0009 & 0.2906 & 36.4\% \\
+\midrule
+\multicolumn{7}{l}{\textbf{Gold Mix (50\% Ground Truth)}} \\
+ & 0 & 47.62 & 0.0765 & 0.0020 & 0.2893 & 100.0\% \\
+ & 1 & 52.13 $\pm$ 4.51 & 0.0821 $\pm$ 0.0085 & 0.0072 $\pm$ 0.0023 & 0.3204 & 99.2\% \\
+ & 2 & 54.05 $\pm$ 8.72 & 0.0762 $\pm$ 0.0244 & 0.0088 $\pm$ 0.0050 & 0.3513 & 90.8\% \\
+ & 3 & 54.26 $\pm$ 6.08 & 0.0820 $\pm$ 0.0122 & 0.0160 $\pm$ 0.0068 & 0.3394 & 87.5\% \\
+ & 4 & 61.25 $\pm$ 16.89 & 0.0713 $\pm$ 0.0214 & 0.0124 $\pm$ 0.0077 & 0.3823 & 89.7\% \\
+ & 5 & 58.88 $\pm$ 13.19 & 0.0865 $\pm$ 0.0100 & 0.0164 $\pm$ 0.0082 & 0.3618 & 92.8\% \\
+\bottomrule
+\end{tabular}
+\caption{Complete 42-row multi-seed evaluation on the 500-item held-out Vault test set ($N=5$ seeds, mean $\pm$ SD).}
+\label{tab:appendix_full_42}
+\end{table}
+
+\section{Layer-Split Ratio Ablation and Methodological Disclosure}
+
+We include the exploratory layer-split ablation from \texttt{scripts/run\_clean\_ratio\_ablation.py} (\texttt{results/clean\_ratio\_ablation\_benchmark.csv}) across three internal splits of the 30-layer SmolLM-135M backbone: \textbf{Ratio 80:20} ($L_{\text{split}}=24$), \textbf{Ratio 50:50} ($L_{\text{split}}=15$), and \textbf{Ratio 20:80} ($L_{\text{split}}=6$). Figure~\ref{fig:appendix_ratio} and Table~\ref{tab:appendix_ratio} summarize the observed Generation 0--3 metrics.
+
+\paragraph{Mandatory Methodological Disclosure.} This earlier ablation predates the 500-item benchmark harness and carries five caveats, so we keep it separate from our main 7-page claims: (i) evaluation covers only 40 Vault items in FP16; (ii) training cross-entropy does not mask prompt tokens; (iii) Token F1 uses raw whitespace splitting instead of SQuAD punctuation and article normalization; (iv) the Generation 0 \texttt{distinct\_1\_len15} anchor ($0.4893$) is hardcoded; and (v) pass rates are $0.0\%$ for \textbf{80:20} and \textbf{20:80} (and $0.42\%$--$0.84\%$ for \textbf{50:50}), meaning the buffer falls back to best-effort admission rather than rejection filtering. These numbers show qualitative depth-split sensitivity only and are not comparable to Table~1 in the main text.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.92\textwidth]{fig5_ratio_ablation_clean.pdf}
+\caption{Exploratory layer-split ratio ablation across Generations 0--3 (40 Vault items; see methodological disclosure in text).}
+\label{fig:appendix_ratio}
+\end{figure}
+
+\begin{table}[htbp]
+\centering
+\small
+\begin{tabular}{llrrrr}
+\toprule
+\textbf{Config} & \textbf{Gen} & \textbf{PPL} & \textbf{F1} & \textbf{Distinct-1} & \textbf{Acc. (\%)} \\
+\midrule
+80:20 ($24:6$) & 0 & 247.81 & 0.0533 & 0.4893 & 100.00 \\
+ & 1 & 242.30 & 0.0665 & 0.5065 & 0.00 \\
+ & 2 & 271.70 & 0.0713 & 0.5036 & 0.00 \\
+ & 3 & 312.28 & 0.0728 & 0.4375 & 0.00 \\
+\midrule
+50:50 ($15:15$) & 0 & 247.81 & 0.0533 & 0.4893 & 100.00 \\
+ & 1 & 252.28 & 0.0650 & 0.5021 & 0.84 \\
+ & 2 & 274.49 & 0.0818 & 0.4829 & 0.42 \\
+ & 3 & 332.41 & 0.0730 & 0.4608 & 0.42 \\
+\midrule
+20:80 ($6:24$) & 0 & 247.81 & 0.0533 & 0.4893 & 100.00 \\
+ & 1 & 257.56 & 0.0650 & 0.4754 & 0.00 \\
+ & 2 & 289.77 & 0.0778 & 0.4754 & 0.00 \\
+ & 3 & 358.15 & 0.0767 & 0.4397 & 0.00 \\
+\bottomrule
+\end{tabular}
+\caption{Exploratory layer-split ratio ablation (40 Vault items, FP16, un-masked loss).}
+\label{tab:appendix_ratio}
+\end{table}
+
+\section{Temporal Auditor Score Drift Across Generations}
+
+Table~\ref{tab:appendix_temporal} shows the 50-item temporal drift audit (\texttt{results/auditor\_temporal\_drift\_analysis.json}) running the frozen Chamber 2 verifier on drafts from Generations 1--5. Unconstrained Baseline and Best-of-$K$ Likelihood drafts stay at low scores ($\le 0.07$ mean, $\le 8\%$ pass rate), whereas Bicameral-LM scores climb steadily ($0.1514 \to 0.6750$) and pass rates jump ($14.0\% \to 84.0\%$) as outputs shrink to single tokens.
+
+\begin{table}[htbp]
+\centering
+\small
+\begin{tabular}{llrr}
+\toprule
+\textbf{Arm} & \textbf{Gen} & \textbf{Mean Score $\pm$ SD} & \textbf{Pass Rate (\%)} \\
+\midrule
+Unconstrained Baseline & 1 & 0.0247 $\pm$ 0.1354 & 2.0\% \\
+ & 3 & 0.0350 $\pm$ 0.1543 & 2.0\% \\
+ & 5 & 0.0096 $\pm$ 0.0387 & 0.0\% \\
+\midrule
+Best-of-$K$ Likelihood & 1 & 0.0247 $\pm$ 0.1314 & 2.0\% \\
+ & 3 & 0.0070 $\pm$ 0.0122 & 0.0\% \\
+ & 5 & 0.0038 $\pm$ 0.0053 & 0.0\% \\
+\midrule
+Length Control & 1 & 0.0414 $\pm$ 0.1630 & 4.0\% \\
+ & 3 & 0.1949 $\pm$ 0.2630 & 16.0\% \\
+ & 5 & 0.2931 $\pm$ 0.2809 & 34.0\% \\
+\midrule
+Gold Mix (50\%) & 1 & 0.4875 $\pm$ 0.4719 & 50.0\% \\
+ & 3 & 0.4748 $\pm$ 0.4608 & 48.0\% \\
+ & 5 & 0.4751 $\pm$ 0.4453 & 48.0\% \\
+\midrule
+Bicameral-LM & 1 & 0.1514 $\pm$ 0.3000 & 14.0\% \\
+ & 2 & 0.2257 $\pm$ 0.2956 & 20.0\% \\
+ & 3 & 0.3409 $\pm$ 0.3415 & 30.0\% \\
+ & 4 & 0.6644 $\pm$ 0.1994 & 72.0\% \\
+ & 5 & 0.6750 $\pm$ 0.1607 & 84.0\% \\
+\bottomrule
+\end{tabular}
+\caption{Temporal Chamber 2 auditor score and pass rate on 50 sampled drafts across Generations 1--5.}
+\label{tab:appendix_temporal}
+\end{table}
+
+\section{Multi-Scale QLoRA Evaluation Contract}
+
+To enable single-GPU 4-bit replication on Kaggle T4/P100 (16~GB) without duplicating quantized weights, the repository provides \texttt{ZeroCopyBicameralPeftWrapper} (\texttt{models/bicameral\_transformer.py}), \texttt{scripts/kaggle\_7b\_eval.py}, and \texttt{notebooks/bicameral\_hybrid\_threshold\_kaggle.ipynb}:
+\begin{enumerate}
+    \item \textbf{Backbones:} Ungated \texttt{Qwen/\allowbreak Qwen2.5-\{0.5B,1.5B,3B,7B\}-Instruct} loaded once in 4-bit NF4 double quantization (\texttt{bnb\_4bit\_compute\_dtype=torch.float16}). At 7B, $L=28$, $L_{\text{split}}=14$, $d=3584$.
+    \item \textbf{Dual LoRA Adapters:} A \texttt{"generator"} LoRA adapter across all layers ($\eta = 2\times 10^{-4}$, batch size $2$) and an \texttt{"auditor"} LoRA adapter restricted to upper layers $L_{\text{split}}\dots L-1$ ($r=8, \alpha=16$), plus an explicit FP32 projection head ($d \to 256 \to 64 \to 1$) trained with \texttt{BCEWithLogitsLoss}.
+    \item \textbf{Callosal Isolation:} \texttt{forward\_chamber\_2} runs lower layers $0\dots L_{\text{split}}-1$ inside \texttt{torch.no\_grad()} with \texttt{peft\_model.\allowbreak disable\_adapter()}, detaches $h_{L_{\text{split}}}$ across the callosal firewall, activates \texttt{"auditor"} for upper layers, and restores the prior adapter in a \texttt{finally} block.
+    \item \textbf{Sampling, Data Split, and Resume:} Candidate generation runs a sequential \texttt{for \textunderscore{} in range(3)} loop inside \texttt{torch.no\_grad()} with per-\texttt{(seed, arm, generation)} CSV resume. All four \texttt{Qwen2.5} scales evaluate on the identical HuggingFace SQuAD validation split (Vault SHA-256 \texttt{21ef90af\dots}, disjoint from the 135M split \texttt{93afc4e6\dots}).
+\end{enumerate}
+
+\FloatBarrier
+\section{Full Qwen2.5 (0.5B--7B) and 135M Mitigation Tables}
+
+Table~\ref{tab:appendix_qwen_all} reports all four \texttt{Qwen2.5} scales across our core arms (0.5B--3B) and all 7 arms at 7.0B (Gen 5, mean $\pm$ SD across 3 seeds; note Oracle Filter at 7B has $n=2$ seeds at Gen 4--5 as Seed 41 stopped at Gen 3), alongside the 135M Dynamic Quota Relaxation mitigation (5 seeds, $n_{\text{train}}=8.8 \pm 1.9$, $11.7\%$ pass rate at Gen 5). Figure~\ref{fig:appendix_qwen_traj} shows the generation-by-generation Vault F1 trajectories across all four \texttt{Qwen2.5} scales.
+
+\begin{table}[htbp]
+\centering
+\footnotesize
+\renewcommand{\arraystretch}{0.96}
+\begin{tabular}{llrrrrr}
+\toprule
+\textbf{Scale} & \textbf{Arm (Gen 5)} & \textbf{$n$} & \textbf{Vault PPL $\downarrow$} & \textbf{Token F1 $\uparrow$} & \textbf{Exact Match $\uparrow$} & \textbf{MeanLen (w)} \\
+\midrule
+135M & Dynamic Quota Relaxation & 5 & 95.43\sd{39.06} & 0.0197\sd{0.0173} & 0.0016 & 2.69\sd{1.71} \\
+\midrule
+0.5B & Baseline Unconstrained & 3 & 123.68\sd{52.95} & 0.0394\sd{0.0006} & 0.0007 & 19.12 \\
+\rowcolor{teal!8} 0.5B & \textbf{Bicameral-LM} & 3 & 60.00\sd{3.94} & 0.0399\sd{0.0098} & 0.0140 & 1.44 \\
+0.5B & Gold Mix (50\%) & 3 & \textbf{35.39}\sd{1.97} & \textbf{0.0655}\sd{0.0031} & \textbf{0.0180} & 5.79 \\
+\midrule
+1.5B & Baseline Unconstrained & 3 & 52.15\sd{18.98} & 0.0515\sd{0.0069} & 0.0047 & 16.79 \\
+\rowcolor{teal!8} 1.5B & \textbf{Bicameral-LM} & 3 & 30.22\sd{2.29} & \textbf{0.1068}\sd{0.0219} & \textbf{0.0380} & 7.11 \\
+1.5B & Gold Mix (50\%) & 3 & \textbf{20.38}\sd{2.03} & 0.1056\sd{0.0055} & 0.0300 & 6.27 \\
+\midrule
+3.0B & Baseline Unconstrained & 3 & 67.05\sd{17.65} & 0.0383\sd{0.0131} & 0.0000 & 18.92 \\
+\rowcolor{teal!8} 3.0B & \textbf{Bicameral-LM} & 3 & 34.02\sd{4.29} & 0.1083\sd{0.0052} & 0.0440 & 6.29 \\
+3.0B & Gold Mix (50\%) & 3 & \textbf{19.19}\sd{0.33} & \textbf{0.1219}\sd{0.0100} & \textbf{0.0613} & 6.60 \\
+\midrule
+7.0B & Baseline Unconstrained & 3 & 41.22\sd{21.23} & 0.0914\sd{0.0094} & 0.0067 & 15.93 \\
+7.0B & Random Drop & 3 & 44.55\sd{9.27} & 0.0865\sd{0.0067} & 0.0047 & 17.29 \\
+7.0B & Best-of-$K$ Likelihood & 3 & 109.69\sd{35.21} & 0.0871\sd{0.0021} & 0.0000 & 16.63 \\
+7.0B & Length Control ($\le 6$w) & 3 & 23.51\sd{9.96} & \underline{0.1994}\sd{0.0088} & \textbf{0.1053} & 2.05 \\
+7.0B & Oracle Filter (F1 $> 0$) & 2 & 24.67\sd{4.53} & 0.1017\sd{0.0134} & 0.0150 & 16.30 \\
+\rowcolor{teal!8} 7.0B & \textbf{Bicameral-LM} & 3 & \underline{18.44}\sd{6.58} & 0.1944\sd{0.0033} & 0.1000 & 3.55 \\
+7.0B & Gold Mix (50\%) & 3 & \textbf{11.14}\sd{0.52} & \textbf{0.1997}\sd{0.0069} & \underline{0.1047} & 4.37 \\
+\bottomrule
+\end{tabular}
+\caption{Full Gen 5 multi-scale \texttt{Qwen2.5} (0.5B--7B) and 135M Dynamic Quota Relaxation summary.}
+\label{tab:appendix_qwen_all}
+\end{table}
+
+\begin{center}
+\includegraphics[width=0.70\textwidth]{fig11_qwen_generation_trajectories.pdf}
+\captionof{figure}{Generation-by-generation Vault F1 trajectories across \texttt{Qwen2.5} scales (0.5B, 1.5B, 3B, 7B; mean $\pm$ 1 SD, 3 seeds).}
+\label{fig:appendix_qwen_traj}
+\end{center}
+
+\end{document}
