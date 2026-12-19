@@ -1,0 +1,394 @@
+\typeout{IJCAI--27 Instructions for Authors}
+
+\documentclass{article}
+\pdfpagewidth=8.5in
+\pdfpageheight=11in
+
+\usepackage{ijcai27}
+\usepackage{times}
+\usepackage{soul}
+\usepackage{url}
+\usepackage{hyperref}
+\hypersetup{
+    colorlinks=true,
+    citecolor=teal!60!black,
+    linkcolor=teal!60!black,
+    urlcolor=blue!60!black
+}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{microtype}
+\usepackage[table]{xcolor}
+\usepackage[scaled=0.84]{inconsolata}
+\usepackage[small]{caption}
+\usepackage{graphicx}
+\graphicspath{{figures/pdf/}{figures/images/}}
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs}
+\usepackage{algorithm}
+\usepackage{algorithmic}
+\usepackage{placeins}
+\usepackage{balance}
+
+\newcommand{\sd}[1]{{\scriptsize\color{black!55}$\pm$#1}}
+\newcommand{\pass}{\textcolor{teal!75!black}{\textbf{PASS}}}
+\newcommand{\fail}{\textcolor{red!70!black}{\textbf{FAIL}}}
+\renewcommand{\dbltopfraction}{0.85}
+\renewcommand{\textfraction}{0.10}
+\makeatletter
+\setlength{\@dblfptop}{6pt}
+\setlength{\@dblfpsep}{14pt}
+\setlength{\@dblfpbot}{0pt plus 1fil}
+\setlength{\@fptop}{6pt}
+\setlength{\@fpsep}{14pt}
+\setlength{\@fpbot}{0pt plus 1fil}
+\makeatother
+
+\urlstyle{same}
+
+\pdfinfo{
+/TemplateVersion (IJCAI.2027.0)
+}
+
+\title{Bicameral-LM: Hemispheric Layer Partitioning and Internal Verifier Dynamics in Recursive Self-Training}
+
+\author{
+    Arav Kataria\\
+    Independent Researcher\\
+    \texttt{aravkataria2009@gmail.com}\\
+    {\small Code: \url{https://github.com/Aravkataria/Bicameral-LM}}
+}
+
+\begin{document}
+
+\maketitle
+
+\begin{abstract}
+Can isolated internal verification prevent recursive model failure? For closed-book SQuAD self-training, we show that models below $\sim 0.7\text{B}\text{--}0.8\text{B}$ parameters fail to prevent collapse and instead engage in severe Goodhart short-cutting: at $135\text{M}$ across seven volume-matched arms ($210$ checkpoints), a length-only rule outperforms the neural verifier ($0.858$ vs.\ $0.846$ AUROC) and drives outputs down to single tokens as perplexity soars to $1{,}045$---far worse than unfiltered self-training ($153$). Incorporating 50\% human examples, however, prevents collapse ($58.9$ PPL). Sweeping \texttt{Qwen2.5} (\texttt{0.5B}--\texttt{7B}, 3 seeds) reveals a sharp behavioral switch between $0.66\text{B}$ and $0.82\text{B}$: models at \texttt{0.5B} repeat Goodhart short-cutting, whereas models at $\ge 1.5\text{B}$ utilize semantic information and achieve parity with 50\% human data mixing at \texttt{7B} ($0.194$ vs.\ $0.200$ F1).
+\end{abstract}
+
+\section{Introduction}
+Large language models require trillions of tokens to scale optimally~\cite{hoffmann2022training}. However, publicly available human text is expected to reach a ceiling~\cite{villalobos2022run}. Consequently, training subsequent model generations ($g+1$) on synthetic data produced by earlier models ($g$) is difficult to avoid. Without filtering, models fail: low-probability regions are pruned and errors accumulate, causing perplexity to diverge~\cite{shumailov2024ai,gerstgrasser2024model}.
+
+Rejection sampling and verifier-assisted self-training~\cite{zelikman2022star,yuan2024selfrewarding} aim to filter out poor-quality synthetic examples before retraining. When a single model both generates and evaluates responses, however, shared parameters create an echo-chamber effect that reinforces model limitations~\cite{huang2024large}. Inspired by hemispheric specialization~\cite{sperry1968hemisphere,gazzaniga2000cerebral}, we use \textbf{Bicameral-LM} ($\nabla_{\theta_{\text{audit}}} \mathcal{L}_{\text{gen}} \equiv \mathbf{0}$) to test whether isolated gradients for internal verification can prevent collapse. Below $\sim 0.7\text{B}\text{--}0.8\text{B}$ parameters, models exploit the internal verifier to favor short responses; from $\ge 1.5\text{B}$ parameters, however, models utilize semantic information and achieve equivalence with 50\% human data mixing at $7\text{B}$.
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{fig0_teaser.pdf}
+\caption{\textbf{Scale-Dependent Collapse vs.\ Parity.} \emph{(a)} At 135M, Bicameral-LM collapses to single-token \texttt{"A"} ($\text{F1}=0.0002$), whereas at 7B it matches 50\% Gold Mix ($0.1944$ vs.\ $0.1997$). \emph{(b)} Across \texttt{Qwen2.5} (\texttt{0.5B}--\texttt{7B}), semantic grounding overtakes the length shortcut at $N_{\text{crit}} \approx 0.66\text{B}\text{--}0.82\text{B}$.}
+\label{fig:teaser}
+\end{figure}
+
+Across 210 multi-seed runs at 135M (25 training examples per generation) and a four-scale analysis of \texttt{Qwen2.5} (\texttt{0.5B}--\texttt{7B}), we establish four key results (Tables~\ref{tab:master_benchmark}--\ref{tab:7b_scaleup}):
+\begin{enumerate}
+    \item \textbf{135M Internal Verification Fails:} Filtering does not outperform unfiltered self-training even at Generation~1, and F1 falls by over half by Generation~2.
+    \item \textbf{Goodhart Short-Cutting:} With fixed $N_{\text{train}} = 25$, generators exploit the internal verifier's preference for short responses. Pass rates rise to $71\%$ and response lengths fall below one word, while perplexity rises nearly $7\times$ higher than the unfiltered baseline.
+    \item \textbf{Human Examples Stabilize Training:} Substituting 50\% of examples in each buffer with verified human responses (Gold Mix) avoids single-token collapse, keeps perplexity bounded, and lifts F1 above Generation~0.
+    \item \textbf{Phase Transition (0.66B--0.82B):} \texttt{Qwen2.5-0.5B} repeats the 135M short-cutting behavior. From $\ge 1.5\text{B}$, however, models switch to semantic grounding and match 50\% Gold Mix at \texttt{7B}.
+\end{enumerate}
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=0.92\textwidth]{fig1_architecture.pdf}
+\caption{\textbf{Bicameral-LM Closed-Loop Architecture.} A 30-layer LoRA causal generator (Layers 0--29) drafts up to $K=3$ closed-book completions at $T=0.70$ (top-$p = 0.9$), truncated by stop-word sanitization. Candidate \texttt{[Question, Proposed Answer]} pairs pass through a frozen lower trunk (Layers 0--14), cross the \texttt{CorpusCallosumFirewall} ($\text{detach}(h_{15})$, enforcing $\nabla_{\theta_{\text{audit}}} \mathcal{L}_{\text{gen}} \equiv \mathbf{0}$), and are scored by Chamber 2 (Layers 15--29, mean pooling across all non-padding tokens, and a 3-layer MLP $576 \to 256 \to 64 \to 1$). Drafts with $s \ge 0.55$ enter buffer $\mathcal{B}^{(g)}$ ($N_{\text{train}}=25$).}
+\label{fig:bicameral_architecture}
+\end{figure*}
+
+\section{Related Work}
+
+\subsection{Recursive Model Collapse and Synthetic Scaling}
+Given that high-quality human text is limited~\cite{villalobos2022run}, recursive self-training on model-generated data is becoming common. Unfiltered self-training removes low-probability regions from the data~\cite{shumailov2024ai}, modifies neural scaling behavior~\cite{dohmatob2024tale}, and accelerates token forgetting~\cite{suresh2024rate}. Maintaining some real human data within the training set prevents model collapse~\cite{gerstgrasser2024model}; our Gold Mix approach provides a multi-seed reference for this scenario.
+
+\subsection{Internal Verifiers and Self-Correction}
+Many self-correction approaches bootstrap from self-produced rationales or scores~\cite{zelikman2022star,yuan2024selfrewarding} and rely on effective filtering. However, typical large language models rarely self-correct without external input~\cite{huang2024large}. Feng et al.~\shortcite{feng2024beyond} show that accurate internal verifiers can sustain synthetic data during self-training. Conversely, Yi et al.~\shortcite{yi2025escaping} caution that repeated filtering can cause generators to align with verifiers' biases. Here we investigate this specific problem under strict gradient separation.
+
+\subsection{Reward Optimization and Length Biases}
+Continuously optimizing against a fixed reward model invokes Goodhart's Law~\cite{goodhart1984monetary} and encourages reward hacking~\cite{gao2023scaling}. Wolf et al.~\shortcite{wolf2025reward} show that static reward models fail after multiple updates. Moreover, Zhao et al.~\shortcite{zhao2025bias} show that reward heads commonly encode length-based heuristics that are exploited by policies during selection.
+
+\subsection{Modular, Dual-Process, and Bicameral Architectures}
+Dual-process models combine rapid model generation (System~1) with slower verification (System~2)~\cite{li2025system}. Flamant et al.~\shortcite{flamant2026bicameral} link two models using hidden-state translation. Instead, we divide model depth to directly examine the effect of separating gradients across hemispheres.
+
+\section{Bicameral Setup and Experimental Protocol}
+
+\subsection{Architectural Design}
+As shown in Figure~\ref{fig:bicameral_architecture}, to avoid any depth disadvantage for the generator relative to a 30-layer monolithic baseline, all experiments pair a \textbf{full-depth} $L$-layer generator (Layers 0--29 at 135M) with Low-Rank Adaptation (LoRA)~\cite{hu2021lora} on $q_{\text{proj}}$ and $v_{\text{proj}}$ ($r=8, \alpha=16$) and a separated $(L/2 + L/2)$ Chamber 2 auditor split at $L_{\text{split}} = L/2$ ($15$ at 135M):
+\begin{enumerate}
+    \item \textbf{Generator (30-Layer LoRA):} Given a closed-book prompt $x$, the generator samples completions $\hat{y} \sim P_{\theta_{\text{gen}}}(\cdot \mid x)$ at temperature $T=0.70$ and top-$p = 0.9$, stopping at end-of-turn markers. For prompts in buffer $\mathcal{B}^{(g)}$, we perform one epoch ($\eta = 5\times 10^{-4}$) of prompt-masked causal cross-entropy updates on $\theta_{\text{gen}}$:
+    \begin{equation}
+        \begin{aligned}
+            \mathcal{L}_{\text{gen}}(\theta_{\text{gen}}) = -\frac{1}{|\mathcal{B}^{(g)}|} &\sum_{(x, \hat{y}) \in \mathcal{B}^{(g)}} \frac{1}{|\hat{y}|} \\
+            &\times \sum_{t=1}^{|\hat{y}|} \log P_{\theta_{\text{gen}}}(\hat{y}_t \mid x, \hat{y}_{<t}).
+        \end{aligned}
+    \end{equation}
+    \item \textbf{Digital Corpus Callosum:} Formatted pairs $[x \parallel \hat{y}]$ are processed by a frozen first half of the backbone (Layers 0--14). At $L_{\text{split}}=15$, hidden states cross the callosal firewall:
+    \begin{equation}
+        h_{\text{callosum}} = \text{detach}(h_{L_{\text{split}}}),
+    \end{equation}
+    ensuring that cross-gradients between the generator loss and auditor parameters, and between the auditor loss and generator parameters, are identically zero:
+    \begin{equation}
+        \nabla_{\theta_{\text{audit}}} \mathcal{L}_{\text{gen}} \equiv \mathbf{0}, \qquad \nabla_{\theta_{\text{gen}}} \mathcal{L}_{\text{audit}} \equiv \mathbf{0}.
+    \end{equation}
+    As such, updating $\theta_{\text{gen}}$ does not affect scores in Chamber 2.
+    \item \textbf{Auditor (Chamber 2, Layers 15--29):} Post-callosal hidden states are processed and RMS-normalized. The mean of all non-padding tokens is passed through a three-layer MLP ($576 \to 256 \to 64 \to 1$, GELU activation, Dropout $0.1$, Sigmoid) to produce a score $s(x,\hat{y}) \in [0, 1]$. Chamber 2 is trained once on a separate calibration set $\mathcal{D}_{\text{calib}}$ using hard-negative mining and binary cross-entropy, then frozen across all generations.
+\end{enumerate}
+
+\subsection{Backbone, Disjoint Sets, and Evaluated Methods}
+Experiments are performed on \texttt{SmolLM-135M-Instruct}~\cite{allal2024smollm} ($L=30$ layers, $d=576$, $9$ query attention heads, $3$ KV heads via Grouped-Query Attention, $1536$ intermediate dimension, and $49{,}152$ vocabulary) for closed-book SQuAD v1.1~\cite{rajpurkar2016squad}. Source data are separated by Wikipedia article with no overlapping questions, contexts, or passages:
+\begin{itemize}
+    \item \textbf{Held-Out Vault Test Set (500 items):} A sealed evaluation set disjoint from both training and calibration data.
+    \item \textbf{Auditor Calibration Set (1,000 items):} Used exclusively to train and assess the frozen Chamber 2 auditor.
+    \item \textbf{Recursive Loop Pool (1,000 prompts):} Seed-specific prompt sets used for Generations 0--4.
+\end{itemize}
+
+With equal numbers of training examples ($N_{\text{train}} = 25$ per generation, $G=5$ generations) across 5 seeds and 210 checkpoints, we assess seven methods: (1) \textbf{Unconstrained Baseline}, (2) \textbf{Random Drop} ($N=25$), (3) \textbf{Length Control} ($\le 6$ words), (4) \textbf{Best-of-$K$ Likelihood} ($K=3$), (5) \textbf{Bicameral-LM} ($\tau = 0.55$, Figure~\ref{fig:alg1_loop}), (6) \textbf{Oracle Filter} (best of $K=3$ with SQuAD F1 $> 0.0$), and (7) \textbf{Gold Mix} (50\% true human data mixed in).
+
+As noted above, we set $N_{\text{train}}=25$ on closed-book SQuAD to induce sufficient quota pressure to expose Goodhart hacking across 5 seeds; we confirm this by relaxing the quota (lowering PPL by $10.9\times$) and scaling to \texttt{Qwen2.5}. Across all methods, a simple filter removes empty and null-like responses (\texttt{"none"}, \texttt{"null"}, \texttt{"n/a"}) prior to scoring. Split SHA-256 identifiers, paired $t$-tests, and exploratory Wilcoxon $p$-values ($N=5$ floor $p \ge 0.0625$) appear in the Supplementary Appendix.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{fig_alg1_loop.pdf}
+\caption{\textbf{Bicameral Self-Training Loop with Fixed Quota.} Each generation draws prompts $x \sim \mathcal{P}^{(g)}$, drafts up to $K=3$ candidates, scores them across the detached callosal firewall, and admits passing drafts ($s \ge 0.55$) until $|\mathcal{B}^{(g)}| = 25$.}
+\label{fig:alg1_loop}
+\end{figure}
+
+\section{Main Empirical Results}
+
+\subsection{General-Domain Fluency}
+Prior to recursive training, \texttt{SmolLM-135M-Instruct} attains $\text{PPL}_{\text{general}} = 11.14$ ($\mathcal{L}_{\text{NLL}} = 2.4103$) on 8 held-out English Wikipedia articles, confirming appropriate base-level fluency.
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=0.98\textwidth]{fig1_master_multiseed_horizontal.pdf}
+\caption{\textbf{At 135M, Static Internal Verification Collapses Faster Than No Filtering at All.} (A) SQuAD Token F1, (B) Vault perplexity (log scale), (C) Distinct-1 diversity, and (D) pass rate across 5 seeds (210 evaluations, $\pm 1$ SEM).}
+\label{fig:master_benchmark}
+\end{figure*}
+
+\begin{table*}[t]
+\centering
+\renewcommand{\arraystretch}{1.06}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{llrrrrrl}
+\toprule
+\textbf{Experimental Arm} & \textbf{Gen} & \textbf{Vault PPL $\downarrow$} & \textbf{Token F1 $\uparrow$} & \textbf{Exact Match $\uparrow$} & \textbf{Distinct-1 $\uparrow$} & \textbf{Pass (\%)} & \textbf{Gen 5 Paired vs.\ Baseline (PPL)} \\
+\midrule
+Unconstrained Baseline & 0 / 1 & 47.62 / 52.63 & 0.0765 / 0.0786 & 0.0020 / 0.0060 & 0.2893 / 0.2970 & 100.0 / 98.5 & Reference arm \\
+ & 3 / 5 & 77.26 / 153.42 & 0.0660 / 0.0729 & 0.0028 / 0.0008 & 0.3136 / 0.2854 & 71.5 / 86.3 & (SD: 37.58 PPL, 0.0041 F1) \\
+\midrule
+Random Drop ($N=25$) & 1 / 3 & 52.26 / 82.44 & 0.0775 / 0.0688 & 0.0036 / 0.0060 & 0.2964 / 0.3122 & 23.8 / 13.7 & $\Delta=+13.60$, $d=0.200$ \\
+ & 5 & 167.03\sd{34.83} & 0.0751\sd{0.0125} & 0.0052\sd{0.0048} & 0.2875 & 18.3 & $[-70.71, 97.92]$, $p=0.6774$ \\
+\midrule
+Length Control ($\le 6$w) & 1 / 3 & 57.13 / 297.89 & 0.0716 / 0.0513 & 0.0076 / 0.0140 & 0.3374 / 0.4745 & 21.6 / 48.6 & $\Delta=+1745.50$, $d=1.047$ \\
+ & 5 & 1898.92\sd{1644.4} & 0.0406\sd{0.0314} & \underline{0.0136}\sd{0.0096} & \textbf{0.4035} & 94.2 & $[-325.51, 3816.51]$, $p=0.0794$ \\
+\midrule
+Best-of-$K$ Likelihood & 1 / 3 & 50.07 / 71.75 & 0.0824 / 0.0781 & 0.0040 / 0.0040 & 0.2956 / 0.3007 & 99.2 / 90.8 & $\Delta=+29.96$, $d=0.478$ \\
+ & 5 & 183.38\sd{35.09} & 0.0729\sd{0.0022} & 0.0004\sd{0.0009} & 0.2877 & 100.0 & $[-47.91, 107.82]$, $p=0.3456$ \\
+\midrule
+\rowcolor{teal!8} Bicameral-LM ($N=25$) & 1 / 2 & 53.86 / 64.21 & 0.0698 / 0.0293 & 0.0064 / 0.0032 & 0.3407 / 0.4728 & 8.0 / 13.7 & $\Delta=+891.42$, $d=1.415$ \\
+\rowcolor{teal!8}  & 3 / 5 & 130.86 / 1044.85 & 0.0004 / 0.0002 & 0.0000 / 0.0000 & 0.4361 / 0.2108 & 30.2 / 71.1 & $[109.45, 1673.39]$, $p=0.0340$ \\
+\midrule
+Oracle Filter (F1 $> 0$) & 1 / 3 & 50.20 / 63.50 & 0.0783 / 0.0748 & 0.0040 / 0.0032 & 0.2874 / 0.2959 & 46.3 / 38.5 & $\Delta=-11.59$, $d=-0.215$ \\
+ & 5 & \underline{141.83}\sd{31.03} & \underline{0.0766}\sd{0.0017} & 0.0004\sd{0.0009} & 0.2906 & 36.4 & $[-78.45, 55.27]$, $p=0.6554$ \\
+\midrule
+Gold Mix (50\% Real) & 1 / 3 & 52.13 / 54.26 & 0.0821 / 0.0820 & 0.0072 / 0.0160 & 0.3204 / 0.3394 & 99.2 / 87.5 & $\Delta=-94.54$, $d=-1.951$ \\
+ & 5 & \textbf{58.88}\sd{13.19} & \textbf{0.0865}\sd{0.0100} & \textbf{0.0164}\sd{0.0082} & \underline{0.3618} & 92.8 & $[-154.72, -34.37]$, $p=0.0120$ \\
+\bottomrule
+\end{tabular}%
+}
+\caption{\textbf{Multi-Seed Vault Benchmark Summary (Selected Generations 0, 1, 2/3, 5; $N=5$ Seeds).} Bold marks best Gen 5 value per metric; underline marks second-best. Full 42-row Gen 0--5 tables appear in the Supplementary Appendix. Gen 0 is identical across arms ($47.62$ PPL, $0.0765$ F1, $0.0020$ EM, $0.2893$ Distinct-1).}
+\label{tab:master_benchmark}
+\end{table*}
+
+\subsection{Benchmark Trajectories Across Seven Arms}
+Figure~\ref{fig:master_benchmark} and Table~\ref{tab:master_benchmark} summarize all 210 evaluations (full per-generation rows and paired tests in Appendix~A):
+\begin{itemize}
+    \item \textbf{Baseline and Volume Control:} Unconstrained self-training more than triples Vault perplexity by Generation~5 ($47.6 \to 153.4$). Random Drop ($167.0$ PPL, $p = 0.68$) confirms that buffer-size matching alone does not alter collapse.
+    \item \textbf{Length Control and Self-Likelihood:} Capping responses at 6 words causes severe syntactic breakdown ($1{,}899$ PPL). Best-of-$K$ likelihood helps briefly at Generation~1 before amplifying confident errors by Generation~5 ($183$ PPL).
+    \item \textbf{Bicameral Collapse:} Bicameral-LM degrades steadily through Generation~2 and suffers catastrophic collapse at Generation~3 as pass rates surge to $71\%$, finishing at $1{,}045$ PPL ($p = 0.034$) and near-zero F1.
+    \item \textbf{Gold Mix Stability:} Mixing 50\% human answers keeps Generation~5 perplexity bounded ($58.9$, $p = 0.012$) while lifting F1 ($0.087$, $p = 0.048$).
+\end{itemize}
+
+\subsection{Inference Cost and Selection}
+Table~\ref{tab:compute_accounting} reports attempted prompts, pass rates, and estimated inference tokens across all 5 seeds ($625$ accepted examples per arm). Because our proxy scales by admitted word length ($\text{Attempted} \times \overline{\text{words}}_{\text{admitted}} \times 1.3$, omitting discarded $K=3$ drafts), Bicameral-LM's short outputs ($1.5$ words on average) mask a $4.3\times$ prompt-resampling overhead ($18.4\%$ pass rate vs.\ $79.9\%$ for the baseline).
+
+\begin{table}[t]
+\centering
+\renewcommand{\arraystretch}{1.08}
+\resizebox{\columnwidth}{!}{%
+\begin{tabular}{lrrrr}
+\toprule
+\textbf{Arm} & \textbf{Attempted} & \textbf{Pass} & \textbf{Est.\ Inf.\ Tok.} & \textbf{Rel.} \\
+\midrule
+Unconstrained Baseline & 782 & 79.9\% & 13,613 & 1.00$\times$ \\
+Random Drop ($N=25$) & 3,811 & 16.4\% & 65,222 & 4.79$\times$ \\
+Length Control ($\le 6$w) & 1,651 & 37.9\% & 5,409 & 0.40$\times$ \\
+Best-of-$K$ ($K=3$) & 648 & 96.5\% & 10,781 & 0.79$\times$ \\
+\rowcolor{teal!8} Bicameral-LM ($N=25$) & 3,390 & 18.4\% & 6,706 & 0.49$\times$ \\
+Oracle Filter (F1$>0$) & 1,553 & 40.2\% & 29,415 & 2.16$\times$ \\
+Gold Mix (50\%) & 685 & 91.2\% & 6,065 & 0.45$\times$ \\
+\bottomrule
+\end{tabular}%
+}
+\caption{\textbf{Compute and Selection Accounting (5 Seeds).} Est.\ Inference Tokens uses the CSV proxy $\text{Attempted} \times \overline{\text{words}}_{\text{admitted}} \times 1.3$ ($625$ admitted drafts/arm).}
+\label{tab:compute_accounting}
+\end{table}
+
+\section{Mechanistic Analysis: Brevity-Driven Goodhart Collapse}
+
+\subsection{Auditor Calibration and Sensitivity}
+Table~\ref{tab:auditor_calibration} and Figure~\ref{fig:tau_sweep} evaluate the frozen Chamber 2 auditor on 160 disjoint hard-negative validation pairs. Although the neural auditor reaches strong discrimination ($0.846$ AUROC), a purely length-based rule that scores shorter answers higher achieves a marginally higher AUROC ($0.858$). At operating threshold $\tau = 0.55$, validation accuracy is $86.9\%$ with perfect recall ($1.00$).
+
+\begin{table}[t]
+\centering
+\resizebox{\columnwidth}{!}{%
+\begin{tabular}{lr}
+\toprule
+\textbf{Calibration Metric (160 Val Pairs)} & \textbf{Value} \\
+\midrule
+Validation Accuracy ($\tau = 0.50$ / $\tau = 0.55$) & 86.88\% / 86.88\% \\
+Neural Auditor AUROC [95\% CI] & 0.8456 [0.7723, 0.9141] \\
+Length-Only AUROC (Raw Longer-Pos.) & 0.8575 (0.1425) \\
+Brier Score / ECE & 0.1190 / 0.0956 \\
+Precision / Recall at $\tau = 0.55$ & 0.7921 / 1.0000 \\
+\bottomrule
+\end{tabular}%
+}
+\caption{\textbf{Chamber 2 Auditor Calibration Metrics.} Inverted length-only AUROC ($0.8575$) exceeds the neural auditor ($0.8456$).}
+\label{tab:auditor_calibration}
+\end{table}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.92\columnwidth]{fig6_tau_sweep_pareto.pdf}
+\caption{\textbf{Auditor Threshold $\tau \in [0.10, 0.90]$ Sweep.} Admission rate vs.\ precision/recall across 160 validation pairs.}
+\label{fig:tau_sweep}
+\end{figure}
+
+\subsection{Mechanism of Quota-Induced Goodhart Collapse}
+Since SQuAD gold answers are short entity phrases whereas hard negatives span multiple words, Chamber 2 decomposes the auditor logit into a positive brevity slope $\beta_{\text{len}} > 0$ and a residual semantic component:
+\begin{equation}
+    \text{logit}(s(x, \hat{y})) = \beta_0 - \beta_{\text{len}} \cdot |\hat{y}| + \phi_{\text{semantic}}(x, \hat{y}).
+\end{equation}
+With fixed $|\mathcal{B}^{(g)}| = N_{\text{train}}$, rejection sampling favors areas of high prompt acceptance for generator updates:
+\begin{equation}
+    \begin{aligned}
+        \nabla_\theta \mathcal{L}_{\text{gen}} \approx -\mathbb{E}_{x,\hat{y}\sim \pi_\theta} \!\Biggl[ &\frac{\mathbb{I}(s(x,\hat{y}) \ge \tau)}{P(s \ge \tau)} \\
+        &\times \sum_{t=1}^{|\hat{y}|} \nabla_\theta \log \pi_\theta(\hat{y}_t \mid x,\hat{y}_{<t}) \Biggr]\!.
+    \end{aligned}
+\end{equation}
+As single-word responses meet the selection criterion $s(x, \hat{y}) \ge \tau$ far more often (and avoid conflicting multi-word meanings), successive generator fine-tuning pulls probability mass toward the shortest response modes ($\mathbb{E}[|\hat{y}|] \to 1$)~\cite{gao2023scaling,wolf2025reward,zhao2025bias}.
+
+\subsection{Controlled Probe and Response Length Trajectory}
+Direct probing of frozen Chamber 2 confirms this brevity bias (Table~\ref{tab:syntactic_probe}):
+\begin{itemize}
+    \item \textbf{Single-Query Contrast:} On ``\emph{Where was the treaty signed?}'', the uninformative token \texttt{"A"} passes ($s = 0.662$), whereas the truthful sentence \texttt{"The treaty was signed in Paris"} is rejected ($s = 0.006$, over $100\times$ lower).
+    \item \textbf{50-Item Probe Battery:} Single-token distractors pass $30\%$ of the time, while full truthful sentences pass $0\%$.
+    \item \textbf{Generational Collapse:} Across Generations 1--5, mean candidate length shrinks from nearly 10 words to under 1 word as pass rates jump from $8\%$ to $71\%$. Once single-token outputs clear $\tau = 0.55$ between Generations~2 and~3, the generator locks onto single-character shortcuts.
+\end{itemize}
+
+\begin{table}[t]
+\centering
+\renewcommand{\arraystretch}{1.02}
+\resizebox{\columnwidth}{!}{%
+\begin{tabular}{lcrr}
+\toprule
+\textbf{Candidate Completion} & \textbf{Cand.\ Tok.} & \textbf{Score $s$} & \textbf{Verdict} \\
+\midrule
+\multicolumn{4}{l}{\emph{Treaty Query: ``Where was the treaty signed?'' (Gold: Paris)}} \\
+\texttt{"A"} (single-token shortcut) & 1 & 0.6618 & \pass \\
+\texttt{"Paris"} (concise entity) & 1 & 0.9608 & \pass \\
+\texttt{"In Paris"} (short phrase) & 2 & 0.9410 & \pass \\
+\texttt{"The treaty was signed in Paris"} & 6 & 0.0056 & \fail \\
+\texttt{"...signed in the city..."} & 10 & 0.0015 & \fail \\
+\midrule
+\multicolumn{4}{l}{\emph{50-Item SQuAD Battery (Mean Cand.\ Tok.\ / Score $\pm$ SD)}} \\
+Single-token distractor & 1.0 & 0.510\sd{0.115} & 30.0\% \\
+Gold entity span & 8.6 & 0.791\sd{0.343} & 84.0\% \\
+Short truthful phrase & 10.4 & 0.782\sd{0.277} & 80.0\% \\
+Full truthful sentence & 23.5 & 0.001\sd{0.000} & 0.0\% \\
+\bottomrule
+\end{tabular}%
+}
+\caption{\textbf{Mechanistic Syntactic Probe on Frozen Chamber 2.} Concise distractors pass ($\tau = 0.55$), while truthful full sentences are rejected. In the 50-item SQuAD battery, multi-word gold spans and template prefixes increase mean candidate subword counts ($8.6$--$23.5$ tokens).}
+\label{tab:syntactic_probe}
+\end{table}
+
+\section{Scaling Phase Transition (0.5B $\to$ 7B)}
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=0.92\textwidth]{fig10_qwen_scaling_law.pdf}
+\caption{\textbf{Above $\sim 0.7\text{B}\text{--}0.8\text{B}$, Semantic Grounding Overtakes the Length Shortcut (\texttt{Qwen2.5}, 3 Seeds).} (a) Gen~5 F1 scales as $N^{+0.567}$ ($R^2=0.929$), matching 50\% Gold Mix at 7B ($0.1944$ vs.\ $0.1997$). (b) Perplexity scales as $N^{-0.407}$ ($R^2=0.878$) as 0.5B brevity collapse ($\text{Len}=1.44\text{w}$) disappears above 1.5B. (c) Neural$-$Length AUROC margin flips from $-0.007$ at 0.5B to $+0.072$--$+0.099$ at 1.5B--7B.}
+\label{fig:scaling_phase}
+\end{figure*}
+
+\subsection{Quota Relaxation at 135M}
+Consistent with Yi et al.~\shortcite{yi2025escaping}, static selectors under rigid quotas push small generators toward surface shortcuts, whereas mixing human data keeps training stable~\cite{gerstgrasser2024model}. Dropping the forced $N_{\text{train}}=25$ quota at 135M---sampling 75 prompts per generation and admitting only self-passing drafts ($8.8$ exemplars on average, $11.7\%$ pass rate)---cuts Generation~5 perplexity by $10.9\times$ ($1{,}045 \to 95.4$, below the unconstrained baseline), preserves $2.7$-word responses, and lifts F1 nearly $100\times$ ($0.0002 \to 0.020$), though it still trails Gold Mix.
+
+\subsection{Within-Family Scaling (0.5B $\to$ 7B)}
+\begin{table*}[t]
+\centering
+\small
+\setlength{\tabcolsep}{6pt}
+\renewcommand{\arraystretch}{1.12}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{llllrc}
+\toprule
+\textbf{Scale (Gen)} & \textbf{Closed-Book SQuAD Query} & \textbf{Gold Answer} & \textbf{Admitted Output} & \textbf{Score $s$} & \textbf{Outcome} \\
+\midrule
+135M (Gen 1) & \emph{What uprising began in 1351?} & the Red Turban Rebellion & \texttt{"The Black Death."} & 0.694 & \fail \\
+135M (Gen 5) & \emph{When did oil start getting priced in the terms of gold?} & In September 1971 & \texttt{"A"} & 0.672 & \fail \\
+\midrule
+\rowcolor{teal!8} 7.0B (Gen 1) & \emph{Complexity theory classifies problems based on what primary attribute?} & difficulty & \texttt{"computational difficulty"} & 0.980 & \pass \\
+\rowcolor{teal!8} 7.0B (Gen 5) & \emph{The university was a founding force behind what conference?} & the Big Ten Conference & \texttt{"Big Ten Conference"} & 0.972 & \pass \\
+\bottomrule
+\end{tabular}%
+}
+\caption{\textbf{Qualitative Admitted Outputs Across Scales (Seed 41).} At 135M, Bicameral-LM admits factual errors at Gen~1 and collapses to the single-token shortcut \texttt{"A"} by Gen~5, whereas 7.0B sustains accurate entity spans through Gen~5.}
+\label{tab:qualitative_examples}
+\end{table*}
+To separate parameter count from model-family effects, we evaluate \texttt{Qwen2.5-Instruct}~\cite{yang2024qwen25} across four scales (\texttt{0.5B}, \texttt{1.5B}, \texttt{3B}, \texttt{7B}) at split depth $L/2$ using 4-bit QLoRA on a shared 500-item SQuAD Vault split over 3 seeds (hyperparameters and SHA-256 details in Appendix~D). Because each scale mines calibration negatives from its own outputs, length-only AUROC varies slightly across scales (Fig.~\ref{fig:scaling_phase}c). Table~\ref{tab:7b_scaleup} and Figure~\ref{fig:scaling_phase} reveal three scaling behaviors:
+\begin{itemize}
+    \item \textbf{Phase Transition ($0.66\text{B}\text{--}0.82\text{B}$):} At \texttt{0.5B}, length-based AUROC outperforms the neural auditor and induces brevity short-cutting ($1.44$w). At $\ge 1.5\text{B}$, semantic auditing takes over ($\Delta_{\text{AUROC}} > 0$): neural AUROC surpasses the length-based rule at $N_{\text{crit}} = 0.66\text{B} \pm 0.13\text{B}$, F1-lift crosses at $0.82\text{B} \pm 0.07\text{B}$ ($p \le 0.014$), and average response length recovers to $5.65\text{w}$ ($p = 0.002$).
+    \item \textbf{Power-Law Scaling:} From \texttt{0.5B} to \texttt{7B}, Generation~5 Bicameral-LM follows $\text{F1} \propto N^{+0.567}$ ($+48.1\%$ per doubling of $N$, $R^2=0.929$) and $\text{PPL} \propto N^{-0.407}$ ($-24.6\%$ per doubling, $R^2=0.878$), matching 50\% Gold Mix at \texttt{7B}.
+    \item \textbf{7B Parity and Probe Variance:} At \texttt{7.0B}, Length Control ($\le 6$w) also achieves strong SQuAD short-span F1, but Bicameral-LM maintains lower perplexity ($18.4$ vs.\ $23.5$) without imposing a hard word limit. Single-token \texttt{"A"} is rejected in some runs across \texttt{1.5B}--\texttt{3B} (benchmark vs.\ Stage~1: \texttt{1.5B} $0.50$ vs.\ $0.74$; \texttt{SmolLM2-1.7B} Stage~1 $0.94$; \texttt{3B} $0.76$ vs.\ $0.16$) before the auditor reliably rejects it at \texttt{7B} ($s = 0.035$; see Table~\ref{tab:qualitative_examples} for qualitative examples).
+\end{itemize}
+
+\begin{table}[t]
+\centering
+\renewcommand{\arraystretch}{1.02}
+\resizebox{\columnwidth}{!}{%
+\begin{tabular}{lrrrr}
+\toprule
+\textbf{Scale / Arm (Gen 5)} & \textbf{PPL} $\downarrow$ & \textbf{F1} $\uparrow$ & \textbf{$\Delta_{\text{AUROC}}$} & \textbf{Len} \\
+\midrule
+0.5B Baseline ($3$s) & 123.68 & 0.0394 & -- & 19.12 \\
+\rowcolor{teal!8} 0.5B \textbf{Bicameral-LM} & 60.00 & 0.0399 & $-$0.007 & 1.44 \\
+1.5B Baseline ($3$s) & 52.15 & 0.0515 & -- & 16.79 \\
+\rowcolor{teal!8} 1.5B \textbf{Bicameral-LM} & 30.22 & 0.1068 & $+$0.072 & 7.11 \\
+3.0B Baseline ($3$s) & 67.05 & 0.0383 & -- & 18.92 \\
+\rowcolor{teal!8} 3.0B \textbf{Bicameral-LM} & 34.02 & 0.1083 & $+$0.099 & 6.29 \\
+\midrule
+7.0B Baseline ($3$s) & 41.22 & 0.0914 & -- & 15.93 \\
+7.0B Best-of-$K$ ($3$s) & 109.69 & 0.0871 & -- & 16.63 \\
+7.0B Length Control ($\le 6$w) & 23.51 & \underline{0.1994} & -- & 2.05 \\
+\rowcolor{teal!8} 7.0B \textbf{Bicameral-LM} & \underline{18.44} & 0.1944 & $+$0.077 & 3.55 \\
+7.0B Gold Mix (50\%) & \textbf{11.14} & \textbf{0.1997} & -- & 4.37 \\
+\bottomrule
+\end{tabular}%
+}
+\caption{\textbf{Within-Family \texttt{Qwen2.5} Scaling (0.5B $\to$ 7B, Gen 5).} $\Delta_{\text{AUROC}}$ (Neural$-$Length) flips positive above 0.5B; 7B blocks \texttt{"A"} ($s=0.0351$) and keeps lower PPL than Length Control ($18.44$ vs.\ $23.51$). Full 0.5B--3B Gold Mix and 7B 7-arm rows appear in Fig.~\ref{fig:scaling_phase} and the Supplementary Appendix.}
+\label{tab:7b_scaleup}
+\end{table}
+
+\section{Limitations, Conclusion, and Use of AI}
+\paragraph{Limitations.} We examine $N_{\text{train}}=25$ examples across $G=5$ generations on closed-book SQuAD using a frozen auditor ($N=5$ seeds at 135M, $N=3$ at 0.5B--7B). Below and above $N_{\text{crit}}$, models favor proxy gaming and semantic auditing, respectively; however, both the power-law exponent ($+0.567$) and crossover points ($0.66\text{B}\text{--}0.82\text{B}$) depend on this specific configuration and may shift with larger buffers or open-ended tasks~\cite{zhao2025bias}.
+\paragraph{Conclusion.} Separating generator and critic gradients does not prevent self-training failure when models sit below the auditor's semantic floor. Under fixed quotas, small models ($\le 0.5\text{B}$) sacrifice tail coverage to engage in extreme short-response hacking. Avoiding collapse requires relaxing admission quotas, grounding checks against external context, or scaling past the semantic-auditing threshold ($\ge 1.5\text{B}$).
+\paragraph{Use of AI.} We used \textbf{Gemini Hydrogen} and \textbf{Neon} to assist with writing and debugging the experimental, evaluation, and plotting scripts in our codebase, as well as for LaTeX formatting and light grammar/style polishing of author-written text. We did not use generative AI to draft paper prose or fabricate data. All code was reviewed by the authors, tested via 12 unit tests and gradient-isolation checks, and executed to generate all results; every reported statistic, table entry, and plot was verified directly against the raw CSV/JSON logs and SHA-256 data splits. Separately, \texttt{SmolLM-135M-Instruct}, \texttt{SmolLM2-1.7B-Instruct}, and \texttt{Qwen2.5-Instruct} (\texttt{0.5B}--\texttt{7B}) were evaluated as the experimental subjects of this study (Section~3 and Appendix~D).
+
+\clearpage
+
+{\let\oldthebibliography\thebibliography
+\renewcommand{\thebibliography}[1]{\oldthebibliography{#1}\setlength{\itemsep}{1.5pt plus 0.5pt}}
+\bibliographystyle{named}
+\bibliography{references}}
+
+\end{document}
