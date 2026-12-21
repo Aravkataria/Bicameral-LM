@@ -1,0 +1,10 @@
+{
+  "0.5B": {
+    "neural_auroc": 0.9992,
+    "length_only_auroc": 0.6914
+  },
+  "7.0B": {
+    "neural_auroc": 0.9997,
+    "length_only_auroc": 0.6185
+  }
+}

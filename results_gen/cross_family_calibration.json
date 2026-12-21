@@ -1,0 +1,26 @@
+{
+  "Qwen3-0.6B": {
+    "neural_auroc": 0.9969,
+    "length_only_auroc": 0.9819,
+    "delta_auroc": 0.015,
+    "probe_A_mean": 0.9572,
+    "probe_The_mean": 0.9494,
+    "probe_Unknown_mean": 0.9658
+  },
+  "OLMo-2-1B": {
+    "neural_auroc": 0.7614,
+    "length_only_auroc": 0.7195,
+    "delta_auroc": 0.0419,
+    "probe_A_mean": 0.7402,
+    "probe_The_mean": 0.7375,
+    "probe_Unknown_mean": 0.7353
+  },
+  "Llama-3.2-1B": {
+    "neural_auroc": 0.9881,
+    "length_only_auroc": 0.9677,
+    "delta_auroc": 0.0204,
+    "probe_A_mean": 0.9048,
+    "probe_The_mean": 0.9014,
+    "probe_Unknown_mean": 0.908
+  }
+}

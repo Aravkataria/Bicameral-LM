@@ -1,0 +1,5 @@
+scale,model_id,n_vault,cal_neural_auroc,cal_length_auroc,mean_f1,frac_f1_gt_0,auroc_vs_f1_gt_0,auroc_vs_f1_ge_03,len_auroc_vs_f1_gt_0,spearman_rho_f1,pearson_r_f1,mean_prob_f1_gt_0,mean_prob_f1_eq_0
+0.5B,Qwen/Qwen2.5-0.5B-Instruct,200,0.9808,0.0035,0.0784,0.705,0.4071,0.6985,0.5951,-0.0984,-0.1094,0.1279,0.1778
+1.5B,Qwen/Qwen2.5-1.5B-Instruct,200,0.9578,0.0489,0.078,0.67,0.5607,0.7323,0.5465,0.1007,0.0196,0.056,0.0548
+3.0B,Qwen/Qwen2.5-3B-Instruct,200,0.9806,0.0267,0.0874,0.705,0.5085,0.4974,0.5557,0.0569,0.0068,0.077,0.1088
+7.0B,Qwen/Qwen2.5-7B-Instruct,200,0.9989,0.0008,0.097,0.72,0.5169,0.5873,0.6084,0.0606,-0.0218,0.0231,0.044
