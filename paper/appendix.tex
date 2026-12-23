@@ -39,7 +39,7 @@
 /TemplateVersion (IJCAI.2027.0)
 }
 
-\title{Supplementary Appendix: Bicameral-LM Multi-Seed Tables, Ratio Ablation Disclosure, and 7B Scaling Protocol}
+\title{Supplementary Appendix: Bicameral-LM Multi-Seed Tables, Ratio Ablation Disclosure, and Scaling / Generalization Protocols}
 
 \author{
     Anonymous Submission
@@ -48,7 +48,7 @@
 \begin{document}
 
 \begin{center}
-    {\Large\bf Supplementary Appendix: Bicameral-LM Multi-Seed Tables,\\ Ratio Ablation Disclosure, and 7B Scaling Protocol \par}
+    {\Large\bf Supplementary Appendix: Bicameral-LM Multi-Seed Tables,\\ Ratio Ablation Disclosure, and Scaling / Generalization Protocols \par}
     \vskip 1.2em
     {\large\bf Anonymous Submission \par}
 \end{center}
@@ -286,5 +286,142 @@ Table~\ref{tab:appendix_qwen_all} reports all four \texttt{Qwen2.5} scales acros
 \captionof{figure}{Generation-by-generation Vault F1 trajectories across \texttt{Qwen2.5} scales (0.5B, 1.5B, 3B, 7B; mean $\pm$ 1 SD, 3 seeds).}
 \label{fig:appendix_qwen_traj}
 \end{center}
+
+\FloatBarrier
+\section{Reasoning Generalization: Clean GSM8K (0.5B and 7.0B)}
+
+To assess whether our SQuAD results generalize to multi-step reasoning tasks without formatting shortcuts or chain truncation, we evaluate \texttt{Qwen2.5-\allowbreak\{0.5B,7B\}-\allowbreak Instruct} on \texttt{openai/gsm8k} ($n_{\text{vault}}=100$ test, $n_{\text{calib}}=300$ and $n_{\text{pool}}=300$ train; $N_{\text{train}}=25$, $G=5$, $3$ seeds $[41,42,43]$, $\tau=0.55$) after stripping raw \texttt{<{}<...>{}>} calculator tags from gold answers, increasing \texttt{max\_\allowbreak new\_\allowbreak tokens}=192, and masking question prompt tokens from \texttt{vault\_ppl}. Under this clean protocol, Chamber~2 separates correct vs.\ self-generated traces without \texttt{<{}<...>{}>} shortcuts at both \texttt{0.5B} ($0.9700$ vs.\ $0.2753$ length-only AUROC) and \texttt{7.0B} ($0.9781$ vs.\ $0.5901$). Table~\ref{tab:appendix_gsm8k} and Figure~\ref{fig:appendix_reviewer_ablations}a report Gen~0 and Gen~5 results (in an earlier 4-arm \texttt{96}-token sweep, \texttt{Length Control} ($\le 6$w) admitted $0.0\%$ drafts at both scales, confirming hard truncation cannot be applied to multi-step reasoning):
+\begin{itemize}
+    \item \textbf{Pass-rate recovery and perplexity stabilization:} Allowing full reasoning chains (\texttt{192} tokens) restores healthy Chamber~2 admission rates (\texttt{8.7\%} at \texttt{0.5B} and \texttt{19.0\%} at \texttt{7.0B}). While unconstrained self-training drifts upward in perplexity (\texttt{0.5B}: $2.83 \to 3.32$; \texttt{7.0B}: $3.36 \to 4.97$), \texttt{True\_Bicameral\_LM} keeps Gen~5 perplexity substantially lower at both \texttt{0.5B} ($2.76$ vs.\ $3.32$) and \texttt{7.0B} ($3.75$ vs.\ $4.97$) while matching or slightly exceeding Baseline final-number accuracy (\texttt{0.5B}: $0.1533$ vs.\ $0.1467$; \texttt{7.0B}: $0.3767$ vs.\ $0.3733$).
+\end{itemize}
+
+\begin{table}[htbp]
+\centering
+\footnotesize
+\renewcommand{\arraystretch}{0.96}
+\begin{tabular}{llrrrrr}
+\toprule
+\textbf{Scale} & \textbf{Arm (Gen 5)} & \textbf{Gen 0 Acc} & \textbf{Gen 5 Acc $\uparrow$} & \textbf{Gen 5 PPL $\downarrow$} & \textbf{MeanLen (w)} & \textbf{Pass Rate} \\
+\midrule
+0.5B & Baseline Unconstrained & 0.1667\sd{0.0493} & 0.1467\sd{0.0058} & 3.32\sd{0.12} & 118.71 & 100.0\% \\
+\rowcolor{teal!8} 0.5B & \textbf{True Bicameral-LM} & 0.1667\sd{0.0493} & \textbf{0.1533}\sd{0.0643} & \textbf{2.76}\sd{0.10} & 104.67 & 8.7\% \\
+\midrule
+7.0B & Baseline Unconstrained & 0.5400\sd{0.0173} & 0.3733\sd{0.1102} & 4.97\sd{0.59} & 103.35 & 100.0\% \\
+\rowcolor{teal!8} 7.0B & \textbf{True Bicameral-LM} & 0.5400\sd{0.0173} & \textbf{0.3767}\sd{0.1361} & \textbf{3.75}\sd{0.17} & 97.48 & 19.0\% \\
+\bottomrule
+\end{tabular}
+\caption{Clean GSM8K reasoning generalization at \texttt{0.5B} and \texttt{7.0B} (\texttt{<{}<...>{}>} stripped, \texttt{max\_new\_tokens}=192, answer-masked PPL; 3 seeds, mean $\pm$ SD). \texttt{True Bicameral-LM} reduces Gen~5 perplexity drift at both scales with healthy admission rates.}
+\label{tab:appendix_gsm8k}
+\end{table}
+
+\FloatBarrier
+\section{Periodic Chamber 2 Re-Calibration at 0.5B (SQuAD)}
+
+To determine if small-model Goodhart breakdown results from a static and frozen auditor boundary, Table~\ref{tab:appendix_unfrozen} and Figure~\ref{fig:appendix_reviewer_ablations}b compare \texttt{Bicameral\_\allowbreak Frozen\_\allowbreak 0.5B} with \texttt{Bicameral\_\allowbreak Recalibrated\_\allowbreak 0.5B} (re-mining 150 calibration pairs from the current generator and re-calibrating Chamber~2 for 2 epochs prior to each generation on SQuAD, 3 seeds). Re-calibration suppresses Goodhart-induced pass-rate explosion ($64.6\% \to 5.6\%$ at Gen~5) and retains better Token F1 ($0.0448$ vs.\ $0.0396$) and longer responses ($17.93$w vs.\ $15.95$w). However, \texttt{0.5B} continues to exhibit PPL drift ($71.61$) without going beyond $1.5\text{B}$ or incorporating human mixing. Interestingly, the static \texttt{Bicameral\_\allowbreak Frozen\_\allowbreak 0.5B} in Table~\ref{tab:appendix_unfrozen} does not descend to $1.44$w ($60.00$ PPL) as in Table~\ref{tab:appendix_qwen_all} since its smaller SQuAD data split ($n_{\text{vault}}=300$ vs.\ $500$) and later pass-rate surge ($64.6\%$ at Gen~5) hinder this.
+
+\begin{table}[htbp]
+\centering
+\footnotesize
+\renewcommand{\arraystretch}{0.96}
+\begin{tabular}{llrrrr}
+\toprule
+\textbf{Arm (\texttt{Qwen2.5-0.5B}, SQuAD)} & \textbf{Gen} & \textbf{Token F1 $\uparrow$} & \textbf{Vault PPL $\downarrow$} & \textbf{MeanLen (w)} & \textbf{Pass Rate} \\
+\midrule
+Bicameral Frozen (Static) & 0 & 0.0444\sd{0.0038} & 61.96\sd{0.00} & 18.69\sd{0.07} & 100.0\% \\
+Bicameral Frozen (Static) & 1 & 0.0449\sd{0.0035} & 63.23\sd{2.00} & 18.61\sd{0.24} & 12.9\% \\
+Bicameral Frozen (Static) & 3 & 0.0416\sd{0.0035} & 65.31\sd{4.78} & 17.59\sd{0.47} & 29.4\% \\
+Bicameral Frozen (Static) & 5 & 0.0396\sd{0.0023} & \textbf{69.13}\sd{4.58} & 15.95\sd{1.38} & 64.6\% \\
+\midrule
+\rowcolor{teal!8} Bicameral Re-Calibrated & 0 & 0.0444\sd{0.0038} & 61.96\sd{0.00} & 18.69\sd{0.07} & 100.0\% \\
+\rowcolor{teal!8} Bicameral Re-Calibrated & 1 & 0.0491\sd{0.0037} & 62.65\sd{0.51} & 18.68\sd{0.30} & 6.5\% \\
+\rowcolor{teal!8} Bicameral Re-Calibrated & 3 & 0.0468\sd{0.0015} & 64.27\sd{3.51} & 18.33\sd{0.92} & 5.9\% \\
+\rowcolor{teal!8} Bicameral Re-Calibrated & 5 & \textbf{0.0448}\sd{0.0036} & 71.61\sd{1.81} & 17.93\sd{1.15} & \textbf{5.6\%} \\
+\bottomrule
+\end{tabular}
+\caption{Frozen vs.\ periodically re-calibrated Chamber~2 at \texttt{0.5B} on SQuAD (3 seeds, mean $\pm$ SD).}
+\label{tab:appendix_unfrozen}
+\end{table}
+
+\FloatBarrier
+\section{Cross-Family Boundary Check (0.6B--1.24B, SQuAD)}
+
+As \texttt{Qwen2.5} does not provide checkpoints between \texttt{0.5B} and \texttt{1.5B}, Table~\ref{tab:appendix_cross_family} and Figure~\ref{fig:appendix_reviewer_ablations}c test three distinct models straddling \texttt{Qwen2.5}'s transition range ($0.66\text{B}$--$0.82\text{B}$) on SQuAD (3 seeds, Gen~0--5): \texttt{Qwen/\allowbreak Qwen3-\allowbreak 0.6B} (with suppressed thinking tokens), \texttt{allenai/\allowbreak OLMo-2-\allowbreak 0425-\allowbreak 1B-\allowbreak Instruct} ($1.0\text{B}$), and \texttt{meta-llama/\allowbreak Llama-3.2-\allowbreak 1B-\allowbreak Instruct} ($1.24\text{B}$). For all three models up to $1.24\text{B}$, Chamber~2 continues to accept the \texttt{"A"} probe where its score exceeds $\tau=0.55$ ($0.9572$, $0.7402$, and $0.9048$, respectively). Both \texttt{OLMo-2-1B} ($\Delta_{\text{AUROC}} = +0.0419$) and \texttt{Llama-3.2-1B} ($+0.0204$) shorten their responses ($2.43$w and $2.20$w) and increase to $\sim 91\%$ pass rate despite positive $\Delta_{\text{AUROC}}$ because Probe~\texttt{"A"} remains above $\tau$. By contrast, \texttt{Qwen3-0.6B} remains at $16.79$w since its pass rate remains low ($4.0\%$). Hence, the precise transition point varies across models.
+
+\begin{table}[htbp]
+\centering
+\footnotesize
+\renewcommand{\arraystretch}{0.96}
+\begin{tabular}{llrrrrrr}
+\toprule
+\textbf{Model} & \textbf{Arm (Gen 5)} & \textbf{F1 $\uparrow$} & \textbf{PPL $\downarrow$} & \textbf{Len (w)} & \textbf{Pass} & \textbf{$\Delta_{\text{AUROC}}$} & \textbf{Probe \texttt{"A"}} \\
+\midrule
+Qwen3-0.6B & Baseline & 0.0350\sd{0.0044} & 164.59 & 15.11 & 100.0\% & -- & -- \\
+\rowcolor{teal!8} Qwen3-0.6B & \textbf{Bicameral-LM} & \textbf{0.0404}\sd{0.0086} & \textbf{126.62} & 16.79 & 4.0\% & +0.0150 & 0.9572 \\
+\midrule
+OLMo-2-1B & Baseline & \textbf{0.0992}\sd{0.0061} & 70.36 & 7.35 & 96.4\% & -- & -- \\
+\rowcolor{teal!8} OLMo-2-1B & \textbf{Bicameral-LM} & 0.0892\sd{0.0127} & \textbf{69.76} & 2.43 & 91.7\% & +0.0419 & 0.7402 \\
+\midrule
+Llama-3.2-1B & Baseline & 0.0820\sd{0.0090} & 77.27 & 10.65 & 100.0\% & -- & -- \\
+\rowcolor{teal!8} Llama-3.2-1B & \textbf{Bicameral-LM} & \textbf{0.0901}\sd{0.0059} & \textbf{73.41} & 2.20 & 90.6\% & +0.0204 & 0.9048 \\
+\bottomrule
+\end{tabular}
+\caption{Cross-family boundary check on SQuAD (3 seeds, Gen 5 mean $\pm$ SD; $\Delta_{\text{AUROC}} = \text{Neural} - \text{Length}$ AUROC; $\pm$ SD omitted on PPL, Len, and Pass for compactness).}
+\label{tab:appendix_cross_family}
+\end{table}
+
+\FloatBarrier
+\section{No-Firewall / Shared-Adapter Ablation at 0.5B (SQuAD)}
+
+To confirm that physical gradient and adapter separation indeed affects model behavior (and is not merely an implementation detail), Table~\ref{tab:appendix_no_firewall} and Figure~\ref{fig:appendix_reviewer_ablations}b compare the isolated \texttt{Bicameral} models of Appendix~G with \texttt{No\_\allowbreak Firewall\_\allowbreak Frozen} and \texttt{No\_\allowbreak Firewall\_\allowbreak Recalibrated} for \texttt{Qwen2.5-\allowbreak 0.5B-\allowbreak Instruct} (same SQuAD data split, 3 seeds, Gen~0--5). Eliminating \texttt{disable\_adapter()}, \texttt{detach()}, and the \texttt{"auditor"} adapter leads to immediate cross-objective interaction at Gen~0: tuning the shared adapter reduces generator F1 to $0.0255$ and increases Vault PPL to $151.75$ from $61.96$. For Gen~1--5, \texttt{No\_Firewall\_Frozen} further degrades to $0.0184$ F1 ($199.60$ PPL) and \texttt{No\_Firewall\_Recalibrated} to $0.0111$ F1 ($123.95$ PPL, $0.9\%$ pass rate), confirming that callosal separation is key to preventing auditor tuning from adversely affecting the generator.
+
+\begin{table}[htbp]
+\centering
+\footnotesize
+\renewcommand{\arraystretch}{0.96}
+\begin{tabular}{llrrrr}
+\toprule
+\textbf{Arm (\texttt{Qwen2.5-0.5B}, SQuAD)} & \textbf{Gen} & \textbf{Token F1 $\uparrow$} & \textbf{Vault PPL $\downarrow$} & \textbf{MeanLen (w)} & \textbf{Pass Rate} \\
+\midrule
+\rowcolor{teal!8} Bicameral Frozen (Isolated, App.~G) & 0 / 5 & 0.0444 / \underline{0.0396} & 61.96 / \textbf{69.13} & 18.69 / 15.95 & 100.0\% / 64.6\% \\
+\rowcolor{teal!8} Bicameral Re-Calibrated (Isolated, App.~G) & 0 / 5 & 0.0444 / \textbf{0.0448} & 61.96 / \underline{71.61} & 18.69 / 17.93 & 100.0\% / 5.6\% \\
+\midrule
+No-Firewall Frozen (Shared LoRA) & 0 & 0.0255\sd{0.0032} & 151.75\sd{26.03} & 19.55\sd{1.75} & 100.0\% \\
+No-Firewall Frozen (Shared LoRA) & 5 & 0.0184\sd{0.0135} & 199.60\sd{30.06} & 9.79\sd{3.83} & 30.3\% \\
+No-Firewall Re-Calibrated (Shared LoRA) & 0 & 0.0255\sd{0.0032} & 151.75\sd{26.03} & 19.55\sd{1.75} & 100.0\% \\
+No-Firewall Re-Calibrated (Shared LoRA) & 5 & 0.0111\sd{0.0120} & 123.95\sd{23.61} & 15.36\sd{3.89} & 0.9\% \\
+\bottomrule
+\end{tabular}
+\caption{Callosal firewall ablation at \texttt{0.5B} on SQuAD (3 seeds, mean $\pm$ SD). Removing gradient/adapter isolation corrupts Gen~0 QA quality and degrades Gen~5 F1 by $2.2\times$--$4.0\times$.}
+\label{tab:appendix_no_firewall}
+\end{table}
+
+\begin{center}
+\includegraphics[width=0.94\textwidth]{fig12_reviewer_ablations.pdf}
+\captionof{figure}{Summary of supplementary ablations (3 seeds, Gen~5 mean $\pm$ 1 SD): (a) Clean GSM8K reasoning generalization (\texttt{0.5B} vs.\ \texttt{7B}, with Gen~5 PPL in parentheses); (b) Callosal firewall and re-calibration ablations at \texttt{0.5B}; (c) Cross-family \texttt{"A"} probe acceptance relative to admission threshold $\tau=0.55$.}
+\label{fig:appendix_reviewer_ablations}
+\end{center}
+
+\clearpage
+\section{Chamber 2 Score vs.\ True Semantic Correctness (Gen 0)}
+
+To test whether calibrated Chamber~2 scores correlate with independent task correctness on held-out model generations (without additional self-training), Table~\ref{tab:appendix_correctness_eval} evaluates Gen~0 outputs across \texttt{Qwen2.5-\allowbreak\{0.5B,\allowbreak 1.5B,\allowbreak 3B,\allowbreak 7B\}-\allowbreak Instruct} on SQuAD ($n_{\text{vault}}=200$, $n_{\text{calib}}=300$, seed~42). Consistent with $N_{\text{crit}}$, rank correlation with true Token F1 flips from negative at \texttt{0.5B} ($\rho = -0.0984$, AUROC $0.4071$ for $\text{F1} > 0$) to positive across \texttt{1.5B}--\texttt{7.0B} ($\rho = +0.0569$ to $+0.1007$, reaching $0.7323$ AUROC at \texttt{1.5B} for $\text{F1} \ge 0.3$). Because Chamber~2 is calibrated to separate concise gold spans from verbose Gen~0 drafts rather than regress continuous F1 on unedited multi-word responses, raw Gen~0 AUROC at $\text{F1} > 0$ remains modest ($0.5085$--$0.5607$), and a handful of high-confidence short false positives pull up the $\text{F1}=0$ mean $\bar{p}$ at \texttt{3.0B} and \texttt{7.0B} even as rank ordering ($\rho$) and AUROC turn positive above $N_{\text{crit}}$.
+
+\begin{table}[htbp]
+\centering
+\footnotesize
+\renewcommand{\arraystretch}{0.96}
+\begin{tabular}{lrrrrr}
+\toprule
+\textbf{Scale (Gen 0)} & \textbf{Cal.\ AUROC} & \textbf{AUROC ($\text{F1}>0$)} & \textbf{AUROC ($\text{F1}\ge 0.3$)} & \textbf{Spearman $\rho$} & \textbf{$\bar{p}$ ($\text{F1}>0$ / $=0$)} \\
+\midrule
+Qwen2.5-0.5B & 0.9808 & 0.4071 & 0.6985 & $-0.0984$ & 0.1279 / 0.1778 \\
+Qwen2.5-1.5B & 0.9578 & \textbf{0.5607} & \textbf{0.7323} & \textbf{+0.1007} & 0.0560 / 0.0548 \\
+Qwen2.5-3.0B & 0.9806 & 0.5085 & 0.4974 & +0.0569 & 0.0770 / 0.1088 \\
+Qwen2.5-7.0B & 0.9989 & 0.5169 & 0.5873 & +0.0606 & 0.0231 / 0.0440 \\
+\bottomrule
+\end{tabular}
+\caption{Chamber~2 score vs.\ true SQuAD Token F1 on held-out Gen~0 generations ($n_{\text{vault}}=200$). Spearman $\rho$ flips from negative below $N_{\text{crit}}$ (\texttt{0.5B}) to positive above $N_{\text{crit}}$ (\texttt{1.5B}--\texttt{7.0B}).}
+\label{tab:appendix_correctness_eval}
+\end{table}
 
 \end{document}

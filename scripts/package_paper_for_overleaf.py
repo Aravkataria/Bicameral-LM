@@ -102,6 +102,12 @@ def package_appendix_overleaf(output_path: str | None = None) -> str:
         "scripts/kaggle_7b_eval.py",
         "scripts/compute_scaling_law_and_ncrit.py",
         "scripts/run_mitigation_dynamic_quota.py",
+        "scripts/kaggle_generalization_ablation.py",
+        "scripts/kaggle_cross_family_boundary.py",
+        "scripts/kaggle_no_firewall_ablation.py",
+        "scripts/kaggle_clean_gsm8k.py",
+        "scripts/kaggle_chamber2_correctness_eval.py",
+        "scripts/plot_reviewer_ablations.py",
         "results/rigorous_500vault_multiseed_results.csv",
         "results/paired_seed_level_statistics.json",
         "results/auditor_calibration_metrics.json",
@@ -120,6 +126,18 @@ def package_appendix_overleaf(output_path: str | None = None) -> str:
         "results_7b/rigorous_500vault_multiseed_results_7b.csv",
         "results_7b/auditor_calibration_metrics_7b.json",
         "results_hybrid/stage1_probes/stage1_binary_search_results.json",
+        "results_gen/gsm8k_generalization_results.csv",
+        "results_gen/gsm8k_auditor_calibration.json",
+        "results_gen/unfrozen_auditor_squad_results.csv",
+        "results_gen/cross_family_boundary_results.csv",
+        "results_gen/cross_family_calibration.json",
+        "results_gen/no_firewall_squad_results.csv",
+        "results_gen/clean_gsm8k_results_05b.csv",
+        "results_gen/clean_gsm8k_calib_05b.json",
+        "results_gen/clean_gsm8k_results_7b.csv",
+        "results_gen/clean_gsm8k_calib_7b.json",
+        "results_gen/chamber2_correctness_summary.csv",
+        "results_gen/chamber2_correctness_per_item.csv",
     ]
 
     with zipfile.ZipFile(output_path, "w", zipfile.ZIP_DEFLATED) as zf:
@@ -199,9 +217,10 @@ This archive contains the compiled Supplementary Appendix, LaTeX source, core im
 - `appendix.tex`, `ijcai27.sty`, `named.bst`, `figures/` — Reproducible LaTeX source for the appendix.
 - `requirements.txt` — Python package dependencies.
 - `code/models/bicameral_transformer.py` — Full-depth generator + frozen lower trunk + `CorpusCallosumFirewall` (`detach`) + Chamber 2 auditor.
-- `code/scripts/` — Benchmark, 0.5B-7B QLoRA evaluation, dynamic quota relaxation, and scaling-law fitting scripts (`compute_scaling_law_and_ncrit.py`).
+- `code/scripts/` — Benchmark, 0.5B-7B QLoRA evaluation, dynamic quota relaxation, scaling-law fitting (`compute_scaling_law_and_ncrit.py`), and Appendix F-I ablation/plotting scripts (`kaggle_generalization_ablation.py`, `kaggle_cross_family_boundary.py`, `kaggle_no_firewall_ablation.py`, `plot_reviewer_ablations.py`).
 - `code/tests/` — Automated architectural, gradient-isolation, and split-disjointness unit tests (`pytest`).
-- `results/` — Raw multi-seed CSV/JSON logs for 135M (210 evaluations), quota relaxation, syntactic probe, auditor calibration, and Qwen2.5 (0.5B-7B).
+- `results/` & `results_gen/` — Raw multi-seed CSV/JSON logs for 135M (210 evaluations), quota relaxation, syntactic probe, auditor calibration, Qwen2.5 (0.5B-7B), GSM8K generalization, unfrozen 0.5B re-calibration, cross-family boundary checks, and no-firewall ablations.
+- **AI-Usage Disclosure:** Code/plotting scripts were developed and debugged with assistance from Gemini Hydrogen and Neon, reviewed by the authors, and verified against unit tests and raw CSV/JSON logs.
 
 ## Quick Verification
 ```bash
@@ -261,6 +280,12 @@ def package_supplementary_zip(output_path: str | None = None) -> str:
         "scripts/kaggle_7b_eval.py",
         "scripts/compute_scaling_law_and_ncrit.py",
         "scripts/run_mitigation_dynamic_quota.py",
+        "scripts/kaggle_generalization_ablation.py",
+        "scripts/kaggle_cross_family_boundary.py",
+        "scripts/kaggle_no_firewall_ablation.py",
+        "scripts/kaggle_clean_gsm8k.py",
+        "scripts/kaggle_chamber2_correctness_eval.py",
+        "scripts/plot_reviewer_ablations.py",
         "tests/__init__.py",
         "tests/test_bicameral_architecture.py",
         "tests/test_common_library.py",
@@ -286,6 +311,18 @@ def package_supplementary_zip(output_path: str | None = None) -> str:
         "results_7b/rigorous_500vault_multiseed_results_7b.csv",
         "results_7b/auditor_calibration_metrics_7b.json",
         "results_hybrid/stage1_probes/stage1_binary_search_results.json",
+        "results_gen/gsm8k_generalization_results.csv",
+        "results_gen/gsm8k_auditor_calibration.json",
+        "results_gen/unfrozen_auditor_squad_results.csv",
+        "results_gen/cross_family_boundary_results.csv",
+        "results_gen/cross_family_calibration.json",
+        "results_gen/no_firewall_squad_results.csv",
+        "results_gen/clean_gsm8k_results_05b.csv",
+        "results_gen/clean_gsm8k_calib_05b.json",
+        "results_gen/clean_gsm8k_results_7b.csv",
+        "results_gen/clean_gsm8k_calib_7b.json",
+        "results_gen/chamber2_correctness_summary.csv",
+        "results_gen/chamber2_correctness_per_item.csv",
     ]
 
     with zipfile.ZipFile(output_path, "w", zipfile.ZIP_DEFLATED) as zf:
