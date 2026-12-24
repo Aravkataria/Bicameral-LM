@@ -1,0 +1,7 @@
+exp,model,std_neural_auroc,std_length_auroc,lm_neural_auroc,lm_length_auroc,lm_pos_mean_p,lm_neg_mean_p,n_eval_pairs,gen0_mean_f1,gen0_mean_len,probe_auroc_f1_gt0,probe_auroc_f1_ge03,probe_auroc_is_short,n_f1_gt0,n_f1_ge03
+length_matched,Qwen2.5-7B,0.9969,0.981,0.4825,0.5,0.8576,0.8673,400.0,,,,,,,
+length_matched,Llama-3.2-3B,0.9883,0.9713,0.4281,0.5,0.8615,0.9019,400.0,,,,,,,
+mid_layer_probe,Qwen2.5-0.5B,,,,,,,,0.0531,19.45,0.5316,0.8513,0.9171,71.0,5.0
+mid_layer_probe,Qwen2.5-1.5B,,,,,,,,0.0527,18.45,0.6033,0.5,0.8829,70.0,4.0
+mid_layer_probe,Qwen2.5-3B,,,,,,,,0.0715,19.02,0.6308,0.8915,0.8806,89.0,8.0
+mid_layer_probe,Qwen2.5-7B,,,,,,,,0.0801,18.41,0.6791,0.8099,0.855,83.0,13.0

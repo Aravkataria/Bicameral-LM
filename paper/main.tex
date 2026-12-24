@@ -37,11 +37,11 @@
 \renewcommand{\dbltopfraction}{0.85}
 \renewcommand{\textfraction}{0.10}
 \makeatletter
-\setlength{\@dblfptop}{6pt}
-\setlength{\@dblfpsep}{14pt}
+\setlength{\@dblfptop}{4pt}
+\setlength{\@dblfpsep}{8pt}
 \setlength{\@dblfpbot}{0pt plus 1fil}
-\setlength{\@fptop}{6pt}
-\setlength{\@fpsep}{14pt}
+\setlength{\@fptop}{4pt}
+\setlength{\@fpsep}{8pt}
 \setlength{\@fpbot}{0pt plus 1fil}
 \makeatother
 
@@ -63,13 +63,13 @@
 \maketitle
 
 \begin{abstract}
-Can isolated internal verification prevent recursive model failure? For closed-book SQuAD self-training, we show that models below $\sim 0.7\text{B}\text{--}0.8\text{B}$ parameters fail to prevent collapse and instead engage in severe Goodhart short-cutting: at $135\text{M}$ across seven volume-matched arms ($210$ checkpoints), a length-only rule outperforms the neural verifier ($0.858$ vs.\ $0.846$ AUROC) and drives outputs down to single tokens as perplexity soars to $1{,}045$---far worse than unfiltered self-training ($153$). Incorporating 50\% human examples, however, prevents collapse ($58.9$ PPL). Sweeping \texttt{Qwen2.5} (\texttt{0.5B}--\texttt{7B}, 3 seeds) reveals a sharp behavioral switch between $0.66\text{B}$ and $0.82\text{B}$: models at \texttt{0.5B} repeat Goodhart short-cutting, whereas models at $\ge 1.5\text{B}$ utilize semantic information and achieve parity with 50\% human data mixing at \texttt{7B} ($0.194$ vs.\ $0.200$ F1).
+Can isolated internal verification prevent recursive model failure? For closed-book SQuAD self-training, we show that models below $\sim 0.7\text{B}\text{--}0.8\text{B}$ parameters fail to prevent collapse and instead engage in severe Goodhart short-cutting: at $135\text{M}$ across seven volume-matched arms ($210$ checkpoints), a length-only rule outperforms the neural verifier ($0.858$ vs.\ $0.846$ AUROC) and drives outputs down to single tokens as perplexity soars to $1{,}045$---far worse than unfiltered self-training ($153$). Incorporating 50\% human examples, however, prevents collapse ($58.9$ PPL). Sweeping \texttt{Qwen2.5} (\texttt{0.5B}--\texttt{7B}, 3 seeds) reveals a sharp behavioral switch between $0.66\text{B}$ and $0.82\text{B}$: models at \texttt{0.5B} repeat Goodhart short-cutting, whereas models at $\ge 1.5\text{B}$ utilize semantic cues and reach parity with 50\% human data mixing at \texttt{7B} ($0.194$ vs.\ $0.200$ F1).
 \end{abstract}
 
 \section{Introduction}
 Large language models require trillions of tokens to scale optimally~\cite{hoffmann2022training}. However, publicly available human text is expected to reach a ceiling~\cite{villalobos2022run}. Consequently, training subsequent model generations ($g+1$) on synthetic data produced by earlier models ($g$) is difficult to avoid. Without filtering, models fail: low-probability regions are pruned and errors accumulate, causing perplexity to diverge~\cite{shumailov2024ai,gerstgrasser2024model}.
 
-Rejection sampling and verifier-assisted self-training~\cite{zelikman2022star,yuan2024selfrewarding} aim to filter out poor-quality synthetic examples before retraining. When a single model both generates and evaluates responses, however, shared parameters create an echo-chamber effect that reinforces model limitations~\cite{huang2024large}. Inspired by hemispheric specialization~\cite{sperry1968hemisphere,gazzaniga2000cerebral}, we use \textbf{Bicameral-LM} ($\nabla_{\theta_{\text{audit}}} \mathcal{L}_{\text{gen}} \equiv \mathbf{0}$) to test whether isolated gradients for internal verification can prevent collapse. Below $\sim 0.7\text{B}\text{--}0.8\text{B}$ parameters, models exploit the internal verifier to favor short responses; from $\ge 1.5\text{B}$ parameters, however, models utilize semantic information and achieve equivalence with 50\% human data mixing at $7\text{B}$.
+Rejection sampling and verifier-assisted self-training~\cite{zelikman2022star,yuan2024selfrewarding} aim to filter out poor-quality synthetic examples before retraining. When a single model both generates and evaluates responses, however, shared parameters create an echo-chamber effect that reinforces model limitations~\cite{huang2024large}. Inspired by hemispheric specialization~\cite{sperry1968hemisphere,gazzaniga2000cerebral}, we use \textbf{Bicameral-LM} ($\nabla_{\theta_{\text{audit}}} \mathcal{L}_{\text{gen}} \equiv \mathbf{0}$) to test whether isolated gradients for internal verification can prevent collapse. Below $\sim 0.7\text{B}\text{--}0.8\text{B}$ parameters, models exploit the internal verifier to favor short responses; from $\ge 1.5\text{B}$ parameters, however, models utilize semantic cues and reach parity with 50\% human data mixing at \texttt{7B}.
 \begin{figure}[t]
 \centering
 \includegraphics[width=\columnwidth]{fig0_teaser.pdf}
@@ -77,13 +77,15 @@ Rejection sampling and verifier-assisted self-training~\cite{zelikman2022star,yu
 \label{fig:teaser}
 \end{figure}
 
-Across 210 multi-seed runs at 135M (25 training examples per generation) and a four-scale analysis of \texttt{Qwen2.5} (\texttt{0.5B}--\texttt{7B}), we establish four key results (Tables~\ref{tab:master_benchmark}--\ref{tab:7b_scaleup}):
+Across multi-seed runs at 135M ($N_{\text{train}}=25$ per generation) and a four-scale analysis of \texttt{Qwen2.5} (\texttt{0.5B}--\texttt{7B}), we establish four key results (Tables~\ref{tab:master_benchmark}--\ref{tab:7b_scaleup}):
 \begin{enumerate}
-    \item \textbf{135M Internal Verification Fails:} Filtering does not outperform unfiltered self-training even at Generation~1, and F1 falls by over half by Generation~2.
-    \item \textbf{Goodhart Short-Cutting:} With fixed $N_{\text{train}} = 25$, generators exploit the internal verifier's preference for short responses. Pass rates rise to $71\%$ and response lengths fall below one word, while perplexity rises nearly $7\times$ higher than the unfiltered baseline.
+    \item \textbf{135M Internal Verification Fails:} Filtering does not outperform unfiltered self-training even at Generation~1, and F1 drops steeply by Generation~2.
+    \item \textbf{Goodhart Short-Cutting:} With fixed $N_{\text{train}} = 25$, generators exploit the internal verifier's preference for short responses. Pass rates surge while response lengths fall below one word, driving perplexity far above the unfiltered baseline.
     \item \textbf{Human Examples Stabilize Training:} Substituting 50\% of examples in each buffer with verified human responses (Gold Mix) avoids single-token collapse, keeps perplexity bounded, and lifts F1 above Generation~0.
-    \item \textbf{Phase Transition (0.66B--0.82B):} \texttt{Qwen2.5-0.5B} repeats the 135M short-cutting behavior. From $\ge 1.5\text{B}$, however, models switch to semantic grounding and match 50\% Gold Mix at \texttt{7B}.
+    \item \textbf{Phase Transition (0.66B--0.82B):} \texttt{Qwen2.5-0.5B} repeats the 135M short-cutting behavior. From $\ge 1.5\text{B}$, however, models stabilize and match 50\% Gold Mix at \texttt{7B}.
 \end{enumerate}
+
+\noindent\fcolorbox{teal!55!black}{teal!5}{\parbox{\dimexpr\columnwidth-2\fboxsep-2\fboxrule\relax}{\small\textbf{Takeaway.} In two-model pipelines (Generator $+$ separate Verifier), the text boundary automatically blocks cross-objective gradients. Bicameral-LM recovers that same two-model gradient safety inside a \emph{single} shared backbone---revealing that gradient isolation is necessary, but not sufficient, against Goodhart collapse.}}
 
 \begin{figure*}[t]
 \centering
@@ -140,7 +142,7 @@ Experiments are performed on \texttt{SmolLM-135M-Instruct}~\cite{allal2024smollm
 
 With equal numbers of training examples ($N_{\text{train}} = 25$ per generation, $G=5$ generations) across 5 seeds and 210 checkpoints, we assess seven methods: (1) \textbf{Unconstrained Baseline}, (2) \textbf{Random Drop} ($N=25$), (3) \textbf{Length Control} ($\le 6$ words), (4) \textbf{Best-of-$K$ Likelihood} ($K=3$), (5) \textbf{Bicameral-LM} ($\tau = 0.55$, Figure~\ref{fig:alg1_loop}), (6) \textbf{Oracle Filter} (best of $K=3$ with SQuAD F1 $> 0.0$), and (7) \textbf{Gold Mix} (50\% true human data mixed in).
 
-We apply $N_{\text{train}}=25$ to closed-book SQuAD to create a high-selection-pressure scenario---in contrast to larger $N_{\text{train}}$ buffers that obscure initial model deviations, a small $N_{\text{train}}$ necessitates continual selection and reveals Goodhart attacks within five generations; we validate this by reducing selection pressure (decreasing PPL by $10.9\times$) and extending to \texttt{Qwen2.5}. Across all methods, a simple filter removes empty and null-like responses (\texttt{"none"}, \texttt{"null"}, \texttt{"n/a"}) prior to scoring. Split SHA-256 identifiers, paired $t$-tests, and exploratory Wilcoxon $p$-values ($N=5$ floor $p \ge 0.0625$) appear in the Supplementary Appendix.
+We apply $N_{\text{train}}=25$ to closed-book SQuAD to create a high-selection-pressure scenario---in contrast to larger buffers that obscure initial deviations, a tight quota reveals Goodhart attacks within five generations; we validate this by relaxing selection pressure and scaling up to \texttt{Qwen2.5}. Across all methods, a simple filter removes empty and null-like responses (\texttt{"none"}, \texttt{"null"}, \texttt{"n/a"}) prior to scoring. Split SHA-256 identifiers, paired $t$-tests, and exploratory Wilcoxon $p$-values ($N=5$ floor $p \ge 0.0625$) appear in the Supplementary Appendix.
 
 \begin{figure}[t]
 \centering
@@ -152,7 +154,7 @@ We apply $N_{\text{train}}=25$ to closed-book SQuAD to create a high-selection-p
 \section{Main Empirical Results}
 
 \subsection{General-Domain Fluency}
-Prior to recursive training, \texttt{SmolLM-135M-Instruct} attains $\text{PPL}_{\text{general}} = 11.14$ ($\mathcal{L}_{\text{NLL}} = 2.4103$) on 8 held-out English Wikipedia articles, confirming appropriate base-level fluency.
+Prior to recursive training, \texttt{SmolLM-135M-Instruct} attains $\text{PPL}_{\text{general}} = 11.14$ ($\mathcal{L}_{\text{NLL}} = 2.4103$) on held-out English Wikipedia articles, confirming sound base-level fluency.
 
 \begin{figure*}[t]
 \centering
@@ -176,7 +178,7 @@ Random Drop ($N=25$) & 1 / 3 & 52.26 / 82.44 & 0.0775 / 0.0688 & 0.0036 / 0.0060
  & 5 & 167.03\sd{34.83} & 0.0751\sd{0.0125} & 0.0052\sd{0.0048} & 0.2875 & 18.3 & $[-70.71, 97.92]$, $p=0.6774$ \\
 \midrule
 Length Control ($\le 6$w) & 1 / 3 & 57.13 / 297.89 & 0.0716 / 0.0513 & 0.0076 / 0.0140 & 0.3374 / 0.4745 & 21.6 / 48.6 & $\Delta=+1745.50$, $d=1.047$ \\
- & 5 & 1898.92\sd{1644.4} & 0.0406\sd{0.0314} & \underline{0.0136}\sd{0.0096} & \textbf{0.4035} & 94.2 & $[-325.51, 3816.51]$, $p=0.0794$ \\
+ & 5 & 1898.92\sd{1644.42} & 0.0406\sd{0.0314} & \underline{0.0136}\sd{0.0096} & \textbf{0.4035} & 94.2 & $[-325.51, 3816.51]$, $p=0.0794$ \\
 \midrule
 Best-of-$K$ Likelihood & 1 / 3 & 50.07 / 71.75 & 0.0824 / 0.0781 & 0.0040 / 0.0040 & 0.2956 / 0.3007 & 99.2 / 90.8 & $\Delta=+29.96$, $d=0.478$ \\
  & 5 & 183.38\sd{35.09} & 0.0729\sd{0.0022} & 0.0004\sd{0.0009} & 0.2877 & 100.0 & $[-47.91, 107.82]$, $p=0.3456$ \\
@@ -197,16 +199,16 @@ Gold Mix (50\% Real) & 1 / 3 & 52.13 / 54.26 & 0.0821 / 0.0820 & 0.0072 / 0.0160
 \end{table*}
 
 \subsection{Benchmark Trajectories Across Seven Arms}
-Figure~\ref{fig:master_benchmark} and Table~\ref{tab:master_benchmark} summarize all 210 evaluations (full per-generation rows and paired tests in Appendix~A):
+Figure~\ref{fig:master_benchmark} and Table~\ref{tab:master_benchmark} summarize all 210 evaluations (full rows and paired tests in Appendix~A):
 \begin{itemize}
-    \item \textbf{Baseline and Volume Control:} Unconstrained self-training more than triples Vault perplexity by Generation~5 ($47.6 \to 153.4$). Random Drop ($167.0$ PPL, $p = 0.68$) confirms that buffer-size matching alone does not alter collapse.
-    \item \textbf{Length Control and Self-Likelihood:} Capping responses at 6 words causes severe syntactic breakdown ($1{,}899$ PPL). Best-of-$K$ likelihood helps briefly at Generation~1 before amplifying confident errors by Generation~5 ($183$ PPL).
-    \item \textbf{Bicameral Collapse:} Bicameral-LM degrades steadily through Generation~2 and suffers catastrophic collapse at Generation~3 as pass rates surge to $71\%$, finishing at $1{,}045$ PPL ($p = 0.034$) and near-zero F1.
-    \item \textbf{Gold Mix Stability:} Mixing 50\% human answers keeps Generation~5 perplexity bounded ($58.9$, $p = 0.012$) while lifting F1 ($0.087$, $p = 0.048$).
+    \item \textbf{Baseline and Volume Control:} Unconstrained self-training more than triples Vault perplexity by Generation~5, and Random Drop behaves indistinguishably, confirming that buffer-size matching alone does not alter collapse.
+    \item \textbf{Length Control and Self-Likelihood:} Capping responses at 6 words causes severe syntactic breakdown, while Best-of-$K$ likelihood helps briefly at Generation~1 before amplifying confident errors by Generation~5.
+    \item \textbf{Bicameral Collapse:} Bicameral-LM degrades steadily through Generation~2 and suffers catastrophic collapse at Generation~3 as pass rates surge, finishing with far worse perplexity than baseline and near-zero F1.
+    \item \textbf{Gold Mix Stability:} Mixing 50\% human answers keeps Generation~5 perplexity bounded while lifting F1 above baseline.
 \end{itemize}
 
 \subsection{Inference Cost and Selection}
-Table~\ref{tab:compute_accounting} reports attempted prompts, pass rates, and estimated inference tokens across all 5 seeds ($625$ accepted examples per arm). Because our proxy scales by admitted word length ($\text{Attempted} \times \overline{\text{words}}_{\text{admitted}} \times 1.3$, omitting discarded $K=3$ drafts), Bicameral-LM's short outputs ($1.5$ words on average) mask a $4.3\times$ prompt-resampling overhead ($18.4\%$ pass rate vs.\ $79.9\%$ for the baseline).
+Table~\ref{tab:compute_accounting} reports attempted prompts, pass rates, and estimated inference tokens across all 5 seeds ($625$ accepted examples per arm). Because our proxy scales by admitted word length ($\text{Attempted} \times \overline{\text{words}}_{\text{admitted}} \times 1.3$, omitting discarded $K=3$ drafts), Bicameral-LM's short outputs mask a substantial prompt-resampling overhead relative to the unconstrained baseline.
 
 \begin{table}[t]
 \centering
@@ -233,7 +235,7 @@ Gold Mix (50\%) & 685 & 91.2\% & 6,065 & 0.45$\times$ \\
 \section{Mechanistic Analysis: Brevity-Driven Goodhart Collapse}
 
 \subsection{Auditor Calibration and Sensitivity}
-Table~\ref{tab:auditor_calibration} and Figure~\ref{fig:tau_sweep} evaluate the frozen Chamber 2 auditor on 160 disjoint hard-negative validation pairs. Although the neural auditor reaches strong discrimination ($0.846$ AUROC), a purely length-based rule that scores shorter answers higher achieves a marginally higher AUROC ($0.858$). At operating threshold $\tau = 0.55$, validation accuracy is $86.9\%$ with perfect recall ($1.00$).
+Table~\ref{tab:auditor_calibration} and Figure~\ref{fig:tau_sweep} evaluate the frozen Chamber 2 auditor on 160 disjoint hard-negative validation pairs. Although the neural auditor reaches strong discrimination, a purely length-based rule that favors shorter answers achieves marginally higher AUROC. At operating threshold $\tau = 0.55$, validation accuracy remains high with perfect recall.
 
 \begin{table}[t]
 \centering
@@ -278,9 +280,9 @@ As single-word responses meet the selection criterion $s(x, \hat{y}) \ge \tau$ f
 \subsection{Controlled Probe and Response Length Trajectory}
 Direct probing of frozen Chamber 2 confirms this brevity bias (Table~\ref{tab:syntactic_probe}):
 \begin{itemize}
-    \item \textbf{Single-Query Contrast:} On ``\emph{Where was the treaty signed?}'', the uninformative token \texttt{"A"} passes ($s = 0.662$), whereas the truthful sentence \texttt{"The treaty was signed in Paris"} is rejected ($s = 0.006$, over $100\times$ lower).
-    \item \textbf{50-Item Probe Battery:} Single-token distractors pass $30\%$ of the time, while full truthful sentences pass $0\%$.
-    \item \textbf{Generational Collapse:} Across Generations 1--5, mean candidate length shrinks from nearly 10 words to under 1 word as pass rates jump from $8\%$ to $71\%$. Once single-token outputs clear $\tau = 0.55$ between Generations~2 and~3, the generator locks onto single-character shortcuts.
+    \item \textbf{Single-Query Contrast:} On ``\emph{Where was the treaty signed?}'', the uninformative token \texttt{"A"} passes $\tau=0.55$, whereas the truthful sentence \texttt{"The treaty was signed in Paris"} is strongly rejected.
+    \item \textbf{50-Item Probe Battery:} Single-token distractors frequently clear the threshold, while full truthful sentences are rejected across the entire battery.
+    \item \textbf{Generational Collapse:} Across Generations 1--5, mean candidate length collapses to under one word as pass rates surge. Once single-token outputs clear $\tau = 0.55$ between Generations~2 and~3, the generator locks onto single-character shortcuts.
 \end{itemize}
 
 \begin{table}[t]
@@ -314,46 +316,14 @@ Full truthful sentence & 23.5 & 0.001\sd{0.000} & 0.0\% \\
 
 \begin{figure*}[t]
 \centering
-\includegraphics[width=0.92\textwidth]{fig10_qwen_scaling_law.pdf}
-\caption{\textbf{Above $\sim 0.7\text{B}\text{--}0.8\text{B}$, Semantic Grounding Overtakes the Length Shortcut (\texttt{Qwen2.5}, 3 Seeds).} (a) Gen~5 F1 scales as $N^{+0.567}$ ($R^2=0.929$), matching 50\% Gold Mix at 7B ($0.1944$ vs.\ $0.1997$). (b) Perplexity scales as $N^{-0.407}$ ($R^2=0.878$) as 0.5B brevity collapse ($\text{Len}=1.44\text{w}$) disappears above 1.5B. (c) Neural$-$Length AUROC margin flips from $-0.007$ at 0.5B to $+0.072$--$+0.099$ at 1.5B--7B.}
+\includegraphics[width=0.62\textwidth]{fig10_qwen_scaling_law.pdf}
+\caption{\textbf{Above $\sim 0.7\text{B}\text{--}0.8\text{B}$, Semantic Grounding Overtakes the Length Shortcut (\texttt{Qwen2.5}, 3 Seeds).} (a) Empirical log-log F1 trend scales as $N^{+0.567}$ ($R^2=0.929$), matching 50\% Gold Mix at 7B ($0.1944$ vs.\ $0.1997$). (b) Perplexity follows $N^{-0.407}$ ($R^2=0.878$) as 0.5B brevity collapse ($\text{Len}=1.44\text{w}$) disappears above 1.5B. (c) Neural$-$Length AUROC margin flips from $-0.007$ at 0.5B to $+0.072$--$+0.099$ at 1.5B--7B.}
 \label{fig:scaling_phase}
 \end{figure*}
 
-\subsection{Quota Relaxation at 135M}
-Consistent with Yi et al.~\shortcite{yi2025escaping}, static selectors under rigid quotas push small generators toward surface shortcuts, whereas mixing human data keeps training stable~\cite{gerstgrasser2024model}. Dropping the forced $N_{\text{train}}=25$ quota at 135M---sampling 75 prompts per generation and admitting only self-passing drafts ($8.8$ exemplars on average, $11.7\%$ pass rate)---cuts Generation~5 perplexity by $10.9\times$ ($1{,}045 \to 95.4$, below the unconstrained baseline), preserves $2.7$-word responses, and lifts F1 nearly $100\times$ ($0.0002 \to 0.020$), though it still trails Gold Mix.
-
-\subsection{Within-Family Scaling (0.5B $\to$ 7B)}
-\begin{table*}[t]
-\centering
-\small
-\setlength{\tabcolsep}{6pt}
-\renewcommand{\arraystretch}{1.12}
-\resizebox{\textwidth}{!}{%
-\begin{tabular}{llllrc}
-\toprule
-\textbf{Scale (Gen)} & \textbf{Closed-Book SQuAD Query} & \textbf{Gold Answer} & \textbf{Admitted Output} & \textbf{Score $s$} & \textbf{Outcome} \\
-\midrule
-135M (Gen 1) & \emph{What uprising began in 1351?} & the Red Turban Rebellion & \texttt{"The Black Death."} & 0.694 & \fail \\
-135M (Gen 5) & \emph{When did oil start getting priced in the terms of gold?} & In September 1971 & \texttt{"A"} & 0.672 & \fail \\
-\midrule
-\rowcolor{teal!8} 7.0B (Gen 1) & \emph{Complexity theory classifies problems based on what primary attribute?} & difficulty & \texttt{"computational difficulty"} & 0.980 & \pass \\
-\rowcolor{teal!8} 7.0B (Gen 5) & \emph{The university was a founding force behind what conference?} & the Big Ten Conference & \texttt{"Big Ten Conference"} & 0.972 & \pass \\
-\bottomrule
-\end{tabular}%
-}
-\caption{\textbf{Qualitative Admitted Outputs Across Scales (Seed 41).} At 135M, Bicameral-LM admits factual errors at Gen~1 and collapses to the single-token shortcut \texttt{"A"} by Gen~5, whereas 7.0B sustains accurate entity spans through Gen~5.}
-\label{tab:qualitative_examples}
-\end{table*}
-To separate parameter count from model-family effects, we evaluate \texttt{Qwen2.5-Instruct}~\cite{yang2024qwen25} across four scales (\texttt{0.5B}, \texttt{1.5B}, \texttt{3B}, \texttt{7B}) at split depth $L/2$ using 4-bit QLoRA on a shared 500-item SQuAD Vault split over 3 seeds (hyperparameters and SHA-256 details in Appendix~D). Because each scale mines calibration negatives from its own outputs, length-only AUROC varies slightly across scales (Fig.~\ref{fig:scaling_phase}c). Table~\ref{tab:7b_scaleup} and Figure~\ref{fig:scaling_phase} reveal three scaling behaviors:
-\begin{itemize}
-    \item \textbf{Phase Transition ($0.66\text{B}\text{--}0.82\text{B}$):} At \texttt{0.5B}, length-based AUROC outperforms the neural auditor and induces brevity short-cutting ($1.44$w). At $\ge 1.5\text{B}$, semantic auditing takes over ($\Delta_{\text{AUROC}} > 0$): neural AUROC surpasses the length-based rule at $N_{\text{crit}} = 0.66\text{B} \pm 0.13\text{B}$, F1-lift crosses at $0.82\text{B} \pm 0.07\text{B}$ ($p \le 0.014$), and average response length recovers to $5.65\text{w}$ ($p = 0.002$).
-    \item \textbf{Power-Law Scaling:} From \texttt{0.5B} to \texttt{7B}, Generation~5 Bicameral-LM follows $\text{F1} \propto N^{+0.567}$ ($+48.1\%$ per doubling of $N$, $R^2=0.929$) and $\text{PPL} \propto N^{-0.407}$ ($-24.6\%$ per doubling, $R^2=0.878$), matching 50\% Gold Mix at \texttt{7B}.
-    \item \textbf{7B Parity and Probe Variance:} At \texttt{7.0B}, Length Control ($\le 6$w) also achieves strong SQuAD short-span F1, but Bicameral-LM maintains lower perplexity ($18.4$ vs.\ $23.5$) without imposing a hard word limit. Single-token \texttt{"A"} is rejected in some runs across \texttt{1.5B}--\texttt{3B} (benchmark vs.\ Stage~1: \texttt{1.5B} $0.50$ vs.\ $0.74$; \texttt{SmolLM2-1.7B} Stage~1 $0.94$; \texttt{3B} $0.76$ vs.\ $0.16$) before the auditor reliably rejects it at \texttt{7B} ($s = 0.035$; see Table~\ref{tab:qualitative_examples} for qualitative examples).
-\end{itemize}
-
 \begin{table}[t]
 \centering
-\renewcommand{\arraystretch}{1.02}
+\renewcommand{\arraystretch}{0.92}
 \resizebox{\columnwidth}{!}{%
 \begin{tabular}{lrrrr}
 \toprule
@@ -376,12 +346,62 @@ To separate parameter count from model-family effects, we evaluate \texttt{Qwen2
 }
 \caption{\textbf{Within-Family \texttt{Qwen2.5} Scaling (0.5B $\to$ 7B, Gen 5).} $\Delta_{\text{AUROC}}$ (Neural$-$Length) flips positive above 0.5B; 7B blocks \texttt{"A"} ($s=0.0351$) and keeps lower PPL than Length Control ($18.44$ vs.\ $23.51$). Full 0.5B--3B Gold Mix and 7B 7-arm rows appear in Fig.~\ref{fig:scaling_phase} and the Supplementary Appendix.}
 \label{tab:7b_scaleup}
+\vspace{-4pt}
 \end{table}
 
+\begin{table*}[t]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{4.5pt}
+\renewcommand{\arraystretch}{0.90}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{lll}
+\toprule
+\textbf{Ablation (Appendix)} & \textbf{Setting (3 Seeds, Gen 5)} & \textbf{Headline Result vs.\ Control} \\
+\midrule
+Clean \texttt{GSM8K} (App.~F) & \texttt{Qwen2.5-\{0.5B,7B\}} ($192$ tok.) & Length Ctrl: $0\%$ pass; PPL: $2.76$ vs.\ $3.32$ (\texttt{0.5B}), $3.75$ vs.\ $4.97$ (\texttt{7B}) \\
+Re-Calibration (App.~G) & \texttt{Qwen2.5-0.5B} SQuAD & Pass rate $64.6\%\to 5.6\%$; F1 $0.0448$ vs.\ $0.0396$ (PPL $71.61$) \\
+Cross-Family (App.~H) & \texttt{Qwen3-0.6B}, \texttt{OLMo-2-1B}, \texttt{Llama-3.2} & \texttt{1B}: $2.2$--$2.4$w; \texttt{Llama-3.2-3B}: $5.49$w, F1 $0.1265$ vs.\ $0.0923$ ($+37.1\%$) \\
+No-Firewall (App.~I) & \texttt{Qwen2.5-\{0.5B,1.5B\}} shared LoRA & \texttt{1.5B}: Gen~0 $245.9$; Gen~5 $2{,}192$ PPL ($81.6\times$), F1 $3.0$--$5.7\times\downarrow$ \\
+Correctness Eval (App.~J) & Gen~0 SQuAD (\texttt{0.5B}--\texttt{7B}, $n=200$) & Spearman $\rho$: $-0.0984$ (\texttt{0.5B}) $\to$ $+0.0569$--$+0.1007$ (\texttt{1.5B}--\texttt{7B}) \\
+Len-Match \& $h_{L/2}$ (App.~K) & \texttt{7B}/\texttt{3B} len-match; \texttt{0.5B}--\texttt{7B} probe & Len-match AUROC: $0.483$/$0.428$; $h_{L/2}$ $\text{F1}>0$: $0.532\to 0.679$ \\
+Larger Buffer (App.~L) & \texttt{Qwen2.5-0.5B} ($N_{\text{train}}=100$) & Baseline $486.6$ PPL vs.\ Bicameral $300.5$ PPL ($42.5\%$ pass surge) \\
+\bottomrule
+\end{tabular}%
+}
+\caption{\textbf{Summary of Supplementary Robustness \& Ablation Studies (Appendices~F--L).} Full per-seed tables and plots appear in the Supplementary Appendix.}
+\label{tab:robustness_summary}
+\vspace{-8pt}
+\end{table*}
+
+\subsection{Quota Relaxation at 135M}
+Consistent with Yi et al.~\shortcite{yi2025escaping}, static selectors under rigid quotas push small generators toward surface shortcuts, whereas mixing human data keeps training stable~\cite{gerstgrasser2024model}. Dropping the forced $N_{\text{train}}=25$ quota at 135M---sampling 75 prompts per generation and admitting only self-passing drafts ($8.8$ exemplars, $11.7\%$ pass rate)---cuts Generation~5 perplexity by $10.9\times$ ($1{,}045 \to 95.4$, below baseline), preserves $2.7$-word responses, and lifts F1 nearly $100\times$ ($0.0002 \to 0.020$), though it still trails Gold Mix.
+
+\subsection{Within-Family Scaling (0.5B $\to$ 7B)}
+To separate parameter count from model-family effects, we evaluate \texttt{Qwen2.5-Instruct}~\cite{yang2024qwen25} across four scales (\texttt{0.5B}, \texttt{1.5B}, \texttt{3B}, \texttt{7B}) at split depth $L/2$ using 4-bit QLoRA on a shared 500-item SQuAD Vault split over 3 seeds (hyperparameters, prompt templates, and SHA-256 details in Appendix~D). Because each scale mines calibration negatives from its own outputs, length-only AUROC varies slightly across scales (Fig.~\ref{fig:scaling_phase}c). Table~\ref{tab:7b_scaleup} and Figure~\ref{fig:scaling_phase} reveal three behaviors:
+\begin{itemize}
+    \item \textbf{Phase Transition ($0.66\text{B}\text{--}0.82\text{B}$):} At \texttt{0.5B}, length-based AUROC outperforms the neural auditor and induces brevity short-cutting. At $\ge 1.5\text{B}$, semantic auditing takes over ($\Delta_{\text{AUROC}} > 0$): neural AUROC crosses at $N_{\text{crit}} = 0.66\text{B} \pm 0.13\text{B}$, F1-lift crosses at $0.82\text{B} \pm 0.07\text{B}$ ($p \le 0.014$), and mean length recovers to $5.65\text{w}$ ($p = 0.002$).
+    \item \textbf{Empirical Power-Law Trend:} Across \texttt{0.5B}--\texttt{7B}, Generation~5 Bicameral-LM follows an empirical log-log trend ($\text{F1} \propto N^{+0.567}$, $\text{PPL} \propto N^{-0.407}$) and matches 50\% Gold Mix at \texttt{7B}. (We treat this 4-scale fit over $\sim 1.1$ decades as an empirical trend rather than a universal scaling law.)
+    \item \textbf{7B Parity and Probe Variance:} At \texttt{7.0B}, Length Control ($\le 6$w) achieves competitive short-span F1, but Bicameral-LM maintains lower perplexity without a hard word limit. Single-token \texttt{"A"} rejection remains variable across \texttt{1.5B}--\texttt{3B} (e.g., \texttt{SmolLM2-1.7B} Stage~1 score $0.94$) before reliably blocking it at \texttt{7B} (Appendix~E).
+\end{itemize}
+
+\subsection{Robustness and Supplementary Ablations}
+Table~\ref{tab:robustness_summary} summarizes seven ablations (Appendices~F--L). Together, they cleanly disentangle \textbf{three distinct failure modes} in recursive self-training:
+
+\vspace{2pt}
+\noindent\fcolorbox{black!30}{black!3}{\parbox{\dimexpr\columnwidth-2\fboxsep-2\fboxrule\relax}{\footnotesize
+\textbf{Three-Way Failure Taxonomy.}\\[1.5pt]
+\textbf{(1) Data-Distribution Collapse} \emph{(No Judge)}: healthy at Gen~0; degrades via tail pruning and error compounding.\\[1pt]
+\textbf{(2) Gradient Interference} \emph{(No Firewall)}: crashes instantly at Gen~0 as classification gradients overwrite LM weights.\\[1pt]
+\textbf{(3) Goodhart Proxy Hacking} \emph{(Firewalled, Unmatched Cal.)}: survives Gen~0, then exploits brevity shortcuts even at larger buffers.}}
+\vspace{2pt}
+
+\noindent On \texttt{Qwen2.5}, $h_{L/2}$ semantic separability rises monotonically, yet unmatched calibration falls to chance on length-matched pairs (App.~K).
+
 \section{Limitations, Conclusion, and Use of AI}
-\paragraph{Limitations.} We assess models with $N_{\text{train}}=25$ and $G=5$ generations on closed-book SQuAD using a frozen auditor ($N=5$ and $N=3$ seeds for 135M and 0.5B--7B, respectively). For $N < N_{\text{crit}}$ and $N > N_{\text{crit}}$, proxy and semantic audits are used, respectively. Both the power-law slope ($+0.567$) and $N_{\text{crit}}$ range ($0.66\text{B}\text{--}0.82\text{B}$) depend on this experimental design and may differ for larger $N_{\text{train}}$ or open-book scenarios~\cite{zhao2025bias}. As shown in Appendices~F--J, Length Control fails ($0\%$ pass) on \texttt{GSM8K}; however, \texttt{Bicameral-LM} constrains Gen~5 PPL at both \texttt{0.5B} ($2.76$ vs.\ $3.32$, $8.7\%$ pass) and \texttt{7B} ($3.75$ vs.\ $4.97$, $19.0\%$ pass) while maintaining model accuracy. Moreover, re-calibrating at \texttt{0.5B} curbs pass-rate attacks ($64.6\% \to 5.6\%$). Testing across model families (\texttt{Qwen3-0.6B}, \texttt{OLMo-2-1B}, and \texttt{Llama-3.2-1B}) shows that each has its own $N_{\text{crit}}$, removing the callosal barrier reduces Gen~5 F1 by $2.2\times$--$4.0\times$ ($0.0111$--$0.0184$), and Gen~0 Chamber~2--F1 correlation turns positive beyond $N_{\text{crit}}$.
-\paragraph{Conclusion.} Separating generator and critic gradients does not prevent models from failing self-training when model capacity sits below the auditor's semantic floor. Models with capacity $\le 0.5\text{B}$ bypass the tail and engage in targeted short-answer attacks. To avoid self-training failure, practitioners can relax selection requirements, perform external-context verification, or scale past the semantic audit $N_{\text{crit}}$ ($\ge 1.5\text{B}$).
-\paragraph{Use of AI.} \textbf{Gemini Hydrogen} and \textbf{Neon} were used to assist with writing and debugging code for experiments and analysis as well as for LaTeX formatting and minor editing of author-written text. We did not use generative AI to draft paper prose or generate any data. All code was checked by the authors, tested via 12 unit tests and gradient-isolation checks, and run to produce all results; all statistics, table entries, and figures were cross-validated against raw CSV/JSON logs and SHA-256 data splits. Additionally, \texttt{SmolLM-\allowbreak 135M-\allowbreak Instruct}, \texttt{SmolLM2-\allowbreak 1.7B-\allowbreak Instruct}, \texttt{Qwen2.5-\allowbreak Instruct} (\texttt{0.5B}--\texttt{7B}), \texttt{Qwen3-\allowbreak 0.6B}, \texttt{OLMo-2-\allowbreak 0425-\allowbreak 1B-\allowbreak Instruct}, and \texttt{Llama-3.2-\allowbreak 1B-\allowbreak Instruct} were evaluated as experimental subjects of this study (Section~3 and Appendices~D--J).
+\paragraph{Limitations.} We test under closed-book SQuAD ($N=5$ seeds at 135M, $N=3$ at \texttt{0.5B}--\texttt{7B}). Both the empirical log-log trend and $N_{\text{crit}}$ range ($0.66\text{B}$--$0.82\text{B}$) depend on this protocol~\cite{zhao2025bias}. Crucially, our length-matched test (Appendix~K) shows standard unmatched calibration drops to chance even though $h_{L/2}$ encodes semantic correctness across scale, motivating length-matched negative mining.
+\paragraph{Conclusion.} Separating generator and critic gradients prevents catastrophic interference both below and above $N_{\text{crit}}$, giving two-model gradient safety at one-model cost. Still, isolation alone cannot stop Goodhart hacking under unmatched calibration and tight quotas; practitioners should add length-matched negatives, quota relaxation, external-context checks, or scale past $N_{\text{crit}}$.
+\paragraph{Use of AI.} \textbf{Gemini Hydrogen} and \textbf{Neon} were used to assist with writing and debugging code for experiments and analysis as well as for LaTeX formatting and minor editing of author-written text. We did not use generative AI to draft paper prose or generate any data. All code was checked by the authors, tested via 12 unit tests and gradient-isolation checks, and run to produce all results; all statistics, table entries, and figures were cross-validated against raw CSV/JSON logs and SHA-256 data splits. Additionally, \texttt{SmolLM-\allowbreak 135M-\allowbreak Instruct}, \texttt{SmolLM2-\allowbreak 1.7B-\allowbreak Instruct}, \texttt{Qwen2.5-\allowbreak Instruct} (\texttt{0.5B}--\texttt{7B}), \texttt{Qwen3-\allowbreak 0.6B}, \texttt{OLMo-2-\allowbreak 0425-\allowbreak 1B-\allowbreak Instruct}, and \texttt{Llama-3.2-\allowbreak \{1B,3B\}-\allowbreak Instruct} were evaluated as experimental subjects of this study (Section~3 and Appendices~D--L).
 
 \clearpage
 

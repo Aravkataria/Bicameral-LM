@@ -107,6 +107,9 @@ def package_appendix_overleaf(output_path: str | None = None) -> str:
         "scripts/kaggle_no_firewall_ablation.py",
         "scripts/kaggle_clean_gsm8k.py",
         "scripts/kaggle_chamber2_correctness_eval.py",
+        "scripts/kaggle_length_matched_and_probe.py",
+        "scripts/kaggle_no_firewall_above_ncrit.py",
+        "scripts/kaggle_larger_buffer_check.py",
         "scripts/plot_reviewer_ablations.py",
         "results/rigorous_500vault_multiseed_results.csv",
         "results/paired_seed_level_statistics.json",
@@ -138,6 +141,10 @@ def package_appendix_overleaf(output_path: str | None = None) -> str:
         "results_gen/clean_gsm8k_calib_7b.json",
         "results_gen/chamber2_correctness_summary.csv",
         "results_gen/chamber2_correctness_per_item.csv",
+        "results_gen/length_matched_and_probe_summary.json",
+        "results_gen/length_matched_and_probe_results.csv",
+        "results_gen/no_firewall_above_ncrit_results.csv",
+        "results_gen/larger_buffer_N100_05b.csv",
     ]
 
     with zipfile.ZipFile(output_path, "w", zipfile.ZIP_DEFLATED) as zf:
@@ -285,6 +292,9 @@ def package_supplementary_zip(output_path: str | None = None) -> str:
         "scripts/kaggle_no_firewall_ablation.py",
         "scripts/kaggle_clean_gsm8k.py",
         "scripts/kaggle_chamber2_correctness_eval.py",
+        "scripts/kaggle_length_matched_and_probe.py",
+        "scripts/kaggle_no_firewall_above_ncrit.py",
+        "scripts/kaggle_larger_buffer_check.py",
         "scripts/plot_reviewer_ablations.py",
         "tests/__init__.py",
         "tests/test_bicameral_architecture.py",
@@ -323,6 +333,10 @@ def package_supplementary_zip(output_path: str | None = None) -> str:
         "results_gen/clean_gsm8k_calib_7b.json",
         "results_gen/chamber2_correctness_summary.csv",
         "results_gen/chamber2_correctness_per_item.csv",
+        "results_gen/length_matched_and_probe_summary.json",
+        "results_gen/length_matched_and_probe_results.csv",
+        "results_gen/no_firewall_above_ncrit_results.csv",
+        "results_gen/larger_buffer_N100_05b.csv",
     ]
 
     with zipfile.ZipFile(output_path, "w", zipfile.ZIP_DEFLATED) as zf:

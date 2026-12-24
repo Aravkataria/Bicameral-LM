@@ -111,29 +111,42 @@ def main():
     ax.grid(axis="y", linestyle=":", alpha=0.4)
 
     # ------------------------------------------------------------------
-    # Panel (c): Cross-Family Syntactic "A" Probe vs Threshold tau=0.55
+    # Panel (c): Cross-Family Boundary & 3B Flip (SQuAD Gen 5 F1 & Len)
     # ------------------------------------------------------------------
     ax = axes[2]
-    models_c = ["Qwen3-0.6B\n(0.6B)", "OLMo-2-1B\n(1.0B)", "Llama-3.2-1B\n(1.24B)", "Qwen2.5-7B\n(Ref.)"]
-    scores_c = [
-        cal_cf["Qwen3-0.6B"]["probe_A_mean"],
-        cal_cf["OLMo-2-1B"]["probe_A_mean"],
-        cal_cf["Llama-3.2-1B"]["probe_A_mean"],
-        0.0351,  # Paper Table 4 reference
+    df_cf = pd.read_csv(os.path.join(RES_DIR, "cross_family_boundary_results.csv"))
+    g5_cf = df_cf[df_cf["generation"] == 5]
+    cf_models = [
+        ("Qwen3-0.6B", "Qwen3\n0.6B"),
+        ("OLMo-2-1B", "OLMo-2\n1.0B"),
+        ("Llama-3.2-1B", "Llama-3.2\n1.24B"),
+        ("Llama-3.2-3B", "Llama-3.2\n3.21B"),
     ]
-    colors_c = ["#d95f02", "#e6ab02", "#d95f02", "#008080"]
-    xc = np.arange(len(models_c))
-    bars_c = ax.bar(xc, scores_c, 0.52, color=colors_c, alpha=0.9)
-    ax.axhline(0.55, color="black", linestyle="--", linewidth=1.2, label=r"Admission $\tau = 0.55$")
-    for bar, val in zip(bars_c, scores_c):
-        ax.text(bar.get_x() + bar.get_width() / 2, val + 0.025, f"{val:.3f}",
-                ha="center", va="bottom", fontsize=8.0, fontweight="bold")
+    base_means, base_stds, bic_means, bic_stds, bic_lens = [], [], [], [], []
+    for m_key, _ in cf_models:
+        b_sub = g5_cf[(g5_cf["model"] == m_key) & (g5_cf["arm"] == "Baseline_Unconstrained")]
+        t_sub = g5_cf[(g5_cf["model"] == m_key) & (g5_cf["arm"] == "True_Bicameral_LM")]
+        base_means.append(b_sub["f1"].mean())
+        base_stds.append(b_sub["f1"].std())
+        bic_means.append(t_sub["f1"].mean())
+        bic_stds.append(t_sub["f1"].std())
+        bic_lens.append(t_sub["mean_length"].mean())
+
+    xc = np.arange(len(cf_models))
+    w_c = 0.34
+    bars_cb = ax.bar(xc - w_c / 2, base_means, w_c, yerr=base_stds, capsize=3,
+                     label="Baseline", color="#9aa5b1", alpha=0.9)
+    bars_ct = ax.bar(xc + w_c / 2, bic_means, w_c, yerr=bic_stds, capsize=3,
+                     label="Bicameral-LM", color="#008080", alpha=0.9)
+    for bar, val, err, ln in zip(bars_ct, bic_means, bic_stds, bic_lens):
+        ax.text(bar.get_x() + bar.get_width() / 2, val + err + 0.004,
+                f"{val:.3f}\n({ln:.1f}w)", ha="center", va="bottom", fontsize=6.8, fontweight="bold")
     ax.set_xticks(xc)
-    ax.set_xticklabels(models_c)
-    ax.set_ylim(0, 1.12)
-    ax.set_ylabel('Chamber 2 Score on "A"')
-    ax.set_title('(c) Cross-Family "A" Probe Acceptance')
-    ax.legend(frameon=False, loc="upper right")
+    ax.set_xticklabels([lbl for _, lbl in cf_models])
+    ax.set_ylim(0, 0.165)
+    ax.set_ylabel("Gen 5 Vault Token F1")
+    ax.set_title("(c) Cross-Family Check (0.6B–3.21B)")
+    ax.legend(frameon=False, loc="upper left")
     ax.grid(axis="y", linestyle=":", alpha=0.4)
 
     plt.tight_layout(pad=1.2)

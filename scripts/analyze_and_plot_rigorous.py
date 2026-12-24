@@ -20,7 +20,10 @@ import numpy as np
 import pandas as pd
 from scipy import stats
 import matplotlib.pyplot as plt
-import seaborn as sns
+try:
+    import seaborn as sns
+except ImportError:
+    sns = None
 
 PROJECT_ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), ".."))
 RESULTS_DIR = os.path.join(PROJECT_ROOT, "results")
@@ -477,13 +480,13 @@ def plot_master_horizontal_banner(df: pd.DataFrame):
     ax3.yaxis.grid(True, linestyle="--", alpha=0.25)
     ax3.xaxis.grid(False)
 
-    # Unified Global Legend across top of banner
+    # Unified Global Legend across top of banner (2 rows, larger readable font)
     handles, labels = ax0.get_legend_handles_labels()
-    fig.legend(handles, labels, loc="upper center", bbox_to_anchor=(0.5, 0.93),
-               ncol=7, frameon=True, facecolor="#ffffff", framealpha=0.96,
-               edgecolor="#b0b0b0", fontsize=8.8, handlelength=2.4, columnspacing=1.0)
+    fig.legend(handles, labels, loc="upper center", bbox_to_anchor=(0.5, 0.97),
+               ncol=4, frameon=True, facecolor="#ffffff", framealpha=0.96,
+               edgecolor="#b0b0b0", fontsize=11.0, handlelength=2.4, columnspacing=1.4)
 
-    plt.tight_layout(rect=[0.01, 0.01, 0.99, 0.79])
+    plt.tight_layout(rect=[0.01, 0.01, 0.99, 0.78])
     safe_savefig(fig, os.path.join(FIGURES_IMG_DIR, "fig1_master_multiseed_horizontal.png"))
     safe_savefig(fig, os.path.join(FIGURES_PDF_DIR, "fig1_master_multiseed_horizontal.pdf"))
     plt.close(fig)

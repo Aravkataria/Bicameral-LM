@@ -22,5 +22,13 @@
     "probe_A_mean": 0.9048,
     "probe_The_mean": 0.9014,
     "probe_Unknown_mean": 0.908
+  },
+  "Llama-3.2-3B": {
+    "neural_auroc": 0.9942,
+    "length_only_auroc": 0.9755,
+    "delta_auroc": 0.0187,
+    "probe_A_mean": 0.9921,
+    "probe_The_mean": 0.9912,
+    "probe_Unknown_mean": 0.9924
   }
 }

@@ -1,0 +1,60 @@
+{
+  "length_matched": {
+    "Qwen2.5-7B": {
+      "std_neural_auroc": 0.9969,
+      "std_length_auroc": 0.981,
+      "lm_neural_auroc": 0.4825,
+      "lm_length_auroc": 0.5,
+      "lm_pos_mean_p": 0.8576,
+      "lm_neg_mean_p": 0.8673,
+      "n_eval_pairs": 400
+    },
+    "Llama-3.2-3B": {
+      "std_neural_auroc": 0.9883,
+      "std_length_auroc": 0.9713,
+      "lm_neural_auroc": 0.4281,
+      "lm_length_auroc": 0.5,
+      "lm_pos_mean_p": 0.8615,
+      "lm_neg_mean_p": 0.9019,
+      "n_eval_pairs": 400
+    }
+  },
+  "mid_layer_probe": {
+    "Qwen2.5-0.5B": {
+      "gen0_mean_f1": 0.0531,
+      "gen0_mean_len": 19.45,
+      "probe_auroc_f1_gt0": 0.5316,
+      "probe_auroc_f1_ge03": 0.8513,
+      "probe_auroc_is_short": 0.9171,
+      "n_f1_gt0": 71,
+      "n_f1_ge03": 5
+    },
+    "Qwen2.5-1.5B": {
+      "gen0_mean_f1": 0.0527,
+      "gen0_mean_len": 18.45,
+      "probe_auroc_f1_gt0": 0.6033,
+      "probe_auroc_f1_ge03": 0.5,
+      "probe_auroc_is_short": 0.8829,
+      "n_f1_gt0": 70,
+      "n_f1_ge03": 4
+    },
+    "Qwen2.5-3B": {
+      "gen0_mean_f1": 0.0715,
+      "gen0_mean_len": 19.02,
+      "probe_auroc_f1_gt0": 0.6308,
+      "probe_auroc_f1_ge03": 0.8915,
+      "probe_auroc_is_short": 0.8806,
+      "n_f1_gt0": 89,
+      "n_f1_ge03": 8
+    },
+    "Qwen2.5-7B": {
+      "gen0_mean_f1": 0.0801,
+      "gen0_mean_len": 18.41,
+      "probe_auroc_f1_gt0": 0.6791,
+      "probe_auroc_f1_ge03": 0.8099,
+      "probe_auroc_is_short": 0.855,
+      "n_f1_gt0": 83,
+      "n_f1_ge03": 13
+    }
+  }
+}

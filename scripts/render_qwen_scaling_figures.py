@@ -163,7 +163,7 @@ def render_fig10_scaling_law(records, calib):
     ax.spines["right"].set_visible(False)
     ax.legend(frameon=True, facecolor="#FFFFFF", edgecolor="#E2E8F0", fontsize=7.8, loc="upper left")
 
-    fig.suptitle("Within-Family Scaling Law (Qwen2.5: 0.5B $\\rightarrow$ 1.5B $\\rightarrow$ 3B $\\rightarrow$ 7B, 3 Seeds)",
+    fig.suptitle("Within-Family Empirical Power-Law Trend (Qwen2.5: 0.5B $\\rightarrow$ 1.5B $\\rightarrow$ 3B $\\rightarrow$ 7B, 3 Seeds)",
                  fontsize=12.0, fontweight="bold", color="#0F172A", y=1.01)
     fig.tight_layout()
 
@@ -204,17 +204,17 @@ def render_fig11_trajectories(records):
         ax.spines["top"].set_visible(False)
         ax.spines["right"].set_visible(False)
 
-    axes[1, 0].set_xlabel("Self-Training Generation", fontsize=9.5, fontweight="semibold")
-    axes[1, 1].set_xlabel("Self-Training Generation", fontsize=9.5, fontweight="semibold")
-    axes[0, 0].set_ylabel("Vault F1 ($\\uparrow$ better)", fontsize=9.5, fontweight="semibold")
-    axes[1, 0].set_ylabel("Vault F1 ($\\uparrow$ better)", fontsize=9.5, fontweight="semibold")
+    axes[1, 0].set_xlabel("Self-Training Generation", fontsize=10.5, fontweight="bold")
+    axes[1, 1].set_xlabel("Self-Training Generation", fontsize=10.5, fontweight="bold")
+    axes[0, 0].set_ylabel("Vault F1 ($\\uparrow$ better)", fontsize=10.8, fontweight="bold", labelpad=6)
+    axes[1, 0].set_ylabel("Vault F1 ($\\uparrow$ better)", fontsize=10.8, fontweight="bold", labelpad=6)
 
     handles, labels = axes_flat[0].get_legend_handles_labels()
     fig.legend(handles, labels, loc="upper center", bbox_to_anchor=(0.5, 0.965), ncol=3,
-               frameon=True, facecolor="#FFFFFF", edgecolor="#CBD5E1", fontsize=9.2)
+               frameon=True, facecolor="#FFFFFF", edgecolor="#CBD5E1", fontsize=9.8)
     fig.suptitle("Generation-by-Generation Factual Retention Across Qwen2.5 Scales (Mean $\\pm$ 1 SD, 3 Seeds)",
                  fontsize=12.0, fontweight="bold", color="#0F172A", y=1.01)
-    fig.tight_layout(rect=[0, 0, 1, 0.92])
+    fig.tight_layout(rect=[0.02, 0, 1, 0.91])
 
     for out_dir, ext in [(PDF_DIR, "pdf"), (IMG_DIR, "png")]:
         os.makedirs(out_dir, exist_ok=True)
