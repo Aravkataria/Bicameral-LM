@@ -1,0 +1,50 @@
+{
+  "model": "Qwen2.5-0.5B",
+  "model_id": "Qwen/Qwen2.5-0.5B-Instruct",
+  "n_train": 25,
+  "tau": 0.55,
+  "calib_metrics": {
+    "Bicameral_Unmatched": {
+      "lm_val_neural_auroc": 0.467,
+      "lm_val_length_auroc": 0.4999,
+      "std_val_neural_auroc": 0.9975,
+      "std_val_length_auroc": 0.9993,
+      "probe_A_mean": 0.9845,
+      "probe_A_pass_rate": 1.0
+    },
+    "Bicameral_LengthMatched": {
+      "lm_val_neural_auroc": 0.548,
+      "lm_val_length_auroc": 0.4999,
+      "std_val_neural_auroc": 0.3743,
+      "std_val_length_auroc": 0.9993,
+      "probe_A_mean": 0.5586,
+      "probe_A_pass_rate": 0.6
+    }
+  },
+  "gen5": {
+    "Baseline_Unconstrained": {
+      "f1_mean": 0.0457,
+      "f1_sd": 0.0051,
+      "ppl_mean": 221.52,
+      "ppl_sd": 147.95,
+      "len_mean": 19.23,
+      "pass_mean": 1.0
+    },
+    "Bicameral_Unmatched": {
+      "f1_mean": 0.0469,
+      "f1_sd": 0.0014,
+      "ppl_mean": 92.92,
+      "ppl_sd": 15.27,
+      "len_mean": 18.65,
+      "pass_mean": 0.328
+    },
+    "Bicameral_LengthMatched": {
+      "f1_mean": 0.0468,
+      "f1_sd": 0.0072,
+      "ppl_mean": 231.08,
+      "ppl_sd": 105.92,
+      "len_mean": 19.18,
+      "pass_mean": 0.5828
+    }
+  }
+}

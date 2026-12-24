@@ -110,6 +110,8 @@ def package_appendix_overleaf(output_path: str | None = None) -> str:
         "scripts/kaggle_length_matched_and_probe.py",
         "scripts/kaggle_no_firewall_above_ncrit.py",
         "scripts/kaggle_larger_buffer_check.py",
+        "scripts/kaggle_length_matched_recursive.py",
+        "scripts/kaggle_length_matched_recursive_fast.py",
         "scripts/plot_reviewer_ablations.py",
         "results/rigorous_500vault_multiseed_results.csv",
         "results/paired_seed_level_statistics.json",
@@ -145,6 +147,10 @@ def package_appendix_overleaf(output_path: str | None = None) -> str:
         "results_gen/length_matched_and_probe_results.csv",
         "results_gen/no_firewall_above_ncrit_results.csv",
         "results_gen/larger_buffer_N100_05b.csv",
+        "results_gen/length_matched_recursive_05b.csv",
+        "results_gen/length_matched_recursive_05b_summary.json",
+        "results_gen/length_matched_recursive_7b.csv",
+        "results_gen/length_matched_recursive_7b_summary.json",
     ]
 
     with zipfile.ZipFile(output_path, "w", zipfile.ZIP_DEFLATED) as zf:
@@ -295,6 +301,8 @@ def package_supplementary_zip(output_path: str | None = None) -> str:
         "scripts/kaggle_length_matched_and_probe.py",
         "scripts/kaggle_no_firewall_above_ncrit.py",
         "scripts/kaggle_larger_buffer_check.py",
+        "scripts/kaggle_length_matched_recursive.py",
+        "scripts/kaggle_length_matched_recursive_fast.py",
         "scripts/plot_reviewer_ablations.py",
         "tests/__init__.py",
         "tests/test_bicameral_architecture.py",
@@ -337,6 +345,10 @@ def package_supplementary_zip(output_path: str | None = None) -> str:
         "results_gen/length_matched_and_probe_results.csv",
         "results_gen/no_firewall_above_ncrit_results.csv",
         "results_gen/larger_buffer_N100_05b.csv",
+        "results_gen/length_matched_recursive_05b.csv",
+        "results_gen/length_matched_recursive_05b_summary.json",
+        "results_gen/length_matched_recursive_7b.csv",
+        "results_gen/length_matched_recursive_7b_summary.json",
     ]
 
     with zipfile.ZipFile(output_path, "w", zipfile.ZIP_DEFLATED) as zf:

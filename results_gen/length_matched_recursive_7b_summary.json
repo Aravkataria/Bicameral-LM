@@ -1,0 +1,42 @@
+{
+  "model": "Qwen2.5-7B",
+  "model_id": "Qwen/Qwen2.5-7B-Instruct",
+  "n_train": 25,
+  "tau": 0.55,
+  "calib_metrics": {
+    "Bicameral_Unmatched": {
+      "lm_val_neural_auroc": 0.4654,
+      "lm_val_length_auroc": 0.4999,
+      "std_val_neural_auroc": 0.9961,
+      "std_val_length_auroc": 0.9917,
+      "probe_A_mean": 0.9607,
+      "probe_A_pass_rate": 0.95
+    },
+    "Bicameral_LengthMatched": {
+      "lm_val_neural_auroc": 0.6854,
+      "lm_val_length_auroc": 0.4999,
+      "std_val_neural_auroc": 0.4521,
+      "std_val_length_auroc": 0.9917,
+      "probe_A_mean": 0.4955,
+      "probe_A_pass_rate": 0.15
+    }
+  },
+  "gen5": {
+    "Bicameral_Unmatched": {
+      "f1_mean": 0.0984,
+      "f1_sd": 0.0067,
+      "ppl_mean": 36.67,
+      "ppl_sd": 3.87,
+      "len_mean": 16.41,
+      "pass_mean": 0.088
+    },
+    "Bicameral_LengthMatched": {
+      "f1_mean": 0.0786,
+      "f1_sd": 0.0025,
+      "ppl_mean": 62.86,
+      "ppl_sd": 13.19,
+      "len_mean": 17.99,
+      "pass_mean": 0.7812
+    }
+  }
+}

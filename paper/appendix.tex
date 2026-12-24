@@ -25,10 +25,15 @@
 
 \newcommand{\sd}[1]{{\scriptsize\color{black!55}$\pm$#1}}
 
+\setlength{\textfloatsep}{7pt plus 2pt minus 2pt}
+\setlength{\floatsep}{7pt plus 2pt minus 2pt}
+\setlength{\intextsep}{6pt plus 2pt minus 2pt}
+\setlength{\abovecaptionskip}{3.5pt}
+\setlength{\belowcaptionskip}{1.5pt}
 \raggedbottom
 \makeatletter
-\setlength{\@fptop}{6pt}
-\setlength{\@fpsep}{14pt}
+\setlength{\@fptop}{4pt}
+\setlength{\@fpsep}{8pt}
 \setlength{\@fpbot}{0pt plus 1fil}
 \makeatother
 
@@ -155,7 +160,7 @@ Gold Mix (50\%) & Distinct-1 & $+0.0764$ & $[0.0496, 0.1031]$ & $3.548$ & $7.934
 
 \section{Legacy Layer-Split Ratio Ablation (Disclosure Note)}
 
-An earlier exploratory depth-split ablation (\texttt{scripts/run\_clean\_ratio\_ablation.py}; \texttt{results/\allowbreak clean\_ratio\_ablation\_benchmark.csv}) tested \textbf{80:20} ($L_{\text{split}}=24$), \textbf{50:50} ($L_{\text{split}}=15$), and \textbf{20:80} ($L_{\text{split}}=6$) on 30-layer SmolLM-135M over Generations 0--3. Because this prototype predates our 500-item Vault harness and carries five caveats---(i) only 40 Vault items in FP16, (ii) unmasked prompt loss, (iii) unnormalized whitespace F1, (iv) a hardcoded Gen~0 \texttt{distinct\_1\_len15} anchor ($0.4893$), and (v) $0.0\%$ pass rates for 80:20/20:80 ($0.42\%$--$0.84\%$ for 50:50) forcing best-effort fallback---we omit its raw tables from the main claims and retain the script/CSV solely for transparency.
+An earlier exploratory depth-split ablation (\texttt{scripts/run\_clean\_ratio\_ablation.py}; \texttt{results/\allowbreak clean\_ratio\_ablation\_benchmark.csv}) tested \textbf{80:20} ($L_{\text{split}}=24$), \textbf{50:50} ($L_{\text{split}}=15$), and \textbf{20:80} ($L_{\text{split}}=6$) on 30-layer SmolLM-135M over Generations 0--3. Because this prototype predates our 500-item Vault harness and carries five caveats---(i) only 40 Vault items in FP16, (ii) unmasked prompt loss, (iii) raw whitespace-split F1 without SQuAD punctuation/article normalization, (iv) a hardcoded Gen~0 \texttt{distinct\_1\_len15} anchor ($0.4893$), and (v) $0.0\%$ pass rates for 80:20/20:80 ($0.42\%$--$0.84\%$ for 50:50) forcing best-effort fallback---we omit its raw tables from the main claims and retain the script/CSV solely for transparency.
 
 \section{Temporal Auditor Score Drift Across Generations}
 
@@ -209,7 +214,7 @@ To enable single-GPU 4-bit replication on Kaggle T4/P100 (16~GB) without duplica
 \FloatBarrier
 \section{Full Qwen2.5 (0.5B--7B) and 135M Mitigation Tables}
 
-Table~\ref{tab:appendix_qwen_all} reports all four \texttt{Qwen2.5} scales across our core arms (0.5B--3B) and all 7 arms at 7.0B (Gen 5, mean $\pm$ SD across 3 seeds; note Oracle Filter at 7B has $n=2$ seeds at Gen 4--5 as Seed 41 stopped at Gen 3), alongside the 135M Dynamic Quota Relaxation mitigation (5 seeds, $n_{\text{train}}=8.8 \pm 1.9$, $11.7\%$ pass rate at Gen 5). Figure~\ref{fig:appendix_qwen_traj} shows the generation-by-generation Vault F1 trajectories across all four \texttt{Qwen2.5} scales.
+Table~\ref{tab:appendix_qwen_all} reports all four \texttt{Qwen2.5} scales across our core arms (0.5B--3B) and all 7 arms at 7.0B (Gen 5, mean $\pm$ SD across 3 seeds; note Oracle Filter at 7B has $n=2$ seeds at Gen 4--5 as Seed 41 stopped at Gen 3), alongside the 135M Dynamic Quota Relaxation mitigation (5 seeds, $n_{\text{train}}=8.8 \pm 1.9$, $11.7\%$ pass rate at Gen 5). Figure~\ref{fig:appendix_qwen_traj} shows the generation-by-generation Vault F1 trajectories across all four \texttt{Qwen2.5} scales, and Table~\ref{tab:appendix_qualitative} illustrates representative admitted outputs at 135M and 7.0B.
 
 \begin{table}[!htbp]
 \centering
@@ -248,7 +253,7 @@ Table~\ref{tab:appendix_qwen_all} reports all four \texttt{Qwen2.5} scales acros
 \end{table}
 
 \begin{center}
-\includegraphics[width=0.70\textwidth]{fig11_qwen_generation_trajectories.pdf}
+\includegraphics[width=0.66\textwidth]{fig11_qwen_generation_trajectories.pdf}
 \captionof{figure}{Generation-by-generation Vault F1 trajectories across \texttt{Qwen2.5} scales (0.5B, 1.5B, 3B, 7B; mean $\pm$ 1 SD, 3 seeds).}
 \label{fig:appendix_qwen_traj}
 \end{center}
@@ -393,12 +398,12 @@ No-Firewall Re-Calibrated (Shared LoRA) & 0 / 5 & 0.0220 / 0.0126\sd{0.0056} & 2
 \end{table}
 
 \begin{center}
-\includegraphics[width=0.94\textwidth]{fig12_reviewer_ablations.pdf}
+\includegraphics[width=0.72\textwidth]{fig12_reviewer_ablations.pdf}
 \captionof{figure}{Summary of supplementary ablations (3 seeds, Gen~5 mean $\pm$ 1 SD): (a) Clean GSM8K reasoning generalization (\texttt{0.5B} vs.\ \texttt{7B}, with Gen~5 PPL in parentheses); (b) Callosal firewall and re-calibration ablations at \texttt{0.5B}; (c) Cross-family SQuAD Gen~5 F1 across \texttt{0.6B}--\texttt{3.21B} (with Gen~5 length in parentheses), showing F1 lift and length recovery at \texttt{Llama-3.2-3B}.}
 \label{fig:appendix_reviewer_ablations}
 \end{center}
 
-\clearpage
+\FloatBarrier
 \section{Chamber 2 Score vs.\ True Semantic Correctness (Gen 0)}
 
 To test whether calibrated Chamber~2 scores correlate with independent task correctness on held-out model generations (without additional self-training), Table~\ref{tab:appendix_correctness_eval} evaluates Gen~0 outputs across \texttt{Qwen2.5-\allowbreak\{0.5B,\allowbreak 1.5B,\allowbreak 3B,\allowbreak 7B\}-\allowbreak Instruct} on SQuAD ($n_{\text{vault}}=200$, $n_{\text{calib}}=300$, seed~42). Consistent with $N_{\text{crit}}$, rank correlation with true Token F1 flips from negative at \texttt{0.5B} ($\rho = -0.0984$, AUROC $0.4071$ for $\text{F1} > 0$) to positive across \texttt{1.5B}--\texttt{7.0B} ($\rho = +0.0569$ to $+0.1007$, reaching $0.7323$ AUROC at \texttt{1.5B} for $\text{F1} \ge 0.3$). Because Chamber~2 is calibrated to separate concise gold spans from verbose Gen~0 drafts rather than regress continuous F1 on unedited multi-word responses, raw Gen~0 AUROC at $\text{F1} > 0$ remains modest ($0.5085$--$0.5607$), and a handful of high-confidence short false positives pull up the $\text{F1}=0$ mean $\bar{p}$ at \texttt{3.0B} and \texttt{7.0B} even as rank ordering ($\rho$) and AUROC turn positive above $N_{\text{crit}}$.
@@ -429,7 +434,7 @@ To disentangle representational capacity from calibration shortcutting, Table~\r
     \item \textbf{Length-Matched Negative Test (\texttt{Qwen2.5-7B}, \texttt{Llama-3.2-3B}):} After standard calibration on unmatched Gen~0 negatives ($0.9969$ / $0.9883$ AUROC; length-only $0.9810$ / $0.9713$), Chamber~2 is evaluated on 400 held-out pairs where each gold span is paired with a wrong answer of matching word count (length-only AUROC $=0.5000$). AUROC drops to near chance (\textbf{$0.4825$} at \texttt{7B}; \textbf{$0.4281$} at \texttt{Llama-3.2-3B}).
     \item \textbf{Middle-Layer ($h_{L/2}$) Linear Probe (\texttt{Qwen2.5} \texttt{0.5B}--\texttt{7B}):} Fitting 5-fold cross-validated L2 logistic probes directly on frozen mean-pooled $h_{L/2}$ states reveals that semantic separability (\texttt{F1}$>0$) increases strictly monotonically across every scale (\textbf{$0.5316 \to 0.6033 \to 0.6308 \to 0.6791$}), while length dominance (\texttt{is\_short}) decreases strictly monotonically (\textbf{$0.9171 \to 0.8829 \to 0.8806 \to 0.8550$}).
 \end{enumerate}
-Together, these two findings isolate the exact mechanism: \emph{backbone representations at $h_{L/2}$ gain substantial semantic signal with scale, but standard unmatched calibration allows the verifier head to take the easier length shortcut rather than reading that semantic subspace}, motivating length-matched negative mining for future work.
+Together, these two findings isolate the exact mechanism: \emph{backbone representations at $h_{L/2}$ gain substantial semantic signal with scale, but standard unmatched calibration allows the verifier head to take the easier length shortcut rather than reading that semantic subspace}, motivating the closed-loop length-matched negative mining experiment in Appendix~M.
 
 \begin{table}[!htbp]
 \centering
@@ -452,7 +457,7 @@ Llama-3.2-3B & 0.9883 (0.9713) & \textbf{0.4281} & -- & -- & -- \\
 \label{tab:appendix_mechanistic}
 \end{table}
 
-\clearpage
+\FloatBarrier
 \section{Larger-Buffer Sanity Check ($N_{\text{train}}=100$ at 0.5B, SQuAD)}
 
 To verify that collapse is not an artifact of the small $N_{\text{train}}=25$ quota, Table~\ref{tab:appendix_larger_buffer} scales the buffer $4\times$ to $N_{\text{train}}=100$ ($500$ admitted examples over $G=5$ generations, 3 seeds $[41,42,43]$) on \texttt{Qwen2.5-0.5B-Instruct}. Increasing buffer size does not prevent collapse: unconstrained \texttt{Baseline} explodes from $42.84 \to 486.61$ PPL ($11.4\times$ Gen~0, F1 $0.0373$), while \texttt{Bicameral-LM} exhibits the same pass-rate surge ($11.1\% \to 42.5\%$) and drifts $7.0\times$ upward in PPL ($42.84 \to 300.48$), though it still slows collapse relative to Baseline ($-38\%$ PPL, $+23.9\%$ F1).
@@ -475,6 +480,39 @@ Baseline Unconstrained & 5 & 0.0373\sd{0.0048} & 486.61\sd{26.01} & 18.64\sd{0.1
 \end{tabular}
 \caption{Larger-buffer ($N_{\text{train}}=100$, $4\times$ larger) SQuAD sanity check at \texttt{Qwen2.5-0.5B} (3 seeds, mean $\pm$ SD).}
 \label{tab:appendix_larger_buffer}
+\end{table}
+
+\section{Length-Matched Negative Mining in the Recursive Loop (0.5B and 7B, SQuAD)}
+
+To directly test whether length-matched negative mining unlocks the latent $h_{L/2}$ semantic signal (Appendix~K) and alters recursive self-training dynamics, Table~\ref{tab:appendix_lm_recursive} compares \texttt{Bicameral\_Unmatched} (standard Gen~0 draft negatives) against \texttt{Bicameral\_LengthMatched} (word-count-matched SQuAD negatives, length-only AUROC $=0.4999$) on identical SQuAD splits ($N_{\text{train}}=25$, $G=5$, $\tau=0.55$, 3 seeds $[41,42,43]$; scripts \texttt{kaggle\_length\_matched\_recursive.py} at \texttt{0.5B} and \texttt{kaggle\_length\_matched\_recursive\_fast.py} at \texttt{7B}). Note that absolute Gen~5 numbers for \texttt{Qwen2.5-7.0B} \texttt{Bicameral\_Unmatched} here ($0.0984$ F1, $36.67$ PPL, $8.8\%$ pass, and Probe~\texttt{"A"} $0.9607$/$95\%$) differ from the main 7B run in Table~\ref{tab:appendix_qwen_all} ($0.1944$ F1, $18.44$ PPL, single treaty query $s=0.0351$) due to this fast ablation's smaller split and calibration budget ($n_{\text{vault}}=300$, $n_{\text{calib}}=400$, \texttt{max\_att\_mult}=8, batched updates) and its 20-question \texttt{"A"} probe battery. To conserve T4 compute, only the matched vs.\ unmatched pair was run at \texttt{7.0B} (see Table~\ref{tab:appendix_qwen_all} for the \texttt{7.0B} unconstrained baseline).
+
+Two findings emerge cleanly:
+\begin{enumerate}
+    \item \textbf{True Semantic Discrimination Scales with Model Size:} Under strict length matching, Chamber~2 AUROC jumps from chance at both scales, yet \textbf{\texttt{7B} gains nearly $3\times$ more semantic signal than \texttt{0.5B}} (\texttt{0.5B}: $0.4670 \to \mathbf{0.5480}$; \texttt{7B}: $0.4654 \to \mathbf{0.6854}$, $+0.2200$, matching its $h_{L/2}$ linear-probe ceiling of $0.6791$ in Table~\ref{tab:appendix_mechanistic}). Single-token \texttt{"A"} hacking drops sharply at both scales, most strongly at \texttt{7B} ($95\% \to \mathbf{15\%}$ pass rate; mean score $0.9607 \to 0.4955$). Meanwhile, \texttt{Std.\ AUROC} drops below $0.50$ ($0.3743$ at \texttt{0.5B}, $0.4521$ at \texttt{7B}) because the unmatched validation set mixes shorter gold spans with longer drafts, so removing the length heuristic reverses that bias.
+    \item \textbf{Threshold Interaction Inside the Recursive Loop:} Removing the brevity shortcut leaves fixed $\tau=0.55$ overly permissive, raising Gen~5 pass rate from $32.8\% \to 58.3\%$ at \texttt{0.5B} and from $8.8\% \to 78.1\%$ at \texttt{7B}. On short-span SQuAD, the unmatched \texttt{7B} auditor therefore achieves lower PPL ($36.67$ vs.\ $62.86$) and higher F1 ($0.0984$ vs.\ $0.0786$) via implicit conciseness filtering, establishing that length-matched calibration must be paired with threshold re-tuning ($\tau$) to translate unlocked semantic AUROC into tighter recursive filtering.
+\end{enumerate}
+
+\begin{table}[!htbp]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\renewcommand{\arraystretch}{0.83}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{llrrrrrrr}
+\toprule
+\textbf{Model} & \textbf{Arm (Gen 5, 3 Seeds)} & \textbf{LM AUROC $\uparrow$} & \textbf{Std.\ AUROC} & \textbf{Probe \texttt{"A"} (Pass)} & \textbf{Token F1 $\uparrow$} & \textbf{Vault PPL $\downarrow$} & \textbf{Len (w)} & \textbf{Pass} \\
+\midrule
+Qwen2.5-0.5B & Baseline Unconstrained & -- & -- & -- & 0.0457\sd{0.0051} & 221.52\sd{147.95} & 19.23 & 100.0\% \\
+Qwen2.5-0.5B & Bicameral Unmatched & 0.4670 & 0.9975 & 0.9845 (100\%) & \textbf{0.0469}\sd{0.0014} & \textbf{92.92}\sd{15.27} & 18.65 & 32.8\% \\
+\rowcolor{teal!8} Qwen2.5-0.5B & \textbf{Bicameral Length-Matched} & \textbf{0.5480} & 0.3743 & \textbf{0.5586} (60\%) & 0.0468\sd{0.0072} & 231.08\sd{105.92} & 19.18 & 58.3\% \\
+\midrule
+Qwen2.5-7.0B & Bicameral Unmatched & 0.4654 & 0.9961 & 0.9607 (95\%) & \textbf{0.0984}\sd{0.0067} & \textbf{36.67}\sd{3.87} & 16.41 & 8.8\% \\
+\rowcolor{teal!8} Qwen2.5-7.0B & \textbf{Bicameral Length-Matched} & \textbf{0.6854} & 0.4521 & \textbf{0.4955} (15\%) & 0.0786\sd{0.0025} & 62.86\sd{13.19} & 17.99 & 78.1\% \\
+\bottomrule
+\end{tabular}%
+}
+\caption{Closed-loop length-matched negative mining on SQuAD ($N_{\text{train}}=25$, $G=5$, $\tau=0.55$, 3 seeds). Length-only AUROC on the held-out length-matched validation set is $0.4999$ for both scales.}
+\label{tab:appendix_lm_recursive}
 \end{table}
 
 \end{document}
