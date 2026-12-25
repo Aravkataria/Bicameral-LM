@@ -42,3 +42,7 @@ paper/*.bbl
 paper/*.blg
 paper/*.log
 paper/*.out
+
+# Local submission planning notes
+IJCAI2027_FINAL_SPRINT_TO_JAN11.md
+TODO_REVIEWER_ABLATIONS.md
