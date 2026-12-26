@@ -1,0 +1,32 @@
+{
+  "model": "Qwen2.5-7B",
+  "model_id": "Qwen/Qwen2.5-7B-Instruct",
+  "calib_metrics": {
+    "lm_val_neural_auroc": 0.7165,
+    "lm_val_length_auroc": 0.4999,
+    "std_val_neural_auroc": 0.3626,
+    "std_val_length_auroc": 0.9902,
+    "probe_A_mean": 0.491,
+    "probe_A_pass_rate": 0.1
+  },
+  "gen5": {
+    "0.65": {
+      "f1_mean": 0.0859,
+      "ppl_mean": 31.82,
+      "len_mean": 17.13,
+      "pass_mean": 0.017
+    },
+    "0.7": {
+      "f1_mean": 0.0836,
+      "ppl_mean": 30.44,
+      "len_mean": 17.65,
+      "pass_mean": 0.0
+    },
+    "0.75": {
+      "f1_mean": 0.0819,
+      "ppl_mean": 30.49,
+      "len_mean": 17.73,
+      "pass_mean": 0.0
+    }
+  }
+}
