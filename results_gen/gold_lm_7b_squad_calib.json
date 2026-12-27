@@ -1,0 +1,11 @@
+{
+  "mode": "length_matched",
+  "tau": 0.65,
+  "n_tr_pairs": 480,
+  "lm_val_neural_auroc": 0.634,
+  "lm_val_length_auroc": 0.5,
+  "std_val_neural_auroc": 0.2218,
+  "probe_A_mean": 0.4565,
+  "probe_A_pass_rate": 0.0,
+  "calib_sec": 109.6
+}

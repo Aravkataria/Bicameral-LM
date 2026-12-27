@@ -1,0 +1,16 @@
+{
+  "model_tag": "0.5b",
+  "model_id": "Qwen/Qwen2.5-0.5B-Instruct",
+  "task": "squad",
+  "quant_mode": "bfloat16",
+  "tau": 0.55,
+  "calib_seed": 42,
+  "n_tr_pairs": 480,
+  "val_neural_auroc": 0.9997,
+  "val_length_auroc": 0.9999,
+  "val_pos_mean": 0.9101,
+  "val_neg_mean": 0.0841,
+  "val_pos_pass_rate": 0.9833,
+  "val_neg_pass_rate": 0.0,
+  "calib_sec": 49.7
+}

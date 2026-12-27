@@ -1,0 +1,16 @@
+{
+  "model_tag": "0.5b",
+  "model_id": "Qwen/Qwen2.5-0.5B-Instruct",
+  "task": "gsm8k",
+  "quant_mode": "bfloat16",
+  "tau": 0.55,
+  "calib_seed": 42,
+  "n_tr_pairs": 480,
+  "val_neural_auroc": 0.9425,
+  "val_length_auroc": 0.866,
+  "val_pos_mean": 0.8785,
+  "val_neg_mean": 0.4208,
+  "val_pos_pass_rate": 0.9667,
+  "val_neg_pass_rate": 0.3333,
+  "calib_sec": 379.0
+}

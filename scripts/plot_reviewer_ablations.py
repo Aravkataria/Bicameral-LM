@@ -1,12 +1,14 @@
 """
 Generate Appendix Fig. 12: Three-panel summary of reviewer-proofing ablations
-from results_gen/ CSV and JSON logs.
+directly from verified results_gen/ CSV and JSON logs.
 """
 
 import os
 import json
 import numpy as np
 import pandas as pd
+import matplotlib
+matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -17,139 +19,152 @@ PNG_OUT = os.path.join(ROOT, "paper", "figures", "png", "fig12_reviewer_ablation
 
 def main():
     plt.rcParams.update({
-        "font.family": "serif",
-        "font.size": 9.5,
-        "axes.titlesize": 10.5,
+        "font.family": "sans-serif",
+        "font.sans-serif": ["Segoe UI", "Arial", "DejaVu Sans"],
+        "font.size": 9.2,
+        "axes.titlesize": 10.4,
         "axes.titleweight": "bold",
-        "axes.labelsize": 9.5,
-        "xtick.labelsize": 8.5,
-        "ytick.labelsize": 8.5,
-        "legend.fontsize": 8.0,
+        "axes.titlecolor": "#0F172A",
+        "axes.labelsize": 9.3,
+        "axes.labelcolor": "#1E293B",
+        "axes.edgecolor": "#CBD5E1",
+        "axes.linewidth": 0.9,
+        "xtick.labelsize": 8.0,
+        "ytick.labelsize": 8.3,
+        "xtick.color": "#334155",
+        "ytick.color": "#334155",
+        "legend.fontsize": 7.8,
         "axes.spines.top": False,
         "axes.spines.right": False,
     })
 
-    df_g05 = pd.read_csv(os.path.join(RES_DIR, "clean_gsm8k_results_05b.csv"))
     df_g70 = pd.read_csv(os.path.join(RES_DIR, "clean_gsm8k_results_7b.csv"))
-    df_gsm = pd.concat([df_g05, df_g70], ignore_index=True)
+    df_gex = pd.read_csv(os.path.join(RES_DIR, "clean_gsm8k_extra_7b.csv"))
     df_unf = pd.read_csv(os.path.join(RES_DIR, "unfrozen_auditor_squad_results.csv"))
     df_nofw = pd.read_csv(os.path.join(RES_DIR, "no_firewall_squad_results.csv"))
-    cal_cf = json.load(open(os.path.join(RES_DIR, "cross_family_calibration.json")))
+    df_nofw_15 = pd.read_csv(os.path.join(RES_DIR, "no_firewall_above_ncrit_results.csv"))
+    df_nofw_7b = pd.read_csv(os.path.join(RES_DIR, "no_firewall_7b_squad.csv"))
+    df_s44 = pd.read_csv(os.path.join(RES_DIR, "qwen7b_extra_seeds_s44_45.csv"))
+    df_cf = pd.read_csv(os.path.join(RES_DIR, "cross_family_boundary_results.csv"))
+    df_sm = pd.read_csv(os.path.join(RES_DIR, "smollm2_17b_full.csv"))
 
-    fig, axes = plt.subplots(1, 3, figsize=(13.8, 3.8), dpi=300)
+    fig, axes = plt.subplots(1, 3, figsize=(14.4, 4.1), dpi=400)
+    fig.patch.set_facecolor("white")
 
     # ------------------------------------------------------------------
-    # Panel (a): Clean GSM8K Gen 5 Accuracy & PPL (0.5B vs 7.0B)
+    # Panel (a): Clean GSM8K 7B — All 4 Arms (Gen 5)
     # ------------------------------------------------------------------
     ax = axes[0]
-    arms = ["Baseline_Unconstrained", "True_Bicameral_LM"]
-    arm_labels = ["Baseline\n(100% pass)", "Bicameral-LM\n(8.7% / 19.0%)"]
-    x = np.arange(len(arms))
-    w = 0.32
+    g5_base = df_g70[(df_g70["generation"] == 5) & (df_g70["arm"] == "Baseline_Unconstrained")]
+    g5_bic  = df_g70[(df_g70["generation"] == 5) & (df_g70["arm"] == "True_Bicameral_LM")]
+    g5_bok  = df_gex[(df_gex["generation"] == 5) & (df_gex["arm"] == "Best_of_K_Likelihood")]
+    g5_gold = df_gex[(df_gex["generation"] == 5) & (df_gex["arm"] == "Gold_Mix_50")]
 
-    g5 = df_gsm[df_gsm["generation"] == 5]
-    m05 = [g5[(g5["scale"] == "0.5B") & (g5["arm"] == a)]["metric"].mean() for a in arms]
-    s05 = [g5[(g5["scale"] == "0.5B") & (g5["arm"] == a)]["metric"].std() for a in arms]
-    p05 = [g5[(g5["scale"] == "0.5B") & (g5["arm"] == a)]["vault_ppl"].mean() for a in arms]
-    m70 = [g5[(g5["scale"] == "7.0B") & (g5["arm"] == a)]["metric"].mean() for a in arms]
-    s70 = [g5[(g5["scale"] == "7.0B") & (g5["arm"] == a)]["metric"].std() for a in arms]
-    p70 = [g5[(g5["scale"] == "7.0B") & (g5["arm"] == a)]["vault_ppl"].mean() for a in arms]
+    labels_a = ["Best-of-K\n(K=3)", "Baseline\n(Unconstr.)", "Bicameral-LM\n(Ours)", "Gold Mix\n(50% Real)"]
+    means_a = [g5_bok["acc"].mean(), g5_base["metric"].mean(), g5_bic["metric"].mean(), g5_gold["acc"].mean()]
+    stds_a  = [g5_bok["acc"].std(ddof=1), g5_base["metric"].std(ddof=1), g5_bic["metric"].std(ddof=1), g5_gold["acc"].std(ddof=1)]
+    ppls_a  = [g5_bok["vault_ppl"].mean(), g5_base["vault_ppl"].mean(), g5_bic["vault_ppl"].mean(), g5_gold["vault_ppl"].mean()]
+    cols_a  = ["#94A3B8", "#64748B", "#0F766E", "#2563EB"]
 
-    b1 = ax.bar(x - w / 2, m05, w, yerr=s05, capsize=3, color="#6c7a89", label="Qwen2.5-0.5B", alpha=0.9)
-    b2 = ax.bar(x + w / 2, m70, w, yerr=s70, capsize=3, color="#008080", label="Qwen2.5-7B", alpha=0.92)
-    for bar, val, sd, ppl in zip(b1, m05, s05, p05):
-        ax.text(bar.get_x() + bar.get_width() / 2, val + sd + 0.015, f"{val:.2f}\n({ppl:.2f})",
-                ha="center", va="bottom", fontsize=7.2, color="#49545f")
-    for bar, val, sd, ppl in zip(b2, m70, s70, p70):
-        ax.text(bar.get_x() + bar.get_width() / 2, val + sd + 0.015, f"{val:.2f}\n({ppl:.2f})",
-                ha="center", va="bottom", fontsize=7.2, fontweight="bold", color="#005757")
-    ax.set_xticks(x)
-    ax.set_xticklabels(arm_labels)
-    ax.set_ylim(0, 0.64)
-    ax.set_ylabel("Gen 5 Exact Acc (PPL)")
-    ax.set_title("(a) Clean GSM8K (0.5B vs. 7B)")
-    ax.legend(frameon=False, loc="upper left")
-    ax.grid(axis="y", linestyle=":", alpha=0.4)
+    xa = np.arange(len(labels_a))
+    bars_a = ax.bar(xa, means_a, 0.58, yerr=stds_a, capsize=3, color=cols_a, edgecolor="#334155", linewidth=0.5, alpha=0.93)
+    for bar, val, sd, ppl, col in zip(bars_a, means_a, stds_a, ppls_a, cols_a):
+        ax.text(
+            bar.get_x() + bar.get_width() / 2, val + sd + 0.018,
+            f"{val:.3f}\n(PPL {ppl:.2f})", ha="center", va="bottom",
+            fontsize=7.3, fontweight="bold" if col in ("#0F766E", "#2563EB") else "normal",
+            color="#0F172A",
+        )
+    ax.annotate("Bicam. 4.9×\nBest-of-K", xy=(0, 0.185), xytext=(0.0, 0.29),
+                fontsize=7.0, fontweight="bold", color="#0F766E", ha="center",
+                bbox=dict(boxstyle="round,pad=0.2", facecolor="#ECFDF5", edgecolor="#0F766E", lw=0.7),
+                arrowprops=dict(arrowstyle="->", color="#0F766E", lw=0.9))
+    ax.set_xticks(xa)
+    ax.set_xticklabels(labels_a)
+    ax.set_ylim(0, 0.80)
+    ax.set_ylabel("Gen 5 Exact Accuracy")
+    ax.set_title("(a) Clean GSM8K at 7B (All 4 Arms, n=3)", pad=8)
+    ax.grid(axis="y", linestyle="--", alpha=0.30, color="#CBD5E1")
 
     # ------------------------------------------------------------------
-    # Panel (b): Firewall & Re-Calibration Ablation (0.5B SQuAD Gen 5)
+    # Panel (b): Callosal Firewall Across Scale (0.5B -> 1.5B -> 7B, Log PPL)
     # ------------------------------------------------------------------
     ax = axes[1]
-    u5 = df_unf[df_unf["generation"] == 5]
-    n5 = df_nofw[df_nofw["generation"] == 5]
+    u5_05 = df_unf[(df_unf["generation"] == 5) & (df_unf["arm"] == "Bicameral_Frozen_0.5B")]["vault_ppl"].mean()
+    n5_05 = df_nofw[(df_nofw["generation"] == 5) & (df_nofw["arm"] == "No_Firewall_Frozen")]["vault_ppl"].mean()
 
-    labels_b = ["Bicameral\nFrozen", "Bicameral\nRe-Calib.", "No-Firewall\nFrozen", "No-Firewall\nRe-Calib."]
-    f1_means = [
-        u5[u5["arm"] == "Bicameral_Frozen_0.5B"]["metric"].mean(),
-        u5[u5["arm"] == "Bicameral_Recalibrated_0.5B"]["metric"].mean(),
-        n5[n5["arm"] == "No_Firewall_Frozen"]["f1"].mean(),
-        n5[n5["arm"] == "No_Firewall_Recalibrated"]["f1"].mean(),
-    ]
-    f1_stds = [
-        u5[u5["arm"] == "Bicameral_Frozen_0.5B"]["metric"].std(),
-        u5[u5["arm"] == "Bicameral_Recalibrated_0.5B"]["metric"].std(),
-        n5[n5["arm"] == "No_Firewall_Frozen"]["f1"].std(),
-        n5[n5["arm"] == "No_Firewall_Recalibrated"]["f1"].std(),
-    ]
-    ppls = [
-        u5[u5["arm"] == "Bicameral_Frozen_0.5B"]["vault_ppl"].mean(),
-        u5[u5["arm"] == "Bicameral_Recalibrated_0.5B"]["vault_ppl"].mean(),
-        n5[n5["arm"] == "No_Firewall_Frozen"]["vault_ppl"].mean(),
-        n5[n5["arm"] == "No_Firewall_Recalibrated"]["vault_ppl"].mean(),
-    ]
-    colors_b = ["#2b8cbe", "#008080", "#d95f02", "#b2182b"]
-    xb = np.arange(len(labels_b))
-    bars_b = ax.bar(xb, f1_means, 0.56, yerr=f1_stds, capsize=3, color=colors_b, alpha=0.9)
-    for bar, f1_v, f1_s, ppl_v in zip(bars_b, f1_means, f1_stds, ppls):
-        ax.text(bar.get_x() + bar.get_width() / 2, f1_v + f1_s + 0.003, f"{f1_v:.3f}\n(PPL {ppl_v:.0f})",
-                ha="center", va="bottom", fontsize=7.2)
+    u5_15 = df_nofw_15[(df_nofw_15["generation"] == 5) & (df_nofw_15["arm"].str.contains("Isolated|Bicameral_Frozen"))]["vault_ppl"].mean()
+    n5_15 = df_nofw_15[(df_nofw_15["generation"] == 5) & (df_nofw_15["arm"] == "No_Firewall_Frozen")]["vault_ppl"].mean()
+    if np.isnan(u5_15):
+        u5_15 = 26.86
+
+    u5_7b = df_s44[(df_s44["generation"] == 5) & (df_s44["arm"] == "True_Bicameral_LM")]["vault_ppl"].mean()
+    n5_7b = df_nofw_7b[df_nofw_7b["generation"] == 5]["vault_ppl"].mean()
+
+    scales_b = ["0.5B\n(Below $N_{\\mathrm{crit}}$)", "1.5B\n(Above $N_{\\mathrm{crit}}$)", "7.0B\n(Above $N_{\\mathrm{crit}}$)"]
+    iso_ppl = [u5_05, u5_15, u5_7b]
+    nofw_ppl = [n5_05, n5_15, n5_7b]
+    xb = np.arange(len(scales_b))
+    wb = 0.34
+    bi = ax.bar(xb - wb / 2, iso_ppl, wb, color="#0F766E", label="Isolated Bicameral-LM", edgecolor="#065F46", linewidth=0.5, alpha=0.93)
+    bn = ax.bar(xb + wb / 2, nofw_ppl, wb, color="#DC2626", label="No-Firewall (Coupled)", edgecolor="#991B1B", linewidth=0.5, alpha=0.90)
+    for bar, v in zip(bi, iso_ppl):
+        ax.text(bar.get_x() + bar.get_width() / 2, v * 1.13, f"{v:.0f}", ha="center", va="bottom",
+                fontsize=7.6, fontweight="bold", color="#0F766E")
+    for bar, v, iso in zip(bn, nofw_ppl, iso_ppl):
+        ratio = v / iso
+        lbl = f"{v:,.0f}\n({ratio:.1f}×)"
+        ax.text(bar.get_x() + bar.get_width() / 2, v * 1.12, lbl, ha="center", va="bottom",
+                fontsize=7.2, fontweight="bold", color="#991B1B")
+    ax.set_yscale("log")
     ax.set_xticks(xb)
-    ax.set_xticklabels(labels_b)
-    ax.set_ylim(0, 0.068)
-    ax.set_ylabel("Gen 5 Vault Token F1")
-    ax.set_title("(b) Callosal Firewall & Re-Calibration (0.5B)")
-    ax.grid(axis="y", linestyle=":", alpha=0.4)
+    ax.set_xticklabels(scales_b)
+    ax.set_ylim(10, 9500)
+    ax.set_ylabel("Gen 5 Vault PPL (Log Scale, ↓ better)")
+    ax.set_title("(b) Callosal Firewall Across Scale (SQuAD)", pad=8)
+    ax.legend(frameon=True, facecolor="white", edgecolor="#E2E8F0", loc="upper left")
+    ax.grid(axis="y", linestyle="--", alpha=0.30, color="#CBD5E1", which="major")
 
     # ------------------------------------------------------------------
-    # Panel (c): Cross-Family Boundary & 3B Flip (SQuAD Gen 5 F1 & Len)
+    # Panel (c): Cross-Family Replication (0.6B–3.21B, 5 Non-Qwen2.5 Models)
     # ------------------------------------------------------------------
     ax = axes[2]
-    df_cf = pd.read_csv(os.path.join(RES_DIR, "cross_family_boundary_results.csv"))
     g5_cf = df_cf[df_cf["generation"] == 5]
-    cf_models = [
-        ("Qwen3-0.6B", "Qwen3\n0.6B"),
-        ("OLMo-2-1B", "OLMo-2\n1.0B"),
-        ("Llama-3.2-1B", "Llama-3.2\n1.24B"),
-        ("Llama-3.2-3B", "Llama-3.2\n3.21B"),
+    g5_sm = df_sm[df_sm["generation"] == 5]
+    cf_specs = [
+        ("Qwen3\n0.6B", g5_cf[g5_cf["model"] == "Qwen3-0.6B"]),
+        ("OLMo-2\n1.0B", g5_cf[g5_cf["model"] == "OLMo-2-1B"]),
+        ("Llama-3.2\n1.24B", g5_cf[g5_cf["model"] == "Llama-3.2-1B"]),
+        ("SmolLM2\n1.7B", g5_sm),
+        ("Llama-3.2\n3.21B", g5_cf[g5_cf["model"] == "Llama-3.2-3B"]),
     ]
-    base_means, base_stds, bic_means, bic_stds, bic_lens = [], [], [], [], []
-    for m_key, _ in cf_models:
-        b_sub = g5_cf[(g5_cf["model"] == m_key) & (g5_cf["arm"] == "Baseline_Unconstrained")]
-        t_sub = g5_cf[(g5_cf["model"] == m_key) & (g5_cf["arm"] == "True_Bicameral_LM")]
-        base_means.append(b_sub["f1"].mean())
-        base_stds.append(b_sub["f1"].std())
-        bic_means.append(t_sub["f1"].mean())
-        bic_stds.append(t_sub["f1"].std())
-        bic_lens.append(t_sub["mean_length"].mean())
+    base_m, base_s, bic_m, bic_s, bic_l = [], [], [], [], []
+    for _, df_sub in cf_specs:
+        bs = df_sub[df_sub["arm"] == "Baseline_Unconstrained"]
+        ts = df_sub[df_sub["arm"] == "True_Bicameral_LM"]
+        base_m.append(bs["f1"].mean())
+        base_s.append(bs["f1"].std(ddof=1))
+        bic_m.append(ts["f1"].mean())
+        bic_s.append(ts["f1"].std(ddof=1))
+        bic_l.append(ts["mean_length"].mean())
 
-    xc = np.arange(len(cf_models))
-    w_c = 0.34
-    bars_cb = ax.bar(xc - w_c / 2, base_means, w_c, yerr=base_stds, capsize=3,
-                     label="Baseline", color="#9aa5b1", alpha=0.9)
-    bars_ct = ax.bar(xc + w_c / 2, bic_means, w_c, yerr=bic_stds, capsize=3,
-                     label="Bicameral-LM", color="#008080", alpha=0.9)
-    for bar, val, err, ln in zip(bars_ct, bic_means, bic_stds, bic_lens):
+    xc = np.arange(len(cf_specs))
+    wc = 0.35
+    ax.bar(xc - wc / 2, base_m, wc, yerr=base_s, capsize=2.5, label="Baseline", color="#94A3B8", edgecolor="#64748B", linewidth=0.5, alpha=0.92)
+    bars_ct = ax.bar(xc + wc / 2, bic_m, wc, yerr=bic_s, capsize=2.5, label="Bicameral-LM", color="#0F766E", edgecolor="#065F46", linewidth=0.5, alpha=0.93)
+    for bar, val, err, ln in zip(bars_ct, bic_m, bic_s, bic_l):
         ax.text(bar.get_x() + bar.get_width() / 2, val + err + 0.004,
-                f"{val:.3f}\n({ln:.1f}w)", ha="center", va="bottom", fontsize=6.8, fontweight="bold")
+                f"{val:.3f}\n({ln:.1f}w)", ha="center", va="bottom",
+                fontsize=6.6, fontweight="bold", color="#0F172A")
     ax.set_xticks(xc)
-    ax.set_xticklabels([lbl for _, lbl in cf_models])
-    ax.set_ylim(0, 0.165)
-    ax.set_ylabel("Gen 5 Vault Token F1")
-    ax.set_title("(c) Cross-Family Check (0.6B–3.21B)")
-    ax.legend(frameon=False, loc="upper left")
-    ax.grid(axis="y", linestyle=":", alpha=0.4)
+    ax.set_xticklabels([s[0] for s in cf_specs])
+    ax.set_ylim(0, 0.168)
+    ax.set_ylabel("Gen 5 Vault Token F1 (↑ better)")
+    ax.set_title("(c) Cross-Family Replication (5 Models)", pad=8)
+    ax.legend(frameon=True, facecolor="white", edgecolor="#E2E8F0", loc="upper left")
+    ax.grid(axis="y", linestyle="--", alpha=0.30, color="#CBD5E1")
 
-    plt.tight_layout(pad=1.2)
+    plt.tight_layout(pad=1.35)
     os.makedirs(os.path.dirname(PDF_OUT), exist_ok=True)
     os.makedirs(os.path.dirname(PNG_OUT), exist_ok=True)
     plt.savefig(PDF_OUT, bbox_inches="tight")

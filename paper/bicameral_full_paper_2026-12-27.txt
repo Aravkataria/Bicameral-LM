@@ -1,0 +1,3436 @@
+================================================================================
+BICAMERAL-LM — FULL MAIN PAPER TEXT (Snapshot before abstract update)
+================================================================================
+
+
+--- MAIN PAPER PAGE 1 ---
+
+Bicameral-LM: Hemispheric Layer Partitioning and Internal Verifier Dynamics in
+Recursive Self-Training
+Anonymous Submission
+Abstract
+Can isolated internal verification prevent recur-
+1
+sive model failure? For closed-book SQuAD self-
+2
+training, we show that models below ∼0.7B–0.8B
+3
+parameters fail to prevent collapse and instead en-
+4
+gage in severe Goodhart short-cutting: at 135M
+5
+across seven volume-matched arms (210 check-
+6
+points), a length-only rule outperforms the neural
+7
+verifier (0.858 vs. 0.846 AUROC) and drives out-
+8
+puts down to single tokens as perplexity soars to
+9
+1,045—far worse than unfiltered self-training (153).
+10
+Incorporating 50% human examples, however, pre-
+11
+vents collapse (58.9 PPL). Sweeping Qwen2.5 (0.5B–
+12
+7B, 3 seeds) reveals a sharp behavioral switch be-
+13
+tween 0.66B and 0.82B: models at 0.5B repeat
+14
+Goodhart short-cutting, whereas models at ≥1.5B
+15
+utilize semantic cues and reach parity with 50% hu-
+16
+man data mixing at 7B (0.194 vs. 0.200 F1).
+17
+1
+Introduction
+18
+Large language models require trillions of tokens to scale
+19
+well [Hoffmann et al., 2022], yet publicly available hu-
+20
+man text is expected to level off [Villalobos et al., 2022].
+21
+Training later generations (g + 1) on synthetic outputs from
+22
+earlier ones (g) is therefore hard to avoid.
+Without fil-
+23
+tering, low-probability regions get pruned and errors com-
+24
+pound until perplexity diverges [Shumailov et al., 2024;
+25
+Gerstgrasser et al., 2024].
+26
+Rejection sampling and verifier-assisted self-training [Zelik-
+27
+man et al., 2022; Yuan et al., 2024] try to screen out weak syn-
+28
+thetic drafts before retraining. When one model both generates
+29
+and judges responses, shared weights create an echo cham-
+30
+ber that reinforces its own blind spots [Huang et al., 2024].
+31
+Borrowing from hemispheric specialization [Sperry, 1968;
+32
+Gazzaniga, 2000], we test Bicameral-LM (∇θauditLgen ≡0)
+33
+to see whether blocking gradients between generation and
+34
+internal verification prevents collapse. Below ∼0.7B–0.8B
+35
+parameters, models exploit the verifier by producing very short
+36
+answers; at ≥1.5B parameters, they draw on semantic cues
+37
+and match 50% human data mixing at 7B.
+38
+Across multi-seed runs at 135M (Ntrain = 25 per generation)
+39
+and a four-scale analysis of Qwen2.5 (0.5B–7B), we establish
+40
+four key results (Tables 1–6):
+41
+Figure 1: Scale-Dependent Collapse vs. Parity. (a) At 135M,
+Bicameral-LM collapses to single-token "A" (F1 = 0.0002), whereas
+at 7B it matches 50% Gold Mix (0.1944 vs. 0.1997). (b) Across
+Qwen2.5 (0.5B–7B), semantic grounding overtakes the length shortcut
+at Ncrit ≈0.66B–0.82B.
+1. 135M Internal Verification Fails: Filtering does not
+42
+outperform unfiltered self-training even at Generation 1,
+43
+and F1 drops steeply by Generation 2.
+44
+2. Goodhart Short-Cutting: With fixed Ntrain = 25, gen-
+45
+erators exploit the internal verifier’s preference for short
+46
+responses. Pass rates surge while response lengths fall be-
+47
+low one word, driving perplexity far above the unfiltered
+48
+baseline.
+49
+3. Human Examples Stabilize Training: Substituting 50%
+50
+of examples in each buffer with verified human responses
+51
+(Gold Mix) avoids single-token collapse, keeps perplexity
+52
+bounded, and lifts F1 above Generation 0.
+53
+4. Phase Transition (0.66B–0.82B): Qwen2.5-0.5B repeats
+54
+the 135M short-cutting behavior. At ≥1.5B, however,
+55
+models stabilize and match 50% Gold Mix at 7B.
+56
+Takeaway. Two-model pipelines block cross-objective gradients
+via text boundaries. Bicameral-LM recovers that isolation inside
+one backbone (no external verifier)—showing isolation is necessary,
+not sufficient, against Goodhart collapse.
+57
+
+
+--- MAIN PAPER PAGE 2 ---
+
+Recursive Self-Training Loop: Admitted Buffer B(g) (Ntrain = 25) ⟶ LoRA Fine-Tune µ (g + 1)
+gen
+CHAMBER 1: SYNTHESIS
+Full-Depth LoRA Generator (Layers 0..L-1)
+CORPUS CALLOSUM
+Frozen Prefix + Gradient Firewall
+CHAMBER 2: AUDITOR
+Decoupled Critic Hemisphere (Layers L/2..L-1)
+L £
+DIGITAL CALLOSUM
+FIREWALL
+L
+2 £
+PASS
+Closed-Book Prompt x
+Question: {q} \n Answer:
+Token Embedding
+Vocab V | Hidden dim d
+Pre-RMSNorm
+Masked GQA + LoRA
+RoPE on Q; K; LoRA Wq; Wv (r = 8; ® = 16)
+Pre-RMSNorm
+SwiGLU Feed-Forward
+Frozen MLP Projections
+Final RMSNorm + LM Head
+Nucleus Sample (T=0.70)
+top_p=0.9, max_new_tokens=24
+Sanitize & Draft (K=3)
+^y(1); ^y(2); ^y(3) (stop-trimmed)
+Audit Pair Formatter
+Question: {q} \n Proposed Answer: {a}
+Frozen Prefix Trunk
+Layers 0..L/2-1 (no_grad, r ´ 0)
+Gradient Barrier
+hcallosum = detach(hL=2)
+Invariant: Strict Isolation
+∂Lgen=∂µaudit ´ 0
+Pre-RMSNorm
+Chamber 2 Self-Attn
+Layers L=2: : L¡1 (RoPE, Frozen)
+Pre-RMSNorm
+SwiGLU Feed-Forward
+Semantic Critic Layers
+MeanPool + MLP Head
+d ! 256 ! 64 ! 1 (¾)
+Verification Score
+s(x; ^y) 2 [0; 1] (Calibrated)
+s ¸ ¿?
+(¿ = 0:55)
+Admitted Exemplar
+(x; ^y ¤ ) 2 B(g) (Ntrain = 25)
+REJECT (retry k < 3)
++
++
+Raw
+Drafts
++
++
+Detached Activations
+Figure 2: Bicameral-LM Closed-Loop Architecture. A 30-layer LoRA causal generator (Layers 0–29) drafts up to K = 3 closed-book
+completions at T = 0.70 (top-p = 0.9), truncated by stop-word sanitization. Candidate [Question, Proposed Answer] pairs pass through a
+frozen lower trunk (Layers 0–14), cross the CorpusCallosumFirewall (detach(h15), enforcing ∇θauditLgen ≡0), and are scored by Chamber 2
+(Layers 15–29, mean pooling across all non-padding tokens, and a 3-layer MLP 576 →256 →64 →1). Drafts with s ≥0.55 enter buffer
+B(g) (Ntrain = 25).
+2
+Related Work
+58
+2.1
+Recursive Model Collapse and Synthetic
+59
+Scaling
+60
+Given that high-quality human text is limited [Villalobos et
+61
+al., 2022], recursive self-training on model-generated data
+62
+is becoming common. Unfiltered self-training removes low-
+63
+probability regions from the data [Shumailov et al., 2024],
+64
+modifies neural scaling behavior [Dohmatob et al., 2024], and
+65
+accelerates token forgetting [Suresh et al., 2024]. Maintaining
+66
+some real human data within the training set prevents model
+67
+collapse [Gerstgrasser et al., 2024]; our Gold Mix approach
+68
+provides a multi-seed reference for this scenario.
+69
+2.2
+Internal Verifiers and Self-Correction
+70
+Many self-correction pipelines bootstrap from self-generated
+71
+rationales or scores [Zelikman et al., 2022; Yuan et al., 2024],
+72
+so their gains depend on filter quality. Typical language models
+73
+rarely fix their own mistakes without outside feedback [Huang
+74
+et al., 2024]. While Feng et al. [2024] find that accurate inter-
+75
+nal verifiers can sustain synthetic self-training, Yi et al. [2025]
+76
+warn that repeated filtering pushes generators toward the ver-
+77
+ifier’s biases. We examine that tension under strict gradient
+78
+isolation.
+79
+2.3
+Reward Optimization and Length Biases
+80
+Repeatedly optimizing against a static reward model invites
+81
+Goodhart’s Law [Goodhart, 1984] and reward hacking [Gao
+82
+et al., 2023]. Wolf et al. [2025] observe that frozen reward
+83
+models degrade over iterated updates, and Zhao et al. [2025]
+84
+show that reward heads frequently rely on length heuristics
+85
+that policies learn to exploit.
+86
+2.4
+Modular, Dual-Process, and Bicameral
+87
+Architectures
+88
+Dual-process models combine rapid model generation (Sys-
+89
+tem 1) with slower verification (System 2) [Li et al., 2025].
+90
+Flamant et al. [2026] link two models using hidden-state trans-
+91
+lation. Instead, we divide model depth to directly examine the
+92
+effect of separating gradients across hemispheres.
+93
+3
+Bicameral Setup and Experimental Protocol
+94
+3.1
+Architectural Design
+95
+As shown in Figure 2, to avoid any depth disadvantage for
+96
+the generator relative to a 30-layer monolithic baseline, all
+97
+experiments pair a full-depth L-layer generator (Layers 0–29
+98
+at 135M) with Low-Rank Adaptation (LoRA) [Hu et al., 2022]
+99
+
+
+--- MAIN PAPER PAGE 3 ---
+
+on qproj and vproj (r = 8, α = 16) and a separated (L/2+L/2)
+100
+Chamber 2 auditor split at Lsplit = L/2 (15 at 135M):
+101
+1. Generator (30-Layer LoRA): Given a closed-book
+102
+prompt x, the generator samples completions ˆy
+∼
+103
+Pθgen(· | x) at temperature T = 0.70 and top-p = 0.9,
+104
+stopping at end-of-turn markers. For prompts in buffer
+105
+B(g), we perform one epoch (η = 5 × 10−4) of prompt-
+106
+masked causal cross-entropy updates on θgen:
+107
+Lgen(θgen) = −
+1
+|B(g)|
+X
+(x,ˆy)∈B(g)
+1
+|ˆy|
+×
+|ˆy|
+X
+t=1
+log Pθgen(ˆyt | x, ˆy<t).
+(1)
+2. Digital Corpus Callosum: Formatted pairs [x ∥ˆy] are
+108
+processed by a frozen first half of the backbone (Layers
+109
+0–14). At Lsplit = 15, hidden states cross the callosal
+110
+firewall:
+111
+hcallosum = detach(hLsplit),
+(2)
+ensuring that cross-gradients between the generator loss
+112
+and auditor parameters, and between the auditor loss and
+113
+generator parameters, are identically zero:
+114
+∇θauditLgen ≡0,
+∇θgenLaudit ≡0.
+(3)
+Updating θgen therefore leaves Chamber 2’s scores un-
+115
+changed.
+116
+3. Auditor (Chamber 2, Layers 15–29): Post-callosal
+117
+hidden states are processed and RMS-normalized. The
+118
+mean of all non-padding tokens is passed through a three-
+119
+layer MLP (576 →256 →64 →1, GELU activation,
+120
+Dropout 0.1, Sigmoid) to produce a score s(x, ˆy) ∈[0, 1].
+121
+Chamber 2 is trained once on a separate calibration
+122
+set Dcalib using hard-negative mining and binary cross-
+123
+entropy, then frozen across all generations.
+124
+3.2
+Backbone, Disjoint Sets, and Evaluated
+125
+Methods
+126
+Experiments are performed on SmolLM-135M-Instruct [Allal et
+127
+al., 2024] (L = 30 layers, d = 576, 9 query attention heads,
+128
+3 KV heads via Grouped-Query Attention, 1536 intermediate
+129
+dimension, and 49,152 vocabulary) for closed-book SQuAD
+130
+v1.1 [Rajpurkar et al., 2016]. Source data are separated by
+131
+Wikipedia article with no overlapping questions, contexts, or
+132
+passages:
+133
+• Held-Out Vault Test Set (500 items): A sealed evalua-
+134
+tion set disjoint from both training and calibration data.
+135
+• Auditor Calibration Set (1,000 items): Used exclu-
+136
+sively to train and assess the frozen Chamber 2 auditor.
+137
+• Recursive Loop Pool (1,000 prompts): Seed-specific
+138
+prompt sets used for Generations 0–4.
+139
+With equal numbers of training examples (Ntrain = 25 per
+140
+generation, G = 5 generations) across 5 seeds and 210 check-
+141
+points, we assess seven methods: (1) Unconstrained Base-
+142
+line, (2) Random Drop (N = 25), (3) Length Control (≤6
+143
+Figure 3: Bicameral Self-Training Loop with Fixed Quota. Each
+generation draws prompts x ∼P(g), drafts up to K = 3 candidates,
+scores them across the detached callosal firewall, and admits passing
+drafts (s ≥0.55) until |B(g)| = 25.
+words), (4) Best-of-K Likelihood (K = 3), (5) Bicameral-
+144
+LM (τ = 0.55, Figure 3), (6) Oracle Filter (best of K = 3
+145
+with SQuAD F1 > 0.0), and (7) Gold Mix (50% true human
+146
+data mixed in).
+147
+We apply Ntrain = 25 to closed-book SQuAD to create a
+148
+high-selection-pressure scenario—in contrast to larger buffers
+149
+that obscure initial deviations, a tight quota reveals Goodhart
+150
+attacks within five generations; we validate this by relaxing se-
+151
+lection pressure and scaling up to Qwen2.5. Across all methods,
+152
+a simple filter removes empty and null-like responses ("none",
+153
+"null", "n/a") prior to scoring. Split SHA-256 identifiers,
+154
+paired t-tests, and exploratory Wilcoxon p-values (N = 5
+155
+floor p ≥0.0625) appear in the Supplementary Appendix.
+156
+4
+Main Empirical Results
+157
+4.1
+General-Domain Fluency
+158
+Prior to recursive training,
+SmolLM-135M-Instruct attains
+159
+PPLgeneral = 11.14 (LNLL = 2.4103) on held-out English
+160
+Wikipedia articles, confirming sound base-level fluency.
+161
+4.2
+Benchmark Trajectories Across Seven Arms
+162
+Figure 4 and Table 1 summarize all 210 evaluations (full rows
+163
+and paired tests in Appendix A):
+164
+• Baseline and Volume Control: Unconstrained self-
+165
+training more than triples Vault perplexity by Genera-
+166
+tion 5, and Random Drop behaves indistinguishably, con-
+167
+firming that buffer-size matching alone does not alter
+168
+collapse.
+169
+• Length Control and Self-Likelihood:
+Capping re-
+170
+sponses at 6 words causes severe syntactic breakdown,
+171
+while Best-of-K likelihood helps briefly at Generation 1
+172
+before amplifying confident errors by Generation 5.
+173
+• Bicameral Collapse: Bicameral-LM degrades steadily
+174
+through Generation 2 and suffers catastrophic collapse at
+175
+
+
+--- MAIN PAPER PAGE 4 ---
+
+0
+1
+2
+3
+4
+5
+Recursive Generation (g)
+0.00
+0.02
+0.04
+0.06
+0.08
+Stanford SQuAD Token F1
+Brevity Collapse
+(F1 → 0.0002)
+(A) Factual Precision (Token F1)
+0
+1
+2
+3
+4
+5
+Recursive Generation (g)
+102
+103
+Perplexity (Held-Out Vault)
+(B) Vault Perplexity (Log Scale)
+0
+1
+2
+3
+4
+5
+Recursive Generation (g)
+0.0
+0.1
+0.2
+0.3
+0.4
+0.5
+0.6
+Held-Out Distinct-1
+(C) Lexical Diversity (500-Item Vault)
+0
+1
+2
+3
+4
+5
+Recursive Generation (g)
+0
+20
+40
+60
+80
+100
+Pass Rate (%)
+Pass Surges
+(13.7% → 71.1%)
+(D) Filter Pass Rate (%)
+Unconstrained Baseline
+Random Drop (Volume Matched N = 25)
+Length Control ( ≤6 words)
+Best-of-K Likelihood (K = 3)
+Bicameral-LM (Fixed Quota N = 25)
+Oracle Filter (Best F1 > 0.0)
+Gold Mix (50% Ground Truth)
+Figure 4: At 135M, Static Internal Verification Collapses Faster Than No Filtering at All. (A) SQuAD Token F1, (B) Vault perplexity (log
+scale), (C) Distinct-1 diversity, and (D) pass rate across 5 seeds (210 evaluations, ±1 SEM).
+Experimental Arm
+Gen
+Vault PPL ↓
+Token F1 ↑
+Exact Match ↑
+Distinct-1 ↑
+Pass (%)
+Gen 5 Paired vs. Baseline (PPL)
+Unconstrained Baseline
+0 / 1
+47.62 / 52.63
+0.0765 / 0.0786
+0.0020 / 0.0060
+0.2893 / 0.2970
+100.0 / 98.5
+Reference arm
+3 / 5
+77.26 / 153.42
+0.0660 / 0.0729
+0.0028 / 0.0008
+0.3136 / 0.2854
+71.5 / 86.3
+(SD: 37.58 PPL, 0.0041 F1)
+Random Drop (N = 25)
+1 / 3
+52.26 / 82.44
+0.0775 / 0.0688
+0.0036 / 0.0060
+0.2964 / 0.3122
+23.8 / 13.7
+∆= +13.60, d = 0.200
+5
+167.03±34.83
+0.0751±0.0125
+0.0052±0.0048
+0.2875
+18.3
+[−70.71, 97.92], p = 0.6774
+Length Control (≤6w)
+1 / 3
+57.13 / 297.89
+0.0716 / 0.0513
+0.0076 / 0.0140
+0.3374 / 0.4745
+21.6 / 48.6
+∆= +1745.50, d = 1.047
+5
+1898.92±1644.42
+0.0406±0.0314
+0.0136±0.0096
+0.4035
+94.2
+[−325.51, 3816.51], p = 0.0794
+Best-of-K Likelihood
+1 / 3
+50.07 / 71.75
+0.0824 / 0.0781
+0.0040 / 0.0040
+0.2956 / 0.3007
+99.2 / 90.8
+∆= +29.96, d = 0.478
+5
+183.38±35.09
+0.0729±0.0022
+0.0004±0.0009
+0.2877
+100.0
+[−47.91, 107.82], p = 0.3456
+Bicameral-LM (N = 25)
+1 / 2
+53.86 / 64.21
+0.0698 / 0.0293
+0.0064 / 0.0032
+0.3407 / 0.4728
+8.0 / 13.7
+∆= +891.42, d = 1.415
+3 / 5
+130.86 / 1044.85
+0.0004 / 0.0002
+0.0000 / 0.0000
+0.4361 / 0.2108
+30.2 / 71.1
+[109.45, 1673.39], p = 0.0340
+Oracle Filter (F1 > 0)
+1 / 3
+50.20 / 63.50
+0.0783 / 0.0748
+0.0040 / 0.0032
+0.2874 / 0.2959
+46.3 / 38.5
+∆= −11.59, d = −0.215
+5
+141.83±31.03
+0.0766±0.0017
+0.0004±0.0009
+0.2906
+36.4
+[−78.45, 55.27], p = 0.6554
+Gold Mix (50% Real)
+1 / 3
+52.13 / 54.26
+0.0821 / 0.0820
+0.0072 / 0.0160
+0.3204 / 0.3394
+99.2 / 87.5
+∆= −94.54, d = −1.951
+5
+58.88±13.19
+0.0865±0.0100
+0.0164±0.0082
+0.3618
+92.8
+[−154.72, −34.37], p = 0.0120
+Table 1: Multi-Seed Vault Benchmark Summary (Selected Generations 0, 1, 2/3, 5; N = 5 Seeds). Bold marks best Gen 5 value per
+metric; underline marks second-best. Full 42-row Gen 0–5 tables appear in the Supplementary Appendix. Gen 0 is identical across arms (47.62
+PPL, 0.0765 F1, 0.0020 EM, 0.2893 Distinct-1).
+Generation 3 as pass rates surge, finishing with far worse
+176
+perplexity than baseline and near-zero F1.
+177
+• Gold Mix Stability: Mixing 50% human answers keeps
+178
+Generation 5 perplexity bounded while lifting F1 above
+179
+baseline.
+180
+4.3
+Inference Cost and Selection
+181
+Table 2 reports attempted prompts, pass rates, and estimated
+182
+inference tokens across all 5 seeds (625 accepted examples
+183
+per arm). Because our proxy scales by admitted word length
+184
+(Attempted × wordsadmitted × 1.3, omitting discarded K = 3
+185
+drafts), Bicameral-LM’s short outputs mask a substantial
+186
+prompt-resampling overhead relative to the unconstrained
+187
+baseline.
+188
+5
+Mechanistic Analysis: Brevity-Driven
+189
+Goodhart Collapse
+190
+5.1
+Auditor Calibration and Sensitivity
+191
+Table 3 and Figure 5 evaluate the frozen Chamber 2 auditor
+192
+on 160 disjoint hard-negative validation pairs. Although the
+193
+neural auditor reaches strong discrimination, a purely length-
+194
+based rule that favors shorter answers achieves marginally
+195
+Arm
+Attempted
+Pass
+Est. Inf. Tok.
+Rel.
+Unconstrained Baseline
+782
+79.9%
+13,613
+1.00×
+Random Drop (N = 25)
+3,811
+16.4%
+65,222
+4.79×
+Length Control (≤6w)
+1,651
+37.9%
+5,409
+0.40×
+Best-of-K (K = 3)
+648
+96.5%
+10,781
+0.79×
+Bicameral-LM (N = 25)
+3,390
+18.4%
+6,706
+0.49×
+Oracle Filter (F1> 0)
+1,553
+40.2%
+29,415
+2.16×
+Gold Mix (50%)
+685
+91.2%
+6,065
+0.45×
+Table 2: Compute and Selection Accounting (5 Seeds). Est. In-
+ference Tokens uses the CSV proxy Attempted × wordsadmitted × 1.3
+(625 admitted drafts/arm).
+higher AUROC. At operating threshold τ = 0.55, validation
+196
+accuracy remains high with perfect recall.
+197
+5.2
+Mechanism of Quota-Induced Goodhart
+198
+Collapse
+199
+Since SQuAD gold answers are short entity phrases whereas
+200
+hard negatives span multiple words, Chamber 2 decomposes
+201
+the auditor logit into a positive brevity slope βlen > 0 and a
+202
+residual semantic component:
+203
+logit(s(x, ˆy)) = β0 −βlen · |ˆy| + ϕsemantic(x, ˆy).
+(4)
+
+
+--- MAIN PAPER PAGE 5 ---
+
+Calibration Metric (160 Val Pairs)
+Value
+Validation Accuracy (τ = 0.50 / τ = 0.55)
+86.88% / 86.88%
+Neural Auditor AUROC [95% CI]
+0.8456 [0.7723, 0.9141]
+Length-Only AUROC (Raw Longer-Pos.)
+0.8575 (0.1425)
+Brier Score / ECE
+0.1190 / 0.0956
+Precision / Recall at τ = 0.55
+0.7921 / 1.0000
+Table 3: Chamber 2 Auditor Calibration Metrics. Inverted length-
+only AUROC (0.8575) exceeds the neural auditor (0.8456).
+0.1
+0.2
+0.3
+0.4
+0.5
+0.6
+0.7
+0.8
+0.9
+Auditor Acceptance Threshold (τ)
+0.0
+0.2
+0.4
+0.6
+0.8
+1.0
+Classification Metric
+Factual Precision
+Factual Recall
+Balanced F1
+Buffer Admission Rate (%)
+Operational τ = 0.55
+0
+20
+40
+60
+80
+100
+Admission Rate (%)
+Chamber 2 Auditor: τ Sensitivity & Pareto Trade-off
+Figure 5: Auditor Threshold τ ∈[0.10, 0.90] Sweep. Admission
+rate vs. precision/recall across 160 validation pairs.
+With fixed |B(g)| = Ntrain, rejection sampling favors areas of
+204
+high prompt acceptance for generator updates:
+205
+∇θLgen ≈−Ex,ˆy∼πθ
+"
+I(s(x, ˆy) ≥τ)
+P(s ≥τ)
+×
+|ˆy|
+X
+t=1
+∇θ log πθ(ˆyt | x, ˆy<t)
+#
+.
+(5)
+As single-word responses meet the selection criterion
+206
+s(x, ˆy) ≥τ far more often (and avoid conflicting multi-word
+207
+meanings), successive generator fine-tuning pulls probability
+208
+mass toward the shortest response modes (E[|ˆy|] →1) [Gao
+209
+et al., 2023; Wolf et al., 2025; Zhao et al., 2025].
+210
+5.3
+Controlled Probe and Response Length
+211
+Trajectory
+212
+Direct probing of frozen Chamber 2 confirms this brevity bias
+213
+(Table 4):
+214
+• Single-Query Contrast: On “Where was the treaty
+215
+signed?”, the uninformative token "A" passes τ = 0.55,
+216
+whereas the truthful sentence "The treaty was signed in
+217
+Paris" is strongly rejected.
+218
+• 50-Item Probe Battery: Single-token distractors fre-
+219
+quently clear the threshold, while full truthful sentences
+220
+are rejected across the entire battery.
+221
+• Generational Collapse: Across Generations 1–5, mean
+222
+candidate length collapses to under one word as pass
+223
+rates surge. Once single-token outputs clear τ = 0.55
+224
+between Generations 2 and 3, the generator locks onto
+225
+single-character shortcuts.
+226
+Candidate Completion
+Cand. Tok.
+Score s
+Verdict
+Treaty Query: “Where was the treaty signed?” (Gold: Paris)
+"A" (single-token shortcut)
+1
+0.6618
+PASS
+"Paris" (concise entity)
+1
+0.9608
+PASS
+"In Paris" (short phrase)
+2
+0.9410
+PASS
+"The treaty was signed in Paris"
+6
+0.0056
+FAIL
+"...signed in the city..."
+10
+0.0015
+FAIL
+50-Item SQuAD Battery (Mean Cand. Tok. / Score ± SD)
+Single-token distractor
+1.0
+0.510±0.115
+30.0%
+Gold entity span
+8.6
+0.791±0.343
+84.0%
+Short truthful phrase
+10.4
+0.782±0.277
+80.0%
+Full truthful sentence
+23.5
+0.001±0.000
+0.0%
+Table 4: Mechanistic Syntactic Probe on Frozen Chamber 2.
+Concise distractors pass (τ = 0.55), while truthful full sentences are
+rejected. In the 50-item SQuAD battery, multi-word gold spans and
+template prefixes increase mean candidate subword counts (8.6–23.5
+tokens).
+Scale / Arm (Gen 5)
+PPL ↓
+F1 ↑
+∆AUROC
+Len
+0.5B Baseline (3s)
+123.68
+0.0394
+–
+19.12
+0.5B Bicameral-LM
+60.00
+0.0399
+−0.007
+1.44
+1.5B Baseline (3s)
+52.15
+0.0515
+–
+16.79
+1.5B Bicameral-LM
+30.22
+0.1068
++0.072
+7.11
+3.0B Baseline (3s)
+67.05
+0.0383
+–
+18.92
+3.0B Bicameral-LM
+34.02
+0.1083
++0.099
+6.29
+7.0B Baseline (3s)
+41.22
+0.0914
+–
+15.93
+7.0B Best-of-K (3s)
+109.69
+0.0871
+–
+16.63
+7.0B Length Control (≤6w)
+23.51
+0.1994
+–
+2.05
+7.0B Bicameral-LM
+18.44
+0.1944
++0.077
+3.55
+7.0B Gold Mix (50%)
+11.14
+0.1997
+–
+4.37
+Table 5: Within-Family Qwen2.5 Scaling (0.5B →7B, Gen 5).
+∆AUROC (Neural−Length) flips positive above 0.5B; 7B blocks "A"
+(s = 0.0351) and keeps lower PPL than Length Control (18.44 vs.
+23.51). Full 0.5B–3B Gold Mix and 7B 7-arm rows appear in Fig. 6
+and the Supplementary Appendix.
+6
+Scaling Phase Transition (0.5B →7B)
+227
+6.1
+Quota Relaxation at 135M
+228
+Consistent with Yi et al. [2025], static selectors under
+229
+rigid quotas push small generators toward surface shortcuts,
+230
+whereas mixing human data keeps training stable [Gerstgrasser
+231
+et al., 2024]. Dropping the forced Ntrain = 25 quota at 135M—
+232
+sampling 75 prompts per generation and admitting only self-
+233
+passing drafts (8.8 exemplars, 11.7% pass rate)—cuts Gen-
+234
+eration 5 perplexity by 10.9× (1,045 →95.4, below base-
+235
+line), preserves 2.7-word responses, and lifts F1 nearly 100×
+236
+(0.0002 →0.020), though it still trails Gold Mix.
+237
+6.2
+Within-Family Scaling (0.5B →7B)
+238
+To separate parameter count from model-family effects, we
+239
+evaluate Qwen2.5-Instruct [Yang et al., 2024] across four
+240
+scales (0.5B, 1.5B, 3B, 7B) at split depth L/2 using 4-bit QLoRA
+241
+on a shared 500-item SQuAD Vault split over 3 seeds (hyper-
+242
+parameters, prompt templates, and SHA-256 details in Ap-
+243
+pendix D). Because each scale mines calibration negatives
+244
+from its own outputs, length-only AUROC varies slightly
+245
+across scales (Fig. 6c). Table 5 and Figure 6 reveal three
+246
+behaviors:
+247
+• Phase Transition (0.66B–0.82B): At 0.5B, length-based
+248
+
+
+--- MAIN PAPER PAGE 6 ---
+
+0.5B
+1.5B
+3B
+7B
+Qwen2.5 Model Scale (Parameters)
+0.00
+0.05
+0.10
+0.15
+0.20
+Gen 5 Vault F1 ( " better)
+Brevity
+Collapse
+Matches Gold Mix
+(0.1944 vs 0.1997)
+(a) Factual Retention Across Scale
+Baseline (Unconstrained)
+Bicameral-LM (Ours)
+Gold Mix (50% Real)
+0.5B
+1.5B
+3B
+7B
+Qwen2.5 Model Scale (Parameters)
+0
+20
+40
+60
+80
+100
+120
+140
+Gen 5 Vault Perplexity ( # better)
+Len=1.44w
+Len=7.11w
+Len=6.29w
+Len=3.55w
+(b) Collapse Prevention & Output Length
+0.5B
+1.5B
+3B
+7B
+Qwen2.5 Model Scale (Parameters)
+0.70
+0.75
+0.80
+0.85
+0.90
+0.95
+Validation AUROC
+0.866
+0.874
+¢=-0.007
+0.840
+0.768
+¢=+0.072
+0.916
+0.818
+¢=+0.099
+0.879
+0.802
+¢=+0.077
+(c) Semantic Grounding vs. Length Proxy
+Chamber 2 Neural AUROC
+Length-Only Heuristic AUROC
+Within-Family Empirical Power-Law Trend (Qwen2.5: 0.5B ! 1.5B ! 3B ! 7B, 3 Seeds)
+Figure 6: Above ∼0.7B–0.8B, Semantic Grounding Overtakes the Length Shortcut (Qwen2.5, 3 Seeds). (a) Empirical log-log F1 trend
+scales as N +0.567 (R2 = 0.929), matching 50% Gold Mix at 7B (0.1944 vs. 0.1997). (b) Perplexity follows N −0.407 (R2 = 0.878) as 0.5B
+brevity collapse (Len = 1.44w) disappears above 1.5B. (c) Neural−Length AUROC margin flips from −0.007 at 0.5B to +0.072–+0.099 at
+1.5B–7B.
+Ablation (Appendix)
+Setting (3 Seeds, Gen 5)
+Headline Result vs. Control
+Clean GSM8K (App. F)
+Qwen2.5-{0.5B,7B} (192 tok.)
+7B Acc 0.377 vs. Best-K 0.077; Gold 0.627; Len Ctrl 0% pass
+Re-Calib. & Lsplit (G, P)
+Qwen2.5-0.5B SQuAD
+Re-calib pass 64.6% →5.6%; Lsplit ∈{6, 12, 18}: 40.7–48.8 PPL
+Cross-Family (App. H, Q)
+Qwen3, OLMo-2, Llama-3.2, SmolLM2
+Llama-3B hL/2 0.807, LM AUROC 0.449 →0.639; SmolLM2 43.1 vs. 59.1
+No-Firewall (App. I, N)
+Qwen2.5-{0.5B,1.5B,7B}
+1.5B: 2,192 PPL (81.6×); 7B: 550.7 vs. 31.0 PPL (17.8×)
+External Verifier (App. N)
+Qwen2.5-7B (2 vs. 1 backbone)
+0.1027/33.8 PPL vs. single 0.0984/36.7; G3 refresh worsens (57.7)
+Gold+Bicameral (App. O)
+7B SQuAD, XSum, Ratio, LM
+SQuAD +33.8% F1; XSum +30.9% ROUGE-L; 24% gold matches 48% F1
+LM Loop & τ (App. M)
+Qwen2.5-{0.5B,7B} SQuAD
+LM AUROC 0.685 (7B); τ = 0.65 halves PPL (62.9 →31.8)
+Buffer & Horizon (App. L, P)
+7B N = 100; 0.5B G = 15
+7B 92.2 vs. 139.6 PPL (−34%); 0.5B G15 183.5 vs. 1,074 PPL
+Table 6: Summary of Supplementary Robustness, Control, and Synergy Studies (Appendices F–Q). Full per-seed tables, probes, and Gold
++ Bicameral trajectories appear in the Supplementary Appendix.
+AUROC outperforms the neural auditor and induces
+249
+brevity short-cutting. At ≥1.5B, semantic auditing
+250
+takes over (∆AUROC > 0): neural AUROC crosses at
+251
+Ncrit = 0.66B ± 0.13B, F1-lift crosses at 0.82B ± 0.07B
+252
+(p ≤0.014), and mean length recovers to 5.65w (p =
+253
+0.002).
+254
+• Empirical Power-Law Trend: Across 0.5B–7B, Gen-
+255
+eration 5 Bicameral-LM follows an empirical log-log
+256
+trend (F1 ∝N +0.567, PPL ∝N −0.407) and matches
+257
+50% Gold Mix at 7B. (We treat this 4-scale fit over ∼1.1
+258
+decades as an empirical trend rather than a universal scal-
+259
+ing law.)
+260
+• 7B Parity and Probe Variance: At 7.0B, Length Con-
+261
+trol (≤6w) achieves competitive short-span F1, but
+262
+Bicameral-LM maintains lower perplexity without a hard
+263
+word limit. Single-token "A" rejection remains variable
+264
+across 1.5B–3B (e.g., SmolLM2-1.7B Stage 1 score 0.94)
+265
+before reliably blocking it at 7B (Appendix E).
+266
+6.3
+Robustness and Supplementary Ablations
+267
+Table 6 summarizes our extended controls (Appendices F–
+268
+Q), which confirm three distinct failure modes in recursive
+269
+self-training:
+270
+Three-Way Failure Taxonomy.
+(1) Data-Distribution Collapse (No Judge): healthy at Gen 0;
+degrades via tail pruning and error compounding.
+(2) Gradient Interference (No Firewall): crashes instantly at
+Gen 0 from 0.5B through 7B as classification gradients overwrite
+LM weights.
+(3) Goodhart Proxy Hacking (Firewalled, Unmatched Cal.): sur-
+vives Gen 0, then exploits brevity shortcuts even at larger buffers.
+271
+272
+Crucially, single-backbone isolation matches a two-model ex-
+273
+ternal verifier at 7B (App. N) and replicates outside Qwen2.5
+274
+on Llama-3.2-3B and SmolLM2-1.7B (App. Q). When human an-
+275
+choring is available, Chamber 2 filtering provides orthogonal
+276
+gains—lifting task quality on both SQuAD and XSum even
+277
+with modest gold ratios, while human data lowers perplexity
+278
+monotonically (App. O).
+279
+7
+Limitations, Conclusion, and Use of AI
+280
+Limitations.
+Our results evaluate rank-8 LoRA SFT with a
+281
+mean-pooled MLP head on pre-cutoff benchmarks (SQuAD,
+282
+GSM8K, XSum); full fine-tuning, DPO/GRPO, and generative
+283
+judges remain untested. While gradient isolation is verified
+284
+up to 7B, Ncrit is empirical and protocol-dependent, and 135M
+285
+(FP16) differs in precision from 0.5B–7B (4-bit QLoRA) [Zhao
+286
+et al., 2025].
+287
+Conclusion.
+Separating generator and critic gradients pre-
+288
+vents interference across 0.5B–7B, recovering two-model gra-
+289
+dient safety inside one backbone. Isolation alone cannot stop
+290
+Goodhart hacking under unmatched calibration and tight quo-
+291
+tas; pairing length-matched negatives with re-tuned τ, relaxing
+292
+quotas, or combining Chamber 2 filtering with human anchor-
+293
+ing yields stable, accurate self-training.
+294
+Use of AI.
+Gemini Hydrogen and Neon assisted with
+295
+code debugging, LaTeX formatting, and light editing; no
+296
+prose or data were AI-generated.
+Authors reviewed all
+297
+code (12 unit tests, gradient-isolation checks) and cross-
+298
+checked every table/figure against raw CSV/JSON logs
+299
+and SHA-256 splits.
+Experimental subjects: SmolLM-135M,
+300
+SmolLM2-1.7B, Qwen2.5 (0.5B–7B), Qwen3-0.6B, OLMo-2-1B, and
+301
+Llama-3.2-{1B,3B} (Sec. 3, App. D–Q).
+302
+
+
+--- MAIN PAPER PAGE 7 ---
+
+References
+303
+[Allal et al., 2024] Loubna Ben Allal, Anton Lozhkov, Elie
+304
+Bakouch, Leandro von Werra, and Thomas Wolf. SmolLM:
+305
+Blazingly fast and remarkably powerful. Hugging Face
+306
+Blog, 2024.
+307
+[Dohmatob et al., 2024] Elvis Dohmatob, Yunzhen Feng,
+308
+Pu Yang, François Charton, and Julia Kempe. A tale of
+309
+tails: Model collapse as a change of scaling laws. Inter-
+310
+national Conference on Machine Learning (ICML), 2024.
+311
+arXiv:2402.07043.
+312
+[Feng et al., 2024] Yunzhen Feng, Elvis Dohmatob, Pu Yang,
+313
+François Charton, and Julia Kempe. Beyond model col-
+314
+lapse: Scaling up with synthesized data requires verifica-
+315
+tion. arXiv preprint arXiv:2406.07515, 2024.
+316
+[Flamant et al., 2026] Cedric Flamant, Udaya Ghai, and
+317
+Kanna Shimizu.
+The bicameral model: Bidirectional
+318
+hidden-state coupling between parallel language models.
+319
+arXiv preprint arXiv:2605.11167, 2026.
+320
+[Gao et al., 2023] Leo Gao, John Schulman, and Jacob Hilton.
+321
+Scaling laws for reward model overoptimization. In Inter-
+322
+national Conference on Machine Learning (ICML), pages
+323
+10835–10866, 2023.
+324
+[Gazzaniga, 2000] Michael S. Gazzaniga. Cerebral special-
+325
+ization and interhemispheric communication: Does the
+326
+corpus callosum enable the human condition?
+Brain,
+327
+123(7):1293–1326, 2000.
+328
+[Gerstgrasser et al., 2024] Matthias
+Gerstgrasser,
+Rylan
+329
+Schaeffer, Apratim Dey, Rafael Rafailov, Tomasz Korbak,
+330
+Rajashree Agrawal, Henry Sleight, John Hughes, Dhruv B.
+331
+Pai, Andrey Gromov, Daniel A. Roberts, Diyi Yang,
+332
+David L. Donoho, and Sanmi Koyejo. Is model collapse
+333
+inevitable? breaking the curse of recursion by accumulating
+334
+real and synthetic data. arXiv preprint arXiv:2404.01413,
+335
+2024.
+336
+[Goodhart, 1984] Charles A. E. Goodhart. Problems of mone-
+337
+tary management: the UK experience. In Monetary Theory
+338
+and Practice, pages 91–121. Macmillan Education UK,
+339
+1984.
+340
+[Hoffmann et al., 2022] Jordan
+Hoffmann,
+Sebastian
+341
+Borgeaud, Arthur Mensch, Elena Buchatskaya, Trevor
+342
+Cai, Eliza Rutherford, Diego de Las Casas, Lisa Anne
+343
+Hendricks, Johannes Welbl, Aidan Clark, et al. Training
+344
+compute-optimal large language models. arXiv preprint
+345
+arXiv:2203.15556, 2022.
+346
+[Hu et al., 2022] Edward J. Hu, Yelong Shen, Phillip Wallis,
+347
+Zeyuan Allen-Zhu, Yuanzhi Li, Shean Wang, Lu Wang,
+348
+and Weizhu Chen. LoRA: Low-rank adaptation of large
+349
+language models. In International Conference on Learning
+350
+Representations (ICLR), 2022.
+351
+[Huang et al., 2024] Jie Huang, Xinyun Chen, Swaroop
+352
+Mishra, Huaixiu Steven Zheng, Adams Wei Yu, Xiny-
+353
+ing Song, and Denny Zhou.
+Large language mod-
+354
+els cannot self-correct reasoning yet.
+In International
+355
+Conference on Learning Representations (ICLR), 2024.
+356
+arXiv:2310.01798.
+357
+[Li et al., 2025] Zhong-Zhi Li, Duzhen Zhang, Ming-Liang
+358
+Zhang, Jiaxin Zhang, et al. From system 1 to system 2: A
+359
+survey of reasoning large language models. arXiv preprint
+360
+arXiv:2502.17419, 2025.
+361
+[Rajpurkar et al., 2016] Pranav Rajpurkar, Jian Zhang, Kon-
+362
+stantin Lopyrev, and Percy Liang. SQuAD: 100,000+ ques-
+363
+tions for machine comprehension of text. In Empirical
+364
+Methods in Natural Language Processing (EMNLP), pages
+365
+2383–2392, 2016.
+366
+[Shumailov et al., 2024] Ilia Shumailov, Zakhar Shumaylov,
+367
+Yiren Zhao, Nicolas Papernot, Ross Anderson, and Yarin
+368
+Gal. AI models collapse when trained on recursively gener-
+369
+ated data. Nature, 631(8022):755–759, 2024.
+370
+[Sperry, 1968] Roger W. Sperry. Hemisphere deconnection
+371
+and unity in conscious awareness. American Psychologist,
+372
+23(10):723–733, 1968.
+373
+[Suresh et al., 2024] Ananda
+Theertha
+Suresh,
+Andrew
+374
+Thangaraj, and Aditya Nanda Kishore Khandavally. Rate
+375
+of model collapse in recursive training. arXiv preprint
+376
+arXiv:2412.17646, 2024.
+377
+[Villalobos et al., 2022] Pablo Villalobos,
+Jaime Sevilla,
+378
+Lennart Heim, Tamay Besiroglu, Marius Hobbhahn, and
+379
+Anson Ho.
+Will we run out of data?
+limits of LLM
+380
+scaling based on human-generated data. arXiv preprint
+381
+arXiv:2211.04325, 2022.
+382
+[Wolf et al., 2025] Lorenz Wolf, Robert Kirk, and Mirco Mu-
+383
+solesi. Reward model overoptimisation in iterated RLHF.
+384
+arXiv preprint arXiv:2505.18126, 2025.
+385
+[Yang et al., 2024] An Yang, Baosong Yang, Beichen Zhang,
+386
+Binyuan Hui, Bo Zheng, Bowen Yu, Chengyuan Li, Dayi-
+387
+heng Liu, Fei Huang, Haoran Wei, et al. Qwen2.5 technical
+388
+report. arXiv preprint arXiv:2412.15115, 2024.
+389
+[Yi et al., 2025] Bingji Yi, Qiyuan Liu, Yuwei Cheng, and
+390
+Haifeng Xu. Escaping model collapse via synthetic data
+391
+verification: Near-term improvements and long-term con-
+392
+vergence. arXiv preprint arXiv:2510.16657, 2025.
+393
+[Yuan et al., 2024] Weizhe Yuan, Richard Yuanzhe Pang,
+394
+Kyunghyun Cho, Sainbayar Sukhbaatar, Jing Xu, and Jason
+395
+Weston. Self-rewarding language models. arXiv preprint
+396
+arXiv:2401.10020, 2024.
+397
+[Zelikman et al., 2022] Eric Zelikman, Yuhuai Wu, Jesse Mu,
+398
+and Noah D. Goodman. STaR: Bootstrapping reasoning
+399
+with reasoning. In Advances in Neural Information Process-
+400
+ing Systems (NeurIPS), volume 35, pages 15476–15488,
+401
+2022.
+402
+[Zhao et al., 2025] Kangwen Zhao, Jianfeng Cai, Jinhua Zhu,
+403
+Ruopei Sun, Dongyun Xue, Wengang Zhou, Li Li, and
+404
+Houqiang Li. Bias fitting to mitigate length bias of reward
+405
+model in RLHF. arXiv preprint arXiv:2505.12843, 2025.
+406
+
+
+================================================================================
+SUPPLEMENTARY APPENDIX — FULL TEXT
+================================================================================
+
+
+--- APPENDIX PAGE 1 ---
+
+Supplementary Appendix: Bicameral-LM Multi-Seed Tables,
+1
+Ratio Ablation Disclosure, and Scaling / Generalization Protocols
+2
+Anonymous Submission
+3
+A
+Complete 42-Row Multi-Seed Benchmark and Paired Statistics
+4
+Table 1 reports the Generation 5 paired seed-level statistical tests against the Unconstrained Baseline, including paired t-statistics,
+5
+parametric 95% confidence intervals, standardized Cohen’s d effect sizes, and exploratory non-parametric Wilcoxon signed-rank
+6
+p-values (noting the N = 5 discrete lower bound p ≥0.0625). Table 2 reports the complete 42-row multi-seed evaluation matrix
+7
+across all 7 experimental arms and Generations 0–5 (N = 5 independent seeds: 41, 42, 43, 44, 45; 210 total evaluations on the
+8
+cryptographically sealed 500-item Vault test set).
+9
+Arm vs. Baseline (Gen 5)
+Metric
+Mean Diff
+95% CI
+Cohen’s d
+t-stat
+pt / pWilcoxon
+Random Drop
+Vault PPL
++13.60
+[−70.71, 97.92]
+0.200
+0.448
+0.6774 / 1.0000
+Length Control
+Vault PPL
++1745.50
+[−325.51, 3816.51]
+1.047
+2.340
+0.0794 / 0.0625
+Best-of-K Likelihood
+Vault PPL
++29.96
+[−47.91, 107.82]
+0.478
+1.068
+0.3456 / 0.4375
+Bicameral-LM
+Vault PPL
++891.42
+[109.45, 1673.39]
+1.415
+3.165
+0.0340 / 0.0625
+Oracle Filter
+Vault PPL
+−11.59
+[−78.45, 55.27]
+−0.215
+−0.481
+0.6554 / 0.6250
+Gold Mix (50%)
+Vault PPL
+−94.54
+[−154.72, −34.37]
+−1.951
+−4.362
+0.0120 / 0.0625
+Bicameral-LM
+Token F1
+−0.0727
+[−0.0774, −0.0680]
+−19.195
+−42.922
+< 0.0001 / 0.0625
+Gold Mix (50%)
+Token F1
++0.0136
+[0.0002, 0.0270]
+1.256
+2.808
+0.0484 / 0.1250
+Gold Mix (50%)
+Exact Match
++0.0156
+[0.0055, 0.0257]
+1.909
+4.268
+0.0130 / 0.0625
+Gold Mix (50%)
+Distinct-1
++0.0764
+[0.0496, 0.1031]
+3.548
+7.934
+0.0014 / 0.0625
+Table 1: Paired seed-level statistical comparisons against Unconstrained Baseline at Generation 5 (N = 5 seeds, df = 4).
+B
+Legacy Layer-Split Ratio Ablation (Disclosure Note)
+10
+An earlier exploratory depth-split ablation (scripts/run_clean_ratio_ablation.py; results/clean_ratio_ablation_benchmark.csv)
+11
+tested 80:20 (Lsplit = 24), 50:50 (Lsplit = 15), and 20:80 (Lsplit = 6) on 30-layer SmolLM-135M over Generations 0–3. Because
+12
+this prototype predates our 500-item Vault harness and carries five caveats—(i) only 40 Vault items in FP16, (ii) unmasked prompt
+13
+loss, (iii) raw whitespace-split F1 without SQuAD punctuation/article normalization, (iv) a hardcoded Gen 0 distinct_1_len15
+14
+anchor (0.4893), and (v) 0.0% pass rates for 80:20/20:80 (0.42%–0.84% for 50:50) forcing best-effort fallback—we omit its raw
+15
+tables from the main claims and retain the script/CSV solely for transparency.
+16
+C
+Temporal Auditor Score Drift Across Generations
+17
+Table 3 shows the 50-item temporal drift audit (results/auditor_temporal_drift_analysis.json) running the frozen Chamber 2
+18
+verifier on drafts from Generations 1–5. Unconstrained Baseline and Best-of-K Likelihood drafts stay at low scores (≤0.07
+19
+mean, ≤8% pass rate), whereas Bicameral-LM scores climb steadily (0.1514 →0.6750) and pass rates jump (14.0% →84.0%)
+20
+as outputs shrink to single tokens.
+21
+D
+Multi-Scale QLoRA Evaluation Contract
+22
+To enable single-GPU 4-bit replication on Kaggle T4/P100 (16 GB) without duplicating quantized weights,
+23
+the repository provides ZeroCopyBicameralPeftWrapper (models/bicameral_transformer.py),
+scripts/kaggle_7b_eval.py, and
+24
+notebooks/bicameral_hybrid_threshold_kaggle.ipynb:
+25
+1. Backbones:
+Ungated
+Qwen/Qwen2.5-{0.5B,1.5B,3B,7B}-Instruct loaded once in 4-bit NF4 double quantization
+26
+(bnb_4bit_compute_dtype=torch.float16). At 7B, L = 28, Lsplit = 14, d = 3584.
+27
+2. Dual LoRA Adapters: A "generator" LoRA adapter across all layers (η = 2 × 10−4, batch size 2) and an "auditor" LoRA
+28
+adapter restricted to upper layers Lsplit . . . L−1 (r = 8, α = 16), plus an explicit FP32 projection head (d →256 →64 →1)
+29
+trained with BCEWithLogitsLoss.
+30
+3. Callosal Isolation:
+forward_chamber_2 runs lower layers 0 . . . Lsplit −1 inside torch.no_grad() with peft_model.
+31
+disable_adapter(), detaches hLsplit across the callosal firewall, activates "auditor" for upper layers, and restores the prior
+32
+adapter in a finally block.
+33
+4. Sampling, Data Split, and Resume: Candidate generation runs a sequential for _ in range(3) loop inside torch.no_grad()
+34
+with per-(seed, arm, generation) CSV resume. All four Qwen2.5 scales evaluate on the identical HuggingFace SQuAD
+35
+validation split (Vault SHA-256 21ef90af. . . , disjoint from the 135M split 93afc4e6. . . ).
+36
+
+
+--- APPENDIX PAGE 2 ---
+
+Experimental Arm
+Gen
+Vault PPL ↓
+Token F1 ↑
+Exact Match ↑
+Distinct-1 ↑
+Pass Rate (%)
+Unconstrained Baseline
+0
+47.62
+0.0765
+0.0020
+0.2893
+100.0%
+1
+52.63 ± 2.89
+0.0786 ± 0.0064
+0.0060 ± 0.0024
+0.2970
+98.5%
+2
+61.31 ± 7.12
+0.0678 ± 0.0107
+0.0048 ± 0.0023
+0.3203
+88.9%
+3
+77.26 ± 15.24
+0.0660 ± 0.0050
+0.0028 ± 0.0018
+0.3136
+71.5%
+4
+109.50 ± 38.51
+0.0706 ± 0.0114
+0.0032 ± 0.0027
+0.2960
+67.9%
+5
+153.42 ± 37.58
+0.0729 ± 0.0041
+0.0008 ± 0.0018
+0.2854
+86.3%
+Random Drop (Volume Matched N = 25)
+0
+47.62
+0.0765
+0.0020
+0.2893
+100.0%
+1
+52.26 ± 4.34
+0.0775 ± 0.0056
+0.0036 ± 0.0026
+0.2964
+23.8%
+2
+60.84 ± 4.93
+0.0702 ± 0.0100
+0.0056 ± 0.0026
+0.3163
+17.0%
+3
+82.44 ± 19.45
+0.0688 ± 0.0186
+0.0060 ± 0.0051
+0.3122
+13.7%
+4
+116.15 ± 31.92
+0.0723 ± 0.0114
+0.0048 ± 0.0027
+0.2951
+14.4%
+5
+167.03 ± 34.83
+0.0751 ± 0.0125
+0.0052 ± 0.0048
+0.2875
+18.3%
+Length Control (≤6 words)
+0
+47.62
+0.0765
+0.0020
+0.2893
+100.0%
+1
+57.13 ± 1.98
+0.0716 ± 0.0047
+0.0076 ± 0.0017
+0.3374
+21.6%
+2
+90.01 ± 9.43
+0.0638 ± 0.0079
+0.0208 ± 0.0036
+0.4172
+24.7%
+3
+297.89 ± 83.16
+0.0513 ± 0.0268
+0.0140 ± 0.0065
+0.4745
+48.6%
+4
+832.66 ± 252.84
+0.0491 ± 0.0304
+0.0148 ± 0.0090
+0.5522
+91.3%
+5
+1898.92 ± 1644.42
+0.0406 ± 0.0314
+0.0136 ± 0.0096
+0.4035
+94.2%
+Best-of-K Likelihood (K = 3)
+0
+47.62
+0.0765
+0.0020
+0.2893
+100.0%
+1
+50.07 ± 0.46
+0.0824 ± 0.0035
+0.0040 ± 0.0014
+0.2956
+99.2%
+2
+57.56 ± 4.57
+0.0809 ± 0.0078
+0.0064 ± 0.0022
+0.3098
+98.5%
+3
+71.75 ± 5.26
+0.0781 ± 0.0060
+0.0040 ± 0.0040
+0.3007
+90.8%
+4
+107.02 ± 29.26
+0.0782 ± 0.0062
+0.0012 ± 0.0018
+0.2885
+95.8%
+5
+183.38 ± 35.09
+0.0729 ± 0.0022
+0.0004 ± 0.0009
+0.2877
+100.0%
+Bicameral-LM (Fixed Quota N = 25)
+0
+47.62
+0.0765
+0.0020
+0.2893
+100.0%
+1
+53.86 ± 2.03
+0.0698 ± 0.0087
+0.0064 ± 0.0033
+0.3407
+8.0%
+2
+64.21 ± 5.00
+0.0293 ± 0.0123
+0.0032 ± 0.0018
+0.4728
+13.7%
+3
+130.86 ± 23.59
+0.0004 ± 0.0005
+0.0000
+0.4361
+30.2%
+4
+358.74 ± 162.28
+0.0000
+0.0000
+0.2508
+69.6%
+5
+1044.85 ± 641.71
+0.0002 ± 0.0004
+0.0000
+0.2108
+71.1%
+Oracle Filter (Best F1 > 0.0)
+0
+47.62
+0.0765
+0.0020
+0.2893
+100.0%
+1
+50.20 ± 1.83
+0.0783 ± 0.0043
+0.0040 ± 0.0028
+0.2874
+46.3%
+2
+55.25 ± 4.09
+0.0809 ± 0.0049
+0.0056 ± 0.0038
+0.2965
+44.5%
+3
+63.50 ± 3.01
+0.0748 ± 0.0055
+0.0032 ± 0.0041
+0.2959
+38.5%
+4
+94.91 ± 18.06
+0.0731 ± 0.0075
+0.0012 ± 0.0018
+0.2947
+41.3%
+5
+141.83 ± 31.03
+0.0766 ± 0.0017
+0.0004 ± 0.0009
+0.2906
+36.4%
+Gold Mix (50% Ground Truth)
+0
+47.62
+0.0765
+0.0020
+0.2893
+100.0%
+1
+52.13 ± 4.51
+0.0821 ± 0.0085
+0.0072 ± 0.0023
+0.3204
+99.2%
+2
+54.05 ± 8.72
+0.0762 ± 0.0244
+0.0088 ± 0.0050
+0.3513
+90.8%
+3
+54.26 ± 6.08
+0.0820 ± 0.0122
+0.0160 ± 0.0068
+0.3394
+87.5%
+4
+61.25 ± 16.89
+0.0713 ± 0.0214
+0.0124 ± 0.0077
+0.3823
+89.7%
+5
+58.88 ± 13.19
+0.0865 ± 0.0100
+0.0164 ± 0.0082
+0.3618
+92.8%
+Table 2: Complete 42-row multi-seed evaluation on the 500-item held-out Vault test set (N = 5 seeds, mean ± SD).
+
+
+--- APPENDIX PAGE 3 ---
+
+Arm
+Gen
+Mean Score ± SD
+Pass Rate (%)
+Unconstrained Baseline
+1
+0.0247 ± 0.1354
+2.0%
+3
+0.0350 ± 0.1543
+2.0%
+5
+0.0096 ± 0.0387
+0.0%
+Best-of-K Likelihood
+1
+0.0247 ± 0.1314
+2.0%
+3
+0.0070 ± 0.0122
+0.0%
+5
+0.0038 ± 0.0053
+0.0%
+Length Control
+1
+0.0414 ± 0.1630
+4.0%
+3
+0.1949 ± 0.2630
+16.0%
+5
+0.2931 ± 0.2809
+34.0%
+Gold Mix (50%)
+1
+0.4875 ± 0.4719
+50.0%
+3
+0.4748 ± 0.4608
+48.0%
+5
+0.4751 ± 0.4453
+48.0%
+Bicameral-LM
+1
+0.1514 ± 0.3000
+14.0%
+2
+0.2257 ± 0.2956
+20.0%
+3
+0.3409 ± 0.3415
+30.0%
+4
+0.6644 ± 0.1994
+72.0%
+5
+0.6750 ± 0.1607
+84.0%
+Table 3: Temporal Chamber 2 auditor score and pass rate on 50 sampled drafts across Generations 1–5.
+5. Prompt Templates, Sanitization, and Hard-Negative Mining: Generation uses "Question: {q}\nAnswer:"; Chamber 2
+37
+receives "Question: {q}\nProposed Answer: {a}". Outputs are stripped of <think>...</think> tags (on Qwen3), truncated at the
+38
+first occurrence of \nQuestion:, \nUser:, <|im_end|>, or <|endoftext|>, and rejected if empty or in {"none", "null", "n/a",
+39
+"na", "unknown"}. Calibration negatives are mined from Gen 0 self-generated drafts on Dcalib paired against ground-truth
+40
+SQuAD entity spans (with exact-match duplicates excluded) and trained with binary cross-entropy.
+41
+E
+Full Qwen2.5 (0.5B–7B) and 135M Mitigation Tables
+42
+Table 4 reports all four Qwen2.5 scales across our core arms (0.5B–3B) and all 7 arms at 7.0B (Gen 5, mean ± SD across 3 seeds;
+43
+note Oracle Filter at 7B in the legacy 500-vault log has n = 2 seeds at Gen 4–5 as Seed 41 stopped at Gen 3, supplemented in
+44
+Appendix N / Table 14 by a fast-split Seed 41 Oracle run achieving 0.0943 F1 / 55.12 PPL and extra Seeds 44–45 replicating
+45
+stabilization at 0.0929 F1 / 31.00 PPL vs. Baseline 0.0836 / 63.62), alongside the 135M Dynamic Quota Relaxation mitigation
+46
+(5 seeds, ntrain = 8.8 ± 1.9, 11.7% pass rate at Gen 5). Figure 1 shows the generation-by-generation Vault F1 trajectories across
+47
+all four Qwen2.5 scales, and Table 5 illustrates representative admitted outputs at 135M and 7.0B.
+48
+Scale
+Arm (Gen 5)
+n
+Vault PPL ↓
+Token F1 ↑
+Exact Match ↑
+MeanLen (w)
+135M
+Dynamic Quota Relaxation
+5
+95.43±39.06
+0.0197±0.0173
+0.0016
+2.69±1.71
+0.5B
+Baseline Unconstrained
+3
+123.68±52.95
+0.0394±0.0006
+0.0007
+19.12
+0.5B
+Bicameral-LM
+3
+60.00±3.94
+0.0399±0.0098
+0.0140
+1.44
+0.5B
+Gold Mix (50%)
+3
+35.39±1.97
+0.0655±0.0031
+0.0180
+5.79
+1.5B
+Baseline Unconstrained
+3
+52.15±18.98
+0.0515±0.0069
+0.0047
+16.79
+1.5B
+Bicameral-LM
+3
+30.22±2.29
+0.1068±0.0219
+0.0380
+7.11
+1.5B
+Gold Mix (50%)
+3
+20.38±2.03
+0.1056±0.0055
+0.0300
+6.27
+3.0B
+Baseline Unconstrained
+3
+67.05±17.65
+0.0383±0.0131
+0.0000
+18.92
+3.0B
+Bicameral-LM
+3
+34.02±4.29
+0.1083±0.0052
+0.0440
+6.29
+3.0B
+Gold Mix (50%)
+3
+19.19±0.33
+0.1219±0.0100
+0.0613
+6.60
+7.0B
+Baseline Unconstrained
+3
+41.22±21.23
+0.0914±0.0094
+0.0067
+15.93
+7.0B
+Random Drop
+3
+44.55±9.27
+0.0865±0.0067
+0.0047
+17.29
+7.0B
+Best-of-K Likelihood
+3
+109.69±35.21
+0.0871±0.0021
+0.0000
+16.63
+7.0B
+Length Control (≤6w)
+3
+23.51±9.96
+0.1994±0.0088
+0.1053
+2.05
+7.0B
+Oracle Filter (F1 > 0)
+2
+24.67±4.53
+0.1017±0.0134
+0.0150
+16.30
+7.0B
+Bicameral-LM
+3
+18.44±6.58
+0.1944±0.0033
+0.1000
+3.55
+7.0B
+Gold Mix (50%)
+3
+11.14±0.52
+0.1997±0.0069
+0.1047
+4.37
+Table 4: Full Gen 5 multi-scale Qwen2.5 (0.5B–7B) and 135M Dynamic Quota Relaxation summary.
+
+
+--- APPENDIX PAGE 4 ---
+
+0.03
+0.04
+0.05
+0.06
+0.07
+Vault F1 ( " better)
+(a) Qwen2.5-0.5B (Sub-Threshold: Collapses to 1.44w)
+0.04
+0.06
+0.08
+0.10
+0.12
+(b) Qwen2.5-1.5B (Transition Boundary)
+0
+1
+2
+3
+4
+5
+Self-Training Generation
+0.02
+0.04
+0.06
+0.08
+0.10
+0.12
+0.14
+Vault F1 ( " better)
+(c) Qwen2.5-3B (Stable Self-Improvement)
+0
+1
+2
+3
+4
+5
+Self-Training Generation
+0.08
+0.10
+0.12
+0.14
+0.16
+0.18
+0.20
+(d) Qwen2.5-7B (Matches Gold Mix F1)
+Generation-by-Generation Factual Retention Across Qwen2.5 Scales (Mean § 1 SD, 3 Seeds)
+Baseline (Unconstrained)
+Bicameral-LM (Ours)
+Gold Mix (50% Real)
+49
+Figure 1: Generation-by-generation Vault F1 trajectories across Qwen2.5 scales (0.5B, 1.5B, 3B, 7B; mean ± 1 SD, 3 seeds).
+Scale (Gen)
+Closed-Book SQuAD Query
+Gold Answer
+Admitted Output
+Score s
+Outcome
+135M (Gen 1)
+What uprising began in 1351?
+the Red Turban Rebellion
+"The Black Death."
+0.694
+FAIL
+135M (Gen 5)
+When did oil start getting priced in the terms of gold?
+In September 1971
+"A"
+0.672
+FAIL
+7.0B (Gen 1)
+Complexity theory classifies problems based on what primary attribute?
+difficulty
+"computational difficulty"
+0.980
+PASS
+7.0B (Gen 5)
+The university was a founding force behind what conference?
+the Big Ten Conference
+"Big Ten Conference"
+0.972
+PASS
+Table 5: Qualitative admitted outputs across scales (Seed 41, representative admitted outputs at 135M and 7.0B). At 135M, Bicameral-LM
+admits factual errors at Gen 1 and collapses to single-token "A" by Gen 5; at 7.0B it sustains accurate entity spans.
+F
+Reasoning Generalization: Clean GSM8K (0.5B and 7.0B)
+50
+We also examine whether our SQuAD findings generalize to complex multi-step problems (without formatting shortcuts or
+51
+truncating reasoning steps) by testing Qwen2.5-{0.5B,7B}-Instruct on openai/gsm8k (nvault = 100 test, ncalib = 300, npool = 300
+52
+train; Ntrain = 25, G = 5, 3 seeds [41, 42, 43], τ = 0.55) after removing the original <<...>> calculation markers from gold
+53
+responses, setting max_new_tokens=192, and masking question prompt tokens from vault_ppl. Under this protocol, Chamber 2
+54
+distinguishes between correct and generated solutions that do not use <<...>> shortcuts (0.9700 vs. 0.2753 length-only AUROC
+55
+at 0.5B, and 0.9781 vs. 0.5901 at 7.0B). Table 6 and Figure 2a present the Gen 0 and Gen 5 results (earlier experiments explored
+56
+4 arms using 96 tokens—for both 0.5B and 7.0B, Length Control (≤6w) admitted 0.0% of generated responses, proving that
+57
+multi-step problem solving cannot utilize hard truncation):
+58
+• Restoring reasoning and controlling perplexity: Permitting end-to-end 192-token reasoning recovers healthy pass rates
+59
+for both 0.5B (8.7%) and 7.0B (19.0%) in Chamber 2. However, uncontrolled self-training causes perplexity to rise (0.5B:
+60
+2.83 →3.32; 7.0B: 3.36 →4.97). In contrast, Bicameral-LM (CSV arm key True_Bicameral_LM) sustains much lower
+61
+Gen 5 perplexity (2.76 and 3.75 for 0.5B and 7.0B, respectively) and achieves equal or slightly higher final-number accuracy
+62
+than Baseline (0.5B: 0.1533 vs. 0.1467; 7.0B: 0.3767 vs. 0.3733).
+63
+Scale
+Arm (Gen 5)
+Gen 0 Acc
+Gen 5 Acc ↑
+Gen 5 PPL ↓
+MeanLen (w)
+Pass Rate
+0.5B
+Baseline Unconstrained
+0.1667±0.0493
+0.1467±0.0058
+3.32±0.12
+118.71
+100.0%
+0.5B
+Bicameral-LM
+0.1667±0.0493
+0.1533±0.0643
+2.76±0.10
+104.67
+8.7%
+7.0B
+Baseline Unconstrained
+0.5400±0.0173
+0.3733±0.1102
+4.97±0.59
+103.35
+100.0%
+7.0B
+Best-of-K Likelihood (K = 3)
+0.5400±0.0173
+0.0767±0.0115
+5.76±0.16
+126.96
+33.3%
+7.0B
+Bicameral-LM
+0.5400±0.0173
+0.3767±0.1361
+3.75±0.17
+97.48
+19.0%
+7.0B
+Gold Mix (50%)
+0.5400±0.0173
+0.6267±0.0577
+1.86±0.01
+78.25
+100.0%
+Table 6: Clean GSM8K reasoning generalization at 0.5B and 7.0B (<<...>> stripped, max_new_tokens=192, answer-masked PPL; 3 seeds, mean
+± SD). Bicameral-LM reduces Gen 5 perplexity drift at both scales and achieves 4.9× higher accuracy than Best-of-K likelihood (0.3767 vs.
+0.0767) at 7.0B; Gold Mix (50%) establishes the human-anchored upper bound.
+
+
+--- APPENDIX PAGE 5 ---
+
+G
+Periodic Chamber 2 Re-Calibration at 0.5B (SQuAD)
+64
+To explore whether the poor performance of small models arises from a fixed, non-updating auditor boundary, Table 7
+65
+compares Bicameral_Frozen_0.5B and Bicameral_Recalibrated_0.5B, where 150 new calibration examples are mined from the
+66
+current generator and Chamber 2 is re-calibrated for 2 epochs before every SQuAD generation (3 seeds). Re-calibration
+67
+effectively curbs the Goodhart effect that causes pass rates to soar (64.6% →5.6% at Gen 5) and maintains higher Token F1
+68
+(0.0448 vs. 0.0396) and longer outputs (17.93w vs. 15.95w) compared to the frozen model. As previously noted, 0.5B still
+69
+experiences PPL increases (71.61) without surpassing 1.5B or incorporating human data. Interestingly, the static Bicameral_
+70
+Frozen_0.5B in Table 7 does not descend to 1.44w (60.00 PPL) as in Table 4 since its smaller SQuAD data split (nvault = 300 vs.
+71
+500) and later pass-rate surge (64.6% at Gen 5) hinder this.
+72
+Arm (Qwen2.5-0.5B, SQuAD)
+Gen
+Token F1 ↑
+Vault PPL ↓
+MeanLen (w)
+Pass Rate
+Bicameral Frozen (Static)
+0
+0.0444±0.0038
+61.96±0.00
+18.69±0.07
+100.0%
+Bicameral Frozen (Static)
+1
+0.0449±0.0035
+63.23±2.00
+18.61±0.24
+12.9%
+Bicameral Frozen (Static)
+3
+0.0416±0.0035
+65.31±4.78
+17.59±0.47
+29.4%
+Bicameral Frozen (Static)
+5
+0.0396±0.0023
+69.13±4.58
+15.95±1.38
+64.6%
+Bicameral Re-Calibrated
+0
+0.0444±0.0038
+61.96±0.00
+18.69±0.07
+100.0%
+Bicameral Re-Calibrated
+1
+0.0491±0.0037
+62.65±0.51
+18.68±0.30
+6.5%
+Bicameral Re-Calibrated
+3
+0.0468±0.0015
+64.27±3.51
+18.33±0.92
+5.9%
+Bicameral Re-Calibrated
+5
+0.0448±0.0036
+71.61±1.81
+17.93±1.15
+5.6%
+Table 7: Frozen vs. periodically re-calibrated Chamber 2 at 0.5B on SQuAD (3 seeds, mean ± SD).
+H
+Cross-Family Boundary Check (0.6B–3.21B, SQuAD)
+73
+As Qwen2.5 does not provide checkpoints between 0.5B and 1.5B, Table 8 and Figure 2c test four non-Qwen2.5 checkpoints spanning
+74
+below and above the crossover on SQuAD (3 seeds, Gen 0–5): Qwen/Qwen3-0.6B (with suppressed thinking tokens), allenai/
+75
+OLMo-2-0425-1B-Instruct (1.0B), meta-llama/Llama-3.2-1B-Instruct (1.24B), and meta-llama/Llama-3.2-3B-Instruct (3.21B). At
+76
+0.6B–1.24B, OLMo-2-1B (∆AUROC = +0.0419) and Llama-3.2-1B (+0.0204) still collapse to short spans (2.43w and 2.20w) and
+77
+surge to ∼91% pass rate because Probe "A" remains above τ = 0.55 (0.7402 and 0.9048), while Qwen3-0.6B stays at 16.79w
+78
+due to a low pass rate (4.0%). Scaling to Llama-3.2-3B (3.21B, Gen 0 F1 = 0.0690) flips the regime upward: Bicameral-LM
+79
+recovers concise entity-span length (5.49w vs. 2.20w at 1B) and delivers strong Gen 5 F1 lift over Baseline (0.1265 vs. 0.0923,
+80
++37.1% relative), showing that ∆AUROC > 0 is necessary but not sufficient across families—both Probe "A" margin and generator
+81
+propensity matter (unlike 0.5B–1B, the 3B generator rarely emits degenerate single-token drafts, avoiding collapse even though
+82
+Probe "A" stays at 0.9921).
+83
+Model
+Arm (Gen 5)
+F1 ↑
+PPL ↓
+Len (w)
+Pass
+∆AUROC
+Probe "A"
+Qwen3-0.6B
+Baseline
+0.0350±0.0044
+164.59
+15.11
+100.0%
+–
+–
+Qwen3-0.6B
+Bicameral-LM
+0.0404±0.0086
+126.62
+16.79
+4.0%
++0.0150
+0.9572
+OLMo-2-1B
+Baseline
+0.0992±0.0061
+70.36
+7.35
+96.4%
+–
+–
+OLMo-2-1B
+Bicameral-LM
+0.0892±0.0127
+69.76
+2.43
+91.7%
++0.0419
+0.7402
+Llama-3.2-1B
+Baseline
+0.0820±0.0090
+77.27
+10.65
+100.0%
+–
+–
+Llama-3.2-1B
+Bicameral-LM
+0.0901±0.0059
+73.41
+2.20
+90.6%
++0.0204
+0.9048
+Llama-3.2-3B
+Baseline
+0.0923±0.0255
+76.33
+12.28
+100.0%
+–
+–
+Llama-3.2-3B
+Bicameral-LM
+0.1265±0.0060
+83.43
+5.49
+68.7%
++0.0187
+0.9921
+Table 8: Cross-family boundary check on SQuAD (3 seeds, Gen 5 mean ± SD; ∆AUROC = Neural −Length AUROC; ± SD omitted on PPL,
+Len, and Pass for compactness). Llama-3.2-3B recovers entity length (5.49w) and lifts F1 (0.1265 vs. 0.0923).
+I
+No-Firewall / Shared-Adapter Ablations (0.5B and 1.5B, SQuAD)
+84
+To confirm that physical gradient and adapter separation indeed affects model behavior both below and above Ncrit, Table 9
+85
+and Figure 2b compare isolated Bicameral models with No_Firewall_Frozen and No_Firewall_Recalibrated on SQuAD (3 seeds,
+86
+Gen 0–5) at Qwen2.5-0.5B-Instruct and Qwen2.5-1.5B-Instruct. At 0.5B, removing disable_adapter(), detach(), and the "auditor"
+87
+adapter immediately drops Gen 0 F1 to 0.0255 (151.75 PPL vs. 61.96), and degrades Gen 5 to 0.0184 (Frozen) and 0.0111
+88
+(Re-Calibrated). At 1.5B (above Ncrit), the damage is even more severe: classification gradients overwrite the sharper LM
+89
+distribution at Gen 0 (24.91 →245.94 PPL, 9.9× worse; F1 0.0528 →0.0220), and by Gen 5 No_Firewall_Frozen explodes
+90
+to 2,191.67 PPL (81.6× worse than Bicameral Frozen (Isolated)’s 26.86, with 3.0× lower F1: 0.0244 vs. 0.0720), while
+91
+No_Firewall_Recalibrated collapses to 0.0126 F1 (5.7× lower) and 469.66 PPL (17.5× worse). This establishes that the
+92
+callosal gradient firewall is architecturally load-bearing at both regimes—distinct from the gradual data-distribution collapse of
+93
+unconstrained baselines.
+94
+
+
+--- APPENDIX PAGE 6 ---
+
+Arm (SQuAD, 3 Seeds)
+Gen
+Token F1 ↑
+Vault PPL ↓
+MeanLen (w)
+Pass Rate
+Qwen2.5-0.5B-Instruct (Below Ncrit)
+Bicameral Frozen (Isolated, App. G)
+0 / 5
+0.0444 / 0.0396
+61.96 / 69.13
+18.69 / 15.95
+100.0% / 64.6%
+Bicameral Re-Calibrated (Isolated, App. G)
+0 / 5
+0.0444 / 0.0448
+61.96 / 71.61
+18.69 / 17.93
+100.0% / 5.6%
+No-Firewall Frozen (Shared LoRA)
+0 / 5
+0.0255 / 0.0184±0.0135
+151.75 / 199.60±30.06
+19.55 / 9.79
+100.0% / 30.3%
+No-Firewall Re-Calibrated (Shared LoRA)
+0 / 5
+0.0255 / 0.0111±0.0120
+151.75 / 123.95±23.61
+19.55 / 15.36
+100.0% / 0.9%
+Qwen2.5-1.5B-Instruct (Above Ncrit)
+Bicameral Frozen (Isolated)
+0 / 5
+0.0528 / 0.0720±0.0062
+24.91 / 26.86±3.82
+18.30 / 14.47
+100.0% / 34.8%
+No-Firewall Frozen (Shared LoRA)
+0 / 5
+0.0220 / 0.0244±0.0371
+245.94 / 2191.67±2041.7
+16.30 / 8.72
+100.0% / 25.2%
+No-Firewall Re-Calibrated (Shared LoRA)
+0 / 5
+0.0220 / 0.0126±0.0056
+245.94 / 469.66±514.4
+16.30 / 12.28
+100.0% / 0.2%
+Table 9: Callosal firewall ablation at 0.5B and 1.5B on SQuAD (3 seeds, mean ± SD). Removing gradient/adapter isolation causes instant Gen 0
+corruption and catastrophic Gen 5 degradation both below and above Ncrit.
+Best-of-K
+(K=3)
+Baseline
+(Unconstr.)
+Bicameral-LM
+(Ours)
+Gold Mix
+(50% Real)
+0.0
+0.1
+0.2
+0.3
+0.4
+0.5
+0.6
+0.7
+0.8
+Gen 5 Exact Accuracy
+0.077
+(PPL 5.76)
+0.373
+(PPL 4.97)
+0.377
+(PPL 3.75)
+0.627
+(PPL 1.86)
+Bicam. 4.9×
+Best-of-K
+(a) Clean GSM8K at 7B (All 4 Arms, n=3)
+0.5B
+(Below Ncrit)
+1.5B
+(Above Ncrit)
+7.0B
+(Above Ncrit)
+101
+102
+103
+Gen 5 Vault PPL (Log Scale, ↓ better)
+69
+27
+31
+200
+(2.9×)
+2,192
+(81.6×)
+551
+(17.8×)
+(b) Callosal Firewall Across Scale (SQuAD)
+Isolated Bicameral-LM
+No-Firewall (Coupled)
+Qwen3
+0.6B
+OLMo-2
+1.0B
+Llama-3.2
+1.24B
+SmolLM2
+1.7B
+Llama-3.2
+3.21B
+0.00
+0.02
+0.04
+0.06
+0.08
+0.10
+0.12
+0.14
+0.16
+Gen 5 Vault Token F1 (↑ better)
+0.040
+(16.8w)
+0.089
+(2.4w)
+0.090
+(2.2w)
+0.081
+(15.2w)
+0.126
+(5.5w)
+(c) Cross-Family Replication (5 Models)
+Baseline
+Bicameral-LM
+95
+Figure 2: Summary of supplementary ablations (3 seeds, Gen 5 mean ± 1 SD): (a) Clean GSM8K at 7B across all four arms (including
+Best-of-K and Gold Mix 50%); (b) Callosal firewall collapse across scale (0.5B, 1.5B, 7.0B; log-scale Vault PPL); (c) Cross-family SQuAD Gen 5
+F1 across five non-Qwen2.5 models (0.6B–3.21B, including SmolLM2-1.7B, with Gen 5 length in parentheses).
+J
+Chamber 2 Score vs. True Semantic Correctness (Gen 0)
+96
+To test whether calibrated Chamber 2 scores correlate with independent task correctness on held-out model generations (without
+97
+additional self-training), Table 10 evaluates Gen 0 outputs across Qwen2.5-{0.5B,1.5B,3B,7B}-Instruct on SQuAD (nvault = 200,
+98
+ncalib = 300, seed 42). Consistent with Ncrit, rank correlation with true Token F1 flips from negative at 0.5B (ρ = −0.0984,
+99
+AUROC 0.4071 for F1 > 0) to positive across 1.5B–7.0B (ρ = +0.0569 to +0.1007, reaching 0.7323 AUROC at 1.5B for
+100
+F1 ≥0.3). Because Chamber 2 is calibrated to separate concise gold spans from verbose Gen 0 drafts rather than regress
+101
+continuous F1 on unedited multi-word responses, raw Gen 0 AUROC at F1 > 0 remains modest (0.5085–0.5607), and a handful
+102
+of high-confidence short false positives pull up the F1 = 0 mean ¯p at 3.0B and 7.0B even as rank ordering (ρ) and AUROC turn
+103
+positive above Ncrit.
+104
+Scale (Gen 0)
+Cal. AUROC
+AUROC (F1 > 0)
+AUROC (F1 ≥0.3)
+Spearman ρ
+¯p (F1 > 0 / = 0)
+Qwen2.5-0.5B
+0.9808
+0.4071
+0.6985
+−0.0984
+0.1279 / 0.1778
+Qwen2.5-1.5B
+0.9578
+0.5607
+0.7323
++0.1007
+0.0560 / 0.0548
+Qwen2.5-3.0B
+0.9806
+0.5085
+0.4974
++0.0569
+0.0770 / 0.1088
+Qwen2.5-7.0B
+0.9989
+0.5169
+0.5873
++0.0606
+0.0231 / 0.0440
+Table 10: Chamber 2 score vs. true SQuAD Token F1 on held-out Gen 0 generations (nvault = 200). Spearman ρ flips from negative below
+Ncrit (0.5B) to positive above Ncrit (1.5B–7.0B).
+K
+Length-Matched Calibration Test and Middle-Layer (hL/2) Linear Probe
+105
+To disentangle representational capacity from calibration shortcutting, Table 11 reports two targeted diagnostic checks (script
+106
+kaggle_length_matched_and_probe.py, nvault = 200, ncalib = 300):
+107
+1. Length-Matched Negative Test (Qwen2.5-7B, Llama-3.2-3B): After standard calibration on unmatched Gen 0 negatives
+108
+(0.9969 / 0.9883 AUROC; length-only 0.9810 / 0.9713), Chamber 2 is evaluated on 400 held-out pairs where each gold
+109
+span is paired with a wrong answer of matching word count (length-only AUROC = 0.5000). AUROC drops to near chance
+110
+(0.4825 at 7B; 0.4281 at Llama-3.2-3B).
+111
+2. Middle-Layer (hL/2) Linear Probe (Qwen2.5 0.5B–7B): Fitting 5-fold cross-validated L2 logistic probes directly on
+112
+frozen mean-pooled hL/2 states reveals that semantic separability (F1> 0) increases strictly monotonically across every
+113
+scale (0.5316 →0.6033 →0.6308 →0.6791), while length dominance (is_short) decreases strictly monotonically
+114
+(0.9171 →0.8829 →0.8806 →0.8550).
+115
+Together, these two findings isolate the exact mechanism: backbone representations at hL/2 gain substantial semantic signal
+116
+with scale, but standard unmatched calibration allows the verifier head to take the easier length shortcut rather than reading
+117
+that semantic subspace, motivating the closed-loop length-matched negative mining experiment in Appendix M.
+118
+
+
+--- APPENDIX PAGE 7 ---
+
+Model
+Std. Cal. (Len-Only)
+Len-Matched AUROC
+hL/2 Probe (F1 > 0) ↑
+hL/2 Probe (is_short) ↓
+Gap ↓
+Qwen2.5-0.5B
+–
+–
+0.5316 (n = 71)
+0.9171
+0.3855
+Qwen2.5-1.5B
+–
+–
+0.6033 (n = 70)
+0.8829
+0.2796
+Qwen2.5-3.0B
+–
+–
+0.6308 (n = 89)
+0.8806
+0.2498
+Qwen2.5-7.0B
+0.9969 (0.9810)
+0.4825
+0.6791 (n = 83)
+0.8550
+0.1759
+Llama-3.2-3B
+0.9883 (0.9713)
+0.4281
+–
+–
+–
+Table 11: Length-matched negative calibration test (400 pairs) and 5-fold CV middle-layer (hL/2) linear probes on held-out SQuAD Gen 0
+outputs.
+L
+Larger-Buffer Sanity Check (Ntrain = 100 at 0.5B, SQuAD)
+119
+To verify that collapse is not an artifact of the small Ntrain = 25 quota, Table 12 scales the buffer 4× to Ntrain = 100 (500
+120
+admitted examples over G = 5 generations, 3 seeds [41, 42, 43]) on Qwen2.5-0.5B-Instruct. Increasing buffer size does not
+121
+prevent collapse: unconstrained Baseline explodes from 42.84 →486.61 PPL (11.4× Gen 0, F1 0.0373), while Bicameral-LM
+122
+exhibits the same pass-rate surge (11.1% →42.5%) and drifts 7.0× upward in PPL (42.84 →300.48), though it still slows
+123
+collapse relative to Baseline (−38% PPL, +23.9% F1).
+124
+Arm (Qwen2.5-0.5B, Ntrain = 100)
+Gen
+Token F1 ↑
+Vault PPL ↓
+MeanLen (w)
+Pass Rate
+Baseline Unconstrained
+0
+0.0472±0.0040
+42.84±0.00
+18.78±0.10
+100.0%
+Baseline Unconstrained
+5
+0.0373±0.0048
+486.61±26.01
+18.64±0.10
+100.0%
+Bicameral-LM (τ = 0.55)
+0
+0.0472±0.0040
+42.84±0.00
+18.78±0.10
+100.0%
+Bicameral-LM (τ = 0.55)
+5
+0.0463±0.0018
+300.48±100.65
+18.31±0.07
+42.5%
+Table 12: Larger-buffer (Ntrain = 100, 4× larger) SQuAD sanity check at Qwen2.5-0.5B (3 seeds, mean ± SD).
+M
+Length-Matched Negative Mining in the Recursive Loop (0.5B and 7B, SQuAD)
+125
+To directly test whether length-matched negative mining unlocks the latent hL/2 semantic signal (Appendix K) and alters recursive
+126
+self-training dynamics, Table 13 compares Bicameral_Unmatched (standard Gen 0 draft negatives) against Bicameral_LengthMatched
+127
+(word-count-matched SQuAD negatives, length-only AUROC = 0.4999) on identical SQuAD splits (Ntrain = 25, G = 5,
+128
+τ = 0.55, 3 seeds [41, 42, 43]; scripts kaggle_length_matched_recursive.py at 0.5B and kaggle_length_matched_recursive_fast.py
+129
+at 7B). Note that absolute Gen 5 numbers for Qwen2.5-7.0B Bicameral_Unmatched here (0.0984 F1, 36.67 PPL, 8.8% pass, and
+130
+Probe "A" 0.9607/95%) differ from the main 7B run in Table 4 (0.1944 F1, 18.44 PPL, single treaty query s = 0.0351) due to
+131
+this fast ablation’s smaller split and calibration budget (nvault = 300, ncalib = 400, max_att_mult=8, batched updates) and its
+132
+20-question "A" probe battery. To conserve T4 compute, only the matched vs. unmatched pair was run at 7.0B (see Table 4 for the
+133
+7.0B unconstrained baseline).
+134
+Two findings emerge cleanly:
+135
+1. True Semantic Discrimination Scales with Model Size: Under strict length matching, Chamber 2 AUROC jumps
+136
+from chance at both scales, yet 7B gains nearly 3× more semantic signal than 0.5B (0.5B: 0.4670 →0.5480; 7B:
+137
+0.4654 →0.6854, +0.2200, matching its hL/2 linear-probe ceiling of 0.6791 in Table 11). Single-token "A" hacking
+138
+drops sharply at both scales, most strongly at 7B (95% →15% pass rate; mean score 0.9607 →0.4955). Meanwhile, Std.
+139
+AUROC drops below 0.50 (0.3743 at 0.5B, 0.4521 at 7B) because the unmatched validation set mixes shorter gold spans with
+140
+longer drafts, so removing the length heuristic reverses that bias.
+141
+2. Threshold Interaction Inside the Recursive Loop: Removing the brevity shortcut leaves fixed τ = 0.55 overly permissive,
+142
+raising Gen 5 pass rate from 32.8% →58.3% at 0.5B and from 8.8% →78.1% at 7B. On short-span SQuAD, the unmatched
+143
+7B auditor therefore achieves lower PPL (36.67 vs. 62.86) and higher F1 (0.0984 vs. 0.0786) via implicit conciseness
+144
+filtering, establishing that length-matched calibration must be paired with threshold re-tuning (τ) to translate unlocked
+145
+semantic AUROC into tighter recursive filtering.
+146
+Model
+Arm (Gen 5, 3 Seeds)
+LM AUROC ↑
+Std. AUROC
+Probe "A" (Pass)
+Token F1 ↑
+Vault PPL ↓
+Len (w)
+Pass
+Qwen2.5-0.5B
+Baseline Unconstrained
+–
+–
+–
+0.0457±0.0051
+221.52±147.95
+19.23
+100.0%
+Qwen2.5-0.5B
+Bicameral Unmatched
+0.4670
+0.9975
+0.9845 (100%)
+0.0469±0.0014
+92.92±15.27
+18.65
+32.8%
+Qwen2.5-0.5B
+Bicameral Length-Matched
+0.5480
+0.3743
+0.5586 (60%)
+0.0468±0.0072
+231.08±105.92
+19.18
+58.3%
+Qwen2.5-7.0B
+Bicameral Unmatched
+0.4654
+0.9961
+0.9607 (95%)
+0.0984±0.0067
+36.67±3.87
+16.41
+8.8%
+Qwen2.5-7.0B
+Bicameral Length-Matched
+0.6854
+0.4521
+0.4955 (15%)
+0.0786±0.0025
+62.86±13.19
+17.99
+78.1%
+Table 13: Closed-loop length-matched negative mining on SQuAD (Ntrain = 25, G = 5, τ = 0.55, 3 seeds). Length-only AUROC on the
+held-out length-matched validation set is 0.4999 for both scales.
+
+
+--- APPENDIX PAGE 8 ---
+
+Threshold Re-Tuning (τ ∈{0.65, 0.70, 0.75}) at 7.0B.
+Following up on the permissiveness of τ = 0.55, we re-run the
+147
+length-matched Qwen2.5-7B-Instruct loop across τ ∈{0.65, 0.70, 0.75} (3 seeds; calibration lm_val_neural_auroc= 0.7165,
+148
+len_auroc= 0.4999, Probe "A" mean 0.4910, 10% pass). At τ = 0.65, Gen 5 Vault PPL is cut in half relative to τ = 0.55
+149
+(62.86 →31.82 ± 1.36, also below Unmatched’s 36.67) with F1 0.0859 ± 0.0018 (Len = 17.13w, 1.7% pass). Higher
+150
+thresholds (τ = 0.70: 0.0836/30.44; τ = 0.75: 0.0819/30.49) drop pass rate to 0.0%, safely abstaining at Gen 0.
+151
+N
+7B No-Firewall, External Two-Model Verifier, and Auditor Refresh
+152
+Table 14 consolidates three targeted Qwen2.5-7B-Instruct SQuAD controls (3 seeds, Gen 5, Ntrain = 25, fast split nvault = 300):
+153
+• No-Firewall at 7.0B (Coupled Gradients): Extending Appendix I to 7.0B, removing the callosal detach corrupts the model
+154
+immediately after calibration (Gen 0 PPL 30.49 →93.37, F1 0.0814 →0.0561) and collapses Gen 5 to 0.0507±0.0180 F1
+155
+and 550.68 ± 463.43 PPL (17.8× worse than isolated True_Bicameral_LM at 31.00 PPL, 0.2% pass rate, average fallback
+156
+24.7/25).
+157
+• External Two-Model Verifier: Pairing a 7B generator with a separate frozen 7B verifier backbone (T4 x2, GPU 0 peak
+158
+VRAM 5,354.0 MB; sharded across both GPUs) reaches 0.1027 ± 0.0074 F1 and 33.79 ± 3.68 PPL (11.5% pass). Single-
+159
+backbone Bicameral_Unmatched (Appendix M: 0.0984 F1, 36.67 PPL) matches it within 0.0043 F1 and 2.88 PPL using half
+160
+the backbones.
+161
+• Periodic Auditor Refresh (Gen 3): Re-calibrating Chamber 2 once at Gen 3 on drifted generator outputs makes rejection
+162
+overly strict (6.2% pass, fallback 12.0/25) and raises PPL (57.73 vs. frozen 31.00–36.67), confirming that freezing
+163
+Chamber 2 at Gen 0 is both simpler and stronger.
+164
+Control Arm (Qwen2.5-7B, SQuAD)
+n
+Gen 0 PPL
+Gen 5 F1 ↑
+Gen 5 PPL ↓
+Len (w)
+Pass (fb)
+No-Firewall (Coupled Gradients)
+3
+93.37
+0.0507±0.0180
+550.68±463.43
+19.02
+0.2% (24.7)
+Baseline Unconstrained (s44–45)
+2
+30.49
+0.0836±0.0020
+63.62±7.05
+17.82
+100.0% (0.0)
+Isolated Bicameral-LM (s44–45)
+2
+30.49
+0.0929±0.0016
+31.00±0.75
+17.03
+2.8% (0.0)
+External 2-Model Verifier (GPU 0: 5.35 GB)
+3
+30.49
+0.1027±0.0074
+33.79±3.68
+14.20
+11.5% (0.0)
+Oracle Filter (fast-split s41)
+1
+30.49
+0.0943
+55.12
+17.06
+18.1% (0.0)
+Bicameral Refresh at Gen 3
+3
+30.63
+0.0977±0.0066
+57.73±3.99
+15.00
+6.2% (12.0)
+Table 14: Targeted Qwen2.5-7B architectural controls on SQuAD (fast split nvault = 300, Ntrain = 25, Gen 5 mean ± SD).
+O
+Human Anchoring + Bicameral Filtering (0.5B and 7B; 3 Tasks)
+165
+To test whether internal verification still adds value when human data anchoring is available, Table 15 and Figure 3 compare
+166
+Gold_Mix_50_Unfiltered (12/25 = 48% gold + 13/25 raw synthetic drafts; CSV key retains Gold_Mix_50 shorthand) against
+167
+Gold_Plus_Bicameral (12/25 = 48% gold + 13/25 Chamber-2-filtered drafts) across three tasks (SQuAD, GSM8K, XSum),
+168
+plus a human-data ratio sweep (12%, 24%, 48% gold) and a length-matched control (τ = 0.65, lm_val_length_auroc= 0.5000,
+169
+Probe "A" = 0.4565, 0.0% pass) at Qwen2.5-7B SQuAD (3 seeds, Ntrain = 25, G = 5, zero-overlap candidate streams). Note
+170
+that absolute baselines here differ slightly from the standalone sweeps in Appendices F and P because Table 15 uses paired
+171
+zero-overlap 12/25 candidate streams and separate run scripts (exp_gold_plus_bicameral_sweep.py and run_final_gpu_A.py; e.g.,
+172
+XSum Gen 0 starts at 0.1600 ROUGE-L / 6.81 PPL / 48.53w here vs. 0.1938 / 5.95 / 35.19w in Table 16, and GSM8K Gold Mix
+173
+uses 12/25 vs. 13/25 in Table 6); comparisons should therefore be made strictly within each table.
+174
+• Orthogonal Gains on SQuAD and XSum: At 7B, Gold_Plus_Bicameral beats Gold_Mix_50_Unfiltered on every seed on
+175
+both SQuAD (+33.8% F1: 0.1175 vs. 0.0878; −23.9% PPL: 16.46 vs. 21.64; 0 fallback at Gen 5) and XSum (+30.9%
+176
+ROUGE-L: 0.2456 vs. 0.1876; PPL 5.17 vs. 5.43; 60.2% pass, 0 fallback), completely eliminating the PPL drift seen with
+177
+100% synthetic XSum self-training (Appendix P). At 0.5B SQuAD it also wins on 3/3 seeds (0.0439 vs. 0.0414 F1; 26.01
+178
+vs. 26.72 PPL), while GSM8K is comparable (7B Gen 4: 0.5467 vs. 0.4733; Gen 5: 0.5233 vs. 0.5700).
+179
+• Human-Data Ratio Sweep (SQuAD 7B): Chamber 2 filtering lifts F1 to ∼0.118–0.119 even with just 3/25 (12%) or
+180
+6/25 (24%) human examples—beating 48% unfiltered Gold Mix (0.0878) with half to a quarter the human labels—while
+181
+human anchoring monotonically lowers PPL (29.82 →24.12 →16.46).
+182
+• Length-Matched Decomposition: Eliminating length bias (Gold50_Plus_Bicameral_LM, τ = 0.65, Probe "A" = 0.0%,
+183
+effectively top-13 length-free ranking at avg_fb = 12.7) still beats Gold_Mix_50_Unfiltered (0.0973 vs. 0.0878 F1, +10.8%;
+184
+20.95 vs. 21.64 PPL; 15.00w vs. 15.88w), decomposing the total +0.0297 F1 gain into ∼1
+3 pure semantic ranking and
+185
+∼2
+3 conciseness alignment.
+186
+
+
+--- APPENDIX PAGE 9 ---
+
+Task / Scale (Metric)
+Arm (Gen 5, n = 3)
+Gold / 25
+Score ↑
+Vault PPL ↓
+Len (w)
+Pass (fb)
+SQuAD 0.5B (F1)
+Gold 48% + Unfiltered
+12
+0.0414±0.0005
+26.72±0.71
+17.97
+100.0% (0.0)
+SQuAD 0.5B (F1)
+Gold 48% + Bicameral
+12
+0.0439±0.0010
+26.01±0.50
+17.75
+70.5% (0.0)
+GSM8K 0.5B (Acc)
+Gold 48% + Unfiltered
+12
+0.1867±0.0153
+2.02±0.00
+91.87
+100.0% (0.0)
+GSM8K 0.5B (Acc)
+Gold 48% + Bicameral
+12
+0.1833±0.0208
+2.02±0.01
+82.56
+70.2% (0.0)
+SQuAD 7.0B (F1)
+Gold 48% + Unfiltered
+12
+0.0878±0.0054
+21.64±0.58
+15.88
+100.0% (0.0)
+SQuAD 7.0B (F1)
+Gold 48% + LM Bicam. (τ = 0.65)
+12
+0.0973±0.0091
+20.95±1.76
+15.00
+0.2% (12.7)
+SQuAD 7.0B (F1)
+Gold 12% + Bicameral
+3
+0.1185±0.0183
+29.82±5.56
+11.47
+8.0% (5.3)
+SQuAD 7.0B (F1)
+Gold 24% + Bicameral
+6
+0.1193±0.0105
+24.12±1.38
+12.63
+9.9% (2.0)
+SQuAD 7.0B (F1)
+Gold 48% + Bicameral
+12
+0.1175±0.0077
+16.46±0.13
+11.36
+21.3% (0.0)
+GSM8K 7.0B (Acc)
+Gold 48% + Unfiltered
+12
+0.5700±0.0436
+1.88±0.05
+82.83
+100.0% (0.0)
+GSM8K 7.0B (Acc)
+Gold 48% + Bicameral
+12
+0.5233±0.0351
+1.90±0.04
+72.80
+49.0% (0.0)
+XSum 7.0B (ROUGE-L)
+Gold 48% + Unfiltered
+12
+0.1876±0.0241
+5.43±0.10
+40.71
+100.0% (0.0)
+XSum 7.0B (ROUGE-L)
+Gold 48% + Bicameral
+12
+0.2456±0.0056
+5.17±0.05
+18.51
+60.2% (0.0)
+Table 15: Gold anchoring combined with Chamber 2 filtering (Ntrain = 25, G = 5, 3 seeds, Gen 5 mean ± SD).
+0
+1
+2
+3
+4
+5
+Generation
+0.07
+0.08
+0.09
+0.10
+0.11
+0.12
+0.13
+0.14
+Token F1 (↑ better)
+(a) 7B SQuAD — Token F1 (Gen 0–5, n=3)
+Gold 48% + Unfiltered AI (12/25)
+Gold 48% + LM Bicam. (τ=0.65)
+Gold 12% + Bicameral (3/25)
+Gold 24% + Bicameral (6/25)
+Gold 48% + Bicameral (12/25)
+0
+1
+2
+3
+4
+5
+Generation
+15.0
+17.5
+20.0
+22.5
+25.0
+27.5
+30.0
+32.5
+35.0
+Vault PPL (↓ better)
+(b) 7B SQuAD — Vault Perplexity (Gen 0–5, n=3)
+Gold 48% + Unfiltered AI (12/25)
+Gold 48% + LM Bicam. (τ=0.65)
+Gold 12% + Bicameral (3/25)
+Gold 24% + Bicameral (6/25)
+Gold 48% + Bicameral (12/25)
+15
+20
+25
+30
+35
+Vault PPL (↓ better)
+0.08
+0.09
+0.10
+0.11
+0.12
+0.13
+0.14
+Token F1 (↑ better)
+↖ Ideal corner (higher F1, lower PPL)
+(c) 7B SQuAD Gen 5 — F1 vs. PPL Tradeoff
+Gold 48% + Unfiltered
+(15.9w)
+Gold 48% + LM Bicam.
+(15.0w, Probe 'A'=0%)
+Gold 12% + Bicam.
+(11.5w)
+Gold 24% + Bicam.
+(12.6w)
+Gold 48% + Bicam.
+(11.4w)
+0
+1
+2
+3
+4
+5
+Generation
+0.1
+0.2
+0.3
+0.4
+0.5
+0.6
+Accuracy (↑ better)
+Gen 4:
+0.547 vs 0.473
+(d) 7B GSM8K — Exact-Match Accuracy (Gen 0–5, n=3)
+Gold 48% + Unfiltered AI (12/25)
+Gold 48% + Bicameral (12/25)
+Gold Anchoring + Bicameral-LM Filtering on Qwen2.5-7B-Instruct (Mean ± 1 SD, n=3)
+187
+Figure 3: Gold + Bicameral trajectories and Pareto tradeoff on Qwen2.5-7B-Instruct (mean ± 1 SD, n = 3).
+P
+Additional Generalization, Depth-Split, Buffer, and Horizon Checks
+188
+Table 16 reports four additional robustness checks (all 0 NaNs): (i) XSum Summarization (7.0B, 0% gold): True_Bicameral_LM
+189
+preserves higher ROUGE-L with lower variance than Baseline (0.1912 ± 0.0081 vs. 0.1776 ± 0.0236), though PPL drifts (21.37
+190
+vs. 16.59) until anchored with gold data (Appendix O), while Length Control (≤6w) achieves 0.0% pass rate and therefore
+191
+reflects the unmodified Gen 0 baseline (5.95 ± 0.00 PPL, 0.1919 ROUGE-L), matching our GSM8K disclosure (Appendix F);
+192
+(ii) Larger Buffer at 7.0B (Ntrain = 100): scaling buffer 4× amplifies the gap, cutting PPL by 34% (92.16 vs. 139.59) and
+193
+lifting F1 (0.0990 vs. 0.0911); (iii) Modern Lsplit Sweep (0.5B): varying Lsplit ∈{6, 12, 18}/24 yields similar Gen 5 metrics
+194
+(0.0371–0.0432 F1, 40.70–48.78 PPL), confirming robustness beyond L/2; and (iv) Long-Horizon G = 15 (0.5B, 2 seeds):
+195
+True_Bicameral_LM keeps Gen 15 PPL 5.9× lower than unconstrained Baseline (183.45 vs. 1,073.78), though upward drift from
+196
+42.91 underscores the need for scale or human anchoring at long horizons.
+197
+
+
+--- APPENDIX PAGE 10 ---
+
+Study (Dataset, Model)
+Arm / Setting
+Gen
+Score ↑
+Vault PPL ↓
+Len (w)
+Pass
+XSum 7.0B (ROUGE-L, n = 3)
+Baseline Unconstrained
+5
+0.1776±0.0236
+16.59±0.36
+36.26
+100.0%
+XSum 7.0B (ROUGE-L, n = 3)
+Length Control (≤6w)
+5
+0.1919±0.0046
+5.95±0.00
+34.68
+0.0%
+XSum 7.0B (ROUGE-L, n = 3)
+True Bicameral-LM
+5
+0.1912±0.0081
+21.37±3.57
+37.05
+9.5%
+XSum 7.0B (ROUGE-L, n = 3)
+Gold Mix (50%)
+5
+0.2475±0.0081
+5.30±0.16
+20.75
+100.0%
+Ntrain = 100 7.0B (F1, n = 3)
+Baseline Unconstrained
+5
+0.0911±0.0054
+139.59±18.90
+17.33
+100.0%
+Ntrain = 100 7.0B (F1, n = 3)
+True Bicameral-LM
+5
+0.0990±0.0022
+92.16±10.37
+12.25
+30.1%
+Lsplit Sweep 0.5B (F1, n = 3)
+Lsplit = 6/24 (0.25)
+5
+0.0380±0.0046
+40.70±4.05
+18.47
+36.4%
+Lsplit Sweep 0.5B (F1, n = 3)
+Lsplit = 12/24 (0.50)
+5
+0.0371±0.0052
+48.78±8.75
+18.61
+34.7%
+Lsplit Sweep 0.5B (F1, n = 3)
+Lsplit = 18/24 (0.75)
+5
+0.0432±0.0026
+43.37±10.73
+18.17
+27.6%
+Long Horizon 0.5B (F1, n = 2)
+Baseline Unconstrained
+15
+0.0348±0.0006
+1073.78±315.14
+20.00
+100.0%
+Long Horizon 0.5B (F1, n = 2)
+True Bicameral-LM
+15
+0.0341±0.0021
+183.45±150.83
+18.54
+89.7%
+Table 16: Summary of XSum (0% gold), 7.0B Ntrain = 100 buffer, 0.5B Lsplit sweep, and G = 15 long-horizon checks.
+Q
+Cross-Family Replications: Llama-3.2-3B and SmolLM2-1.7B
+198
+Finally, Table 17 verifies that both our middle-layer semantic signal and post-threshold stabilization replicate outside Qwen2.5:
+199
+• Llama-3.2-3B-Instruct (Probe + Length-Matched Loop): A ridge linear probe on frozen hL/2 achieves 0.8070 AUROC
+200
+on strictly length-matched validation (len_auroc= 0.5000). Unmatched Chamber 2 stays near chance (0.4493, Probe "A"
+201
+= 0.9933, 100% pass), whereas length-matched training boosts semantic AUROC to 0.6386 (+0.1893) and completely
+202
+blocks Probe "A" (0.5013, 0.0% pass).
+203
+• SmolLM2-1.7B-Instruct (5th Full-Loop Scale Point): Above 0.7B–0.8B, True_Bicameral_LM cleanly outperforms Baseline
+204
+on both F1 (0.0807 vs. 0.0750) and PPL (43.10 vs. 59.08, 0 fallback), while Length_Control_6w remains competitive on
+205
+short-span SQuAD (0.0888 F1, 27.46 PPL).
+206
+Model (SQuAD, n = 3)
+Arm (Gen 5)
+LM AUROC
+Probe "A"
+F1 ↑
+PPL ↓
+Len (w)
+Pass
+Llama-3.2-3B
+Bicameral Unmatched
+0.4493
+0.9933 (100%)
+0.0737±0.0080
+87.37±13.31
+10.95
+32.4%
+Llama-3.2-3B
+Bicameral Length-Matched
+0.6386
+0.5013 (0%)
+0.0697±0.0027
+164.02±40.07
+18.68
+12.0%
+SmolLM2-1.7B
+Baseline Unconstrained
+–
+–
+0.0750±0.0063
+59.08±4.68
+16.69
+100.0%
+SmolLM2-1.7B
+True Bicameral-LM
+–
+–
+0.0807±0.0083
+43.10±3.57
+15.18
+19.8%
+SmolLM2-1.7B
+Length Control (≤6w)
+–
+–
+0.0888±0.0146
+27.46±0.71
+11.97
+19.6%
+Table 17: Cross-family replications on Llama-3.2-3B-Instruct (hL/2 linear-probe AUROC = 0.8070) and SmolLM2-1.7B-Instruct (3 seeds,
+Gen 5 mean ± SD).

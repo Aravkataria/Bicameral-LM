@@ -1,0 +1,11 @@
+{
+  "mode": "standard",
+  "tau": 0.55,
+  "n_tr_pairs": 479,
+  "lm_val_neural_auroc": 0.5007,
+  "lm_val_length_auroc": 0.5,
+  "std_val_neural_auroc": 0.9963,
+  "probe_A_mean": 0.9603,
+  "probe_A_pass_rate": 1.0,
+  "calib_sec": 163.9
+}

@@ -1,0 +1,5 @@
+{
+  "val_neural_auroc": 0.9709,
+  "val_pos_mean": 0.5801,
+  "val_neg_mean": 0.1041
+}

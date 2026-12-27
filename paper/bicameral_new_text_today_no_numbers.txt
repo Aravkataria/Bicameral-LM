@@ -1,0 +1,58 @@
+=== NEW ABSTRACT (main.tex) ===
+Can isolated internal verification prevent recursive model collapse? We study this with Bicameral-LM, a single-backbone architecture that blocks cross-objective gradients between a generator and an internal verifier. Across six scales and three tasks, our ablations separate three failure modes: data-distribution collapse, gradient interference, and Goodhart proxy hacking. Removing the gradient firewall immediately corrupts generation quality at every tested scale, showing isolation is necessary. Yet isolation alone fails below the sub-billion crossover: under tight quotas, a brevity heuristic outperforms the neural verifier, collapsing outputs to single tokens and degrading fluency far faster than unfiltered self-training. Above that threshold, internal states shift toward semantic grounding—matching both a two-model external verifier and human-data mixing at 7B, unlocking semantic discrimination under length-matched calibration, and delivering orthogonal gains alongside human anchoring on SQuAD and XSum.
+
+
+=== MAIN PAPER EDITS (main.tex — Section 6.3, Limitations, Conclusion, Use of AI) ===
+
+Robustness and Supplementary Ablations
+The summary table covers our extended controls, which confirm three distinct failure modes in recursive self-training:
+(1) Data-Distribution Collapse (No Judge): healthy at Gen 0; degrades via tail pruning and error compounding.
+(2) Gradient Interference (No Firewall): crashes instantly at Gen 0 from 0.5B through 7B as classification gradients overwrite LM weights.
+(3) Goodhart Proxy Hacking (Firewalled, Unmatched Cal.): survives Gen 0, then exploits brevity shortcuts even at larger buffers.
+
+Crucially, single-backbone isolation matches a two-model external verifier at 7B and replicates outside Qwen2.5 on Llama-3.2-3B and SmolLM2-1.7B. When human anchoring is available, Chamber 2 filtering provides orthogonal gains—lifting task quality on both SQuAD and XSum even with modest gold ratios, while human data lowers perplexity monotonically.
+
+Limitations
+Our results evaluate rank-8 LoRA SFT with a mean-pooled MLP head on pre-cutoff benchmarks (SQuAD, GSM8K, XSum); full fine-tuning, DPO/GRPO, and generative judges remain untested. While gradient isolation is verified up to 7B, the crossover threshold is empirical and protocol-dependent, and 135M (FP16) differs in precision from 0.5B–7B (4-bit QLoRA).
+
+Conclusion
+Separating generator and critic gradients prevents interference across 0.5B–7B, recovering two-model gradient safety inside one backbone. Isolation alone cannot stop Goodhart hacking under unmatched calibration and tight quotas; pairing length-matched negatives with re-tuned thresholds, relaxing quotas, or combining Chamber 2 filtering with human anchoring yields stable, accurate self-training.
+
+Use of AI
+Gemini Hydrogen and Neon assisted with code debugging, LaTeX formatting, and light editing; no prose or data were AI-generated. Authors reviewed all code (unit tests, gradient-isolation checks) and cross-checked every table/figure against raw CSV/JSON logs and SHA-256 splits. Experimental subjects: SmolLM-135M, SmolLM2-1.7B, Qwen2.5 (0.5B–7B), Qwen3-0.6B, OLMo-2-1B, and Llama-3.2 (1B, 3B).
+
+
+=== NEW APPENDIX TEXT (appendix.tex) ===
+
+--- Appendix E Addition ---
+Note that Oracle Filter at 7B in the legacy 500-vault log has fewer seeds at later generations because one seed stopped early; this is supplemented in Appendix N by a fast-split Oracle run and extra seeds replicating the stabilization over Baseline.
+
+--- Appendix F Addition ---
+Bicameral-LM reduces late-generation perplexity drift at both scales and achieves substantially higher accuracy than Best-of-K likelihood at 7.0B; Gold Mix establishes the human-anchored upper bound.
+
+--- Appendix M Addition: Threshold Re-Tuning at 7.0B ---
+Following up on the permissiveness of the default threshold, we re-run the length-matched Qwen2.5-7B-Instruct loop across higher thresholds. At the intermediate tuned threshold, late-generation Vault PPL is cut in half relative to the default threshold (also finishing below Unmatched). Higher thresholds drop pass rate to zero, safely abstaining at Gen 0.
+
+--- Appendix N: 7B No-Firewall, External Two-Model Verifier, and Auditor Refresh ---
+This section consolidates three targeted Qwen2.5-7B-Instruct SQuAD controls:
+- No-Firewall at 7.0B (Coupled Gradients): Extending Appendix I to 7.0B, removing the callosal detach corrupts the model immediately after calibration and collapses late-generation fluency far below the isolated Bicameral-LM, with near-zero pass rate and heavy fallback.
+- External Two-Model Verifier: Pairing a 7B generator with a separate frozen 7B verifier backbone (sharded across two GPUs) achieves strong F1 and bounded perplexity. Single-backbone Bicameral Unmatched matches it closely while using half the backbones.
+- Periodic Auditor Refresh (Gen 3): Re-calibrating Chamber 2 once at Gen 3 on drifted generator outputs makes rejection overly strict, forces heavy fallback, and raises perplexity, confirming that freezing Chamber 2 at Gen 0 is both simpler and stronger.
+
+--- Appendix O: Human Anchoring + Bicameral Filtering (0.5B and 7B; 3 Tasks) ---
+To test whether internal verification still adds value when human data anchoring is available, we compare Gold Mix (unfiltered raw synthetic drafts) against Gold + Bicameral (Chamber-2-filtered synthetic drafts) across three tasks (SQuAD, GSM8K, XSum), plus a human-data ratio sweep and a length-matched control at Qwen2.5-7B SQuAD using zero-overlap candidate streams. Note that absolute baselines here differ slightly from the standalone sweeps in Appendices F and P because these experiments use paired zero-overlap candidate streams and separate run scripts; comparisons should therefore be made strictly within each table.
+- Orthogonal Gains on SQuAD and XSum: At 7B, Gold + Bicameral beats unfiltered Gold Mix on every seed on both SQuAD and XSum with zero fallback at the final generation, completely eliminating the perplexity drift seen with purely synthetic XSum self-training. At 0.5B SQuAD it also wins on every seed, while GSM8K is comparable (faster intermediate climb, slightly trailing at the final generation).
+- Human-Data Ratio Sweep (SQuAD 7B): Chamber 2 filtering lifts F1 to roughly the same high plateau even with low human-data shares—beating unfiltered Gold Mix with half to a quarter the human labels—while human anchoring monotonically lowers perplexity.
+- Length-Matched Decomposition: Eliminating length bias (blocking the single-token probe completely and effectively performing length-free top-k ranking) still beats unfiltered Gold Mix on both F1 and perplexity at nearly identical response length, decomposing the total F1 gain into pure semantic ranking and conciseness alignment.
+
+--- Appendix P: Additional Generalization, Depth-Split, Buffer, and Horizon Checks ---
+We report four additional robustness checks:
+(i) XSum Summarization (7.0B, purely synthetic): Bicameral-LM preserves higher ROUGE-L with lower variance than Baseline, though perplexity drifts until anchored with gold data (Appendix O), while Length Control achieves zero pass rate and therefore reflects the unmodified Gen 0 baseline, matching our GSM8K disclosure.
+(ii) Larger Buffer at 7.0B: Scaling the buffer fourfold amplifies the separation, substantially cutting perplexity and lifting F1 relative to Baseline.
+(iii) Modern Depth-Split Sweep (0.5B): Varying the split depth across quarter, half, and three-quarters of total layers yields similar late-generation metrics, confirming robustness beyond the midpoint split.
+(iv) Long-Horizon Recursion (0.5B): Extending well past the standard horizon, Bicameral-LM keeps perplexity dramatically lower than unconstrained Baseline, though upward drift underscores the need for scale or human anchoring at long horizons.
+
+--- Appendix Q: Cross-Family Replications (Llama-3.2-3B and SmolLM2-1.7B) ---
+Finally, we verify that both our middle-layer semantic signal and post-threshold stabilization replicate outside Qwen2.5:
+- Llama-3.2-3B-Instruct (Probe + Length-Matched Loop): A ridge linear probe on frozen middle-layer states achieves strong AUROC on strictly length-matched validation. Unmatched Chamber 2 stays near chance and accepts the single-token probe, whereas length-matched training boosts semantic AUROC substantially and completely blocks the single-token probe.
+- SmolLM2-1.7B-Instruct (Additional Full-Loop Scale Point): Above the crossover, Bicameral-LM cleanly outperforms Baseline on both F1 and perplexity with zero fallback, while Length Control remains competitive on short-span SQuAD.

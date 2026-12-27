@@ -107,7 +107,7 @@ def render_fig10_scaling_law(records, calib):
         sub = records[lbl][(records[lbl]["arm"] == "True_Bicameral_LM") & (records[lbl]["generation"] == 5)]
         bic_lens.append(sub["mean_length"].mean())
     for x_val, lbl, y_p, mlen in zip(xs, x_labels, [60.0, 30.2, 34.0, 18.4], bic_lens):
-        offset_y = 14 if lbl in ("0.5B", "1.5B", "3B") else -16
+        offset_y = -18 if lbl in ("0.5B", "7B") else 14
         ax.annotate(f"Len={mlen:.2f}w", xy=(x_val, y_p), xytext=(0, offset_y),
                     textcoords="offset points", ha="center", fontsize=7.6,
                     color="#065F46" if mlen > 2.0 else "#991B1B", fontweight="semibold",
